@@ -62,7 +62,7 @@ for(const fr of [false,true])for(const [i,page] of pages.entries()){
 }
 
 // Use individual illustrations from each panel of the two editorial prints.
-const panels = {salon:[0,0],table:[1,0],sunset:[0,1],notes:[1,1],coffee:[0,2],twoe:[1,2],group:[0,0,2],street:[1,0,2],selfie:[0,1,2],hike:[1,1,2]}
+const panels = {} // real event photos now live in docs/assets/<name>.jpg
 for(const locale of ['','fr/']) for (const slug of pages){
  const file='docs/'+locale+(slug==='404'?'404.html':(slug?slug+'/':'')+'index.html')
  let html=fs.readFileSync(file,'utf8')
