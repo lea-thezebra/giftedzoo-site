@@ -1,0 +1,29 @@
+[hidden]{display:none!important}
+.result{padding:150px 0 90px;background:linear-gradient(180deg,#0f0e27bd,#0f0e27 760px),var(--land) center top / auto 780px no-repeat}
+.result-grid{display:grid;grid-template-columns:42% 1fr;gap:8%;align-items:start}
+.result-picture{text-align:center;position:sticky;top:3rem}
+.result-picture canvas{display:block;width:auto;height:auto;max-height:62svh;max-width:100%;margin:auto;border-radius:1rem;border:1px solid #fff3;box-shadow:0 12px 50px #0005}
+.formats,.cardbtns,.endcard .actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1rem}
+.formats{margin:1rem 0}.formats button{padding:.3rem .8rem;font-size:.88rem;color:var(--muted);border-bottom:1px solid transparent}
+.formats button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.reading h1{font-size:clamp(2.9rem,4.7vw,5rem);outline:0;line-height:1.04}
+.reading h1 em{display:block;color:var(--gold)}
+.reading h2{margin-top:3rem}
+.reading h4{margin:1.2rem 0 0;color:var(--gold);font-weight:500}
+.reading p{color:#e1dbeb;margin:1rem 0;line-height:1.72}
+.reading h4+p{margin-top:.1rem}
+.note{background:#1d1740;margin-top:1.5rem;padding:1.5rem;border-radius:12px}
+.note img{width:100%;max-height:250px;object-fit:contain;margin:0 auto 1rem;border-radius:8px}
+.reading details{border-bottom:1px solid var(--edge)}
+.reading summary{display:flex;align-items:center;gap:18px;cursor:pointer;padding:12px 0}
+.reading summary::-webkit-details-marker{display:none}
+.reading summary:after{content:'+';color:var(--gold);margin-left:auto;font-size:1.5rem}.reading details[open] summary:after{content:'−'}
+.reading summary img{width:64px;height:53px;object-fit:contain}
+.mix{display:grid;grid-template-columns:6rem auto 3rem;gap:12px;align-items:center;margin-bottom:12px}
+.mix div,.mix i{display:block;height:6px;border-radius:99px;background:#ffffff1a}
+.endcard{color:var(--ink);background:var(--gold);text-align:center}
+.endcard p+p{margin-top:1.5rem}
+.endcard .btn{background:var(--ink);color:var(--cream)}
+.endcard .outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.again{margin-block:3.5rem;text-align:center}.again p{font-size:.84rem;max-width:75ch;margin:1.3rem auto;color:var(--muted)}
+@media(max-width:800px){.result{padding:105px 0 60px}.result-grid{grid-template-columns:100%;gap:3rem}.result-picture{position:static}.result-picture canvas{max-height:58svh}}

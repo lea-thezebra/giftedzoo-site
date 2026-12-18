@@ -1,0 +1,174 @@
+.gz-quiz {
+  position:relative;
+  isolation:isolate;
+  color:var(--cream);
+  min-height:100vh;
+  min-height:100svh;
+  box-sizing:border-box;
+  padding:clamp(115px,14vh,165px) clamp(20px,5vw,65px) clamp(52px,10vh,120px);
+  display:grid;
+  align-content:center;
+  background:linear-gradient(180deg,#0f0e27 0%,#0f0e2775 27%,#100e2869 65%,#0f0e27),url('/assets/delta.jpg') center 53% / cover no-repeat;
+}
+.gz-quiz::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 50% 46%,rgba(15,14,39,.94) 7%,rgba(15,14,39,.78) 42%,rgba(15,14,39,.26) 88%);
+  z-index:-1;
+}
+.gz-qcolumn {
+  width:min(100%,690px);
+  min-width:0;
+  margin:0 auto;
+}
+.gz-qposition {
+  display:flex;
+  align-items:center;
+  gap:1.75rem;
+  font-size:.75rem;
+  line-height:1.5;
+  color:var(--gold);
+  letter-spacing:.15em;
+  font-weight:500;
+  text-transform:uppercase;
+}
+.gz-track {
+  flex:1;
+  background:#e9dfed42;
+  margin-right:.6rem;
+}
+.gz-track span {
+  position:relative;
+  display:block;
+  background:var(--gold);
+  height:1px;
+}
+.gz-track svg {
+  position:absolute;
+  top:50%;
+  right:0;
+  transform:translate(50%,-50%);
+  filter:drop-shadow(0 0 7px #f6c24d8a);
+}
+.gz-quiz #gz-question {
+  font:600 clamp(2.45rem,4.2vw,3.8rem)/1.04 var(--serif);
+  color:var(--cream);
+  letter-spacing:-.025em;
+  margin:clamp(1.35rem,3vh,2.4rem) 0 .85rem;
+  max-width:none;
+  outline:none;
+  text-wrap:balance;
+}
+.gz-quiz #gz-instruction {
+  color:var(--muted);
+  font-size:clamp(.85rem,1.3vw,.98rem);
+  line-height:1.65;
+  margin:0 0 clamp(1.25rem,3vh,2rem);
+  max-width:none;
+}
+.gz-qoptions {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:.58rem;
+}
+.gz-option {
+  cursor:pointer;
+  display:flex;
+  width:100%;
+  gap:1rem;
+  align-items:center;
+  min-height:3.7rem;
+  text-align:left;
+  font:inherit;
+  font-size:clamp(.94rem,1.2vw,1.04rem);
+  line-height:1.45;
+  background:rgba(27,22,58,.89);
+  border:1px solid #d5c6e14a;
+  border-radius:12px;
+  color:#faf6ed;
+  padding:.82rem 1.25rem;
+  transition:background .16s ease,border-color .16s ease;
+}
+.gz-qdot {
+  flex:0 0 1.46rem;
+  height:1.46rem;
+  width:1.46rem;
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  border-radius:50%;
+  border:1px solid #bdb1cc;
+  font-weight:600;
+  font-size:.78rem;
+  line-height:1;
+}
+@media (hover:hover) {
+  .gz-option:hover {background:#302659;border-color:#c1b2e3}
+  .gz-quiz .gz-prev:hover {color:var(--gold)}
+}
+.gz-option[aria-pressed=true] {
+  background:#332937;
+  border-color:var(--gold);
+  color:#fff9e9;
+}
+.gz-option[aria-pressed=true] .gz-qdot {
+  background:var(--gold);
+  color:var(--ink);
+  border-color:var(--gold);
+}
+.gz-qactions {
+  margin-top:clamp(1.2rem,3.2vh,2rem);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+.gz-quiz .gz-prev,.gz-quiz .gz-next {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.65rem;
+  cursor:pointer;
+  white-space:nowrap;
+  min-height:48px;
+  width:auto;
+}
+.gz-quiz .gz-prev {
+  background:none;
+  font:inherit;
+  font-size:.92rem;
+  color:var(--cream);
+  border:0;
+  padding:0;
+}
+.gz-prev svg {transform:rotate(180deg)}
+.gz-quiz .gz-next:disabled {
+  opacity:.47;
+  box-shadow:none;
+  cursor:default;
+  pointer-events:none;
+}
+.gz-quiz button:focus-visible {outline:2px solid #bed3f7; outline-offset:3px}
+.gz-qstatus {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:640px), (max-height:740px) {
+  .gz-quiz {align-content:start;padding-top:108px;padding-bottom:48px}
+  .gz-quiz #gz-question {font-size:clamp(2rem,8vw,2.65rem); margin:1.05rem 0 .65rem}
+  .gz-quiz #gz-instruction {line-height:1.5; margin-bottom:1.1rem}
+  .gz-qoptions {gap:.48rem}
+  .gz-option {font-size:.89rem; gap:.77rem;padding:.68rem .88rem;min-height:3.25rem}
+  .gz-qposition {font-size:.68rem;gap:1.15rem;letter-spacing:.11em}
+  .gz-qactions {margin-top:1.25rem}
+  .gz-quiz .gz-next {padding:.78rem 1.2rem; font-size:.88rem}
+  .gz-quiz .gz-prev {font-size:.86rem}
+}
+@media (max-width:375px) {
+  .gz-quiz .gz-next,.gz-quiz .gz-prev {gap:.4rem}
+  .gz-quiz .gz-next {padding-inline:.88rem;font-size:.81rem}
+  .gz-qactions {gap:.55rem}
+  .gz-qactions svg {width:17px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .gz-option {transition:none}
+}
