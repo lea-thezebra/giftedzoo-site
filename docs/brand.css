@@ -219,3 +219,8 @@ img.sketch{width:auto;height:64px;max-width:110px;object-fit:contain;display:blo
 .gz-habitat{width:100%;height:auto;border-radius:18px;border:2px solid var(--cocoa);margin:1rem 0}
 .friend-pic{border:0!important;border-radius:0!important}
 .result .note img{border:0;border-radius:0;object-fit:contain;background:none}
+
+/* Official GZ monogram beside the (temporary) name */
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mono{height:34px;width:auto;display:block}
+footer .logo .mono{height:40px}
