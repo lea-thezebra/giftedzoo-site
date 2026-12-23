@@ -16,109 +16,160 @@ window.secondary = (page, lang) => {
   const photos = rows =>
     `<div class="gz-photos">${rows.map(([key, title, copy]) =>
       `<article>${image(key)}<h3>${title}</h3><p>${copy}</p></article>`).join('')}</div>`;
-  const online = t("Once a month, Sunday around 5 pm Paris time, in English: a talk, then a private circle.",
-    "Une fois par mois, le dimanche vers 17 h (heure de Paris), en anglais : un talk, puis un cercle privé.");
+  const doodle = k => `<img class="gz-doodle" loading="lazy" src="/assets/brand/illustrations/${k}.webp" alt="">`;
+  const online = t("Stay connected across borders through conversations and shared explorations, even when you can't meet in person.",
+    "Garder le lien et explorer ensemble, même lorsqu'on vit dans des pays différents.",
+    "Mantener el vínculo más allá de las fronteras con conversaciones y exploraciones compartidas, aunque no podamos vernos en persona.");
 
-  if (page === 'what-we-do') return section(three([
-    [t("Meet", "Se rencontrer"), t("In real life first. You have to feel it.", "En vrai d'abord. Il faut le sentir.")],
-    [t("Learn", "Apprendre"), t("From each other, and from guests with lived experience.", "Les uns des autres, et d'invités qui le vivent de l'intérieur.")],
-    [t("Help each other", "S'entraider"), t("Jobs, flats, advice, a hug. Ask the herd.", "Un boulot, un appart, un conseil, un câlin. Demande à la harde.")]
-  ])) + section(`
-    <h2 class="gz-section-title">${t("What we do together", "Ce qu'on fait ensemble")}</h2>
+  if (page === 'find-your-zebra') {
+    const profiles = [
+      ['cosmic', t("Cosmic", "Cosmique", "Cósmica"), t("The pattern seeker", "L'esprit qui relie", "La que busca patrones"),
+        t("You look for the why, connect ideas and want to understand how things fit together.", "Comprendre le pourquoi, relier les idées et observer les systèmes.", "Buscas el porqué, conectas ideas y quieres entender cómo encaja todo.")],
+      ['deep', t("Deep", "Profond", "Profunda"), t("The deep feeler", "L'esprit qui ressent", "La que siente a fondo"),
+        t("You notice nuances, feel things deeply and seek meaningful connection.", "Percevoir les nuances, ressentir intensément et chercher des liens profonds.", "Percibes los matices, lo sientes todo con intensidad y buscas conexiones con sentido.")],
+      ['dream', t("Dream", "Rêveur", "Soñadora"), t("The imaginative mind", "L'esprit qui imagine", "La mente imaginativa"),
+        t("You invent possibilities, follow ideas and see worlds that don't exist yet.", "Inventer des possibles et faire naître de nouveaux mondes.", "Inventas posibilidades, sigues ideas y ves mundos que todavía no existen.")],
+      ['wild', t("Wild", "Sauvage", "Salvaje"), t("The explorer", "L'esprit qui explore", "La exploradora"),
+        t("You discover through your senses, the beauty of the world and direct experience.", "Découvrir le monde par les sens, la beauté et l'expérience directe.", "Descubres a través de los sentidos, la belleza del mundo y la experiencia directa.")],
+      ['storm', t("Storm", "Orage", "Tormenta"), t("The dynamic mind", "L'esprit qui agit", "La mente dinámica"),
+        t("You thrive on movement, momentum and bringing ideas to life.", "Aimer le mouvement, l'élan et la concrétisation des idées.", "Te mueven el movimiento, el impulso y hacer realidad las ideas.")]
+    ];
+    return section(`<div class="gz-profiles">${profiles.map(([k, name, role, copy]) =>
+      `<article style="--z:var(--${k})"><img loading="lazy" src="/assets/brand/characters/zebra-${k}.webp" alt=""><h3>${name}</h3><p class="gz-role">${role}</p><p>${copy}</p></article>`).join('')}</div>`, true);
+  }
+
+  if (page === 'what-we-do') return section(`
+    <h2 class="gz-section-title">${t("What happens at the Zoo?", "Que fait-on au Zoo ?", "¿Qué pasa en el Zoo?")}</h2>
     ${photos([
-      ["salon", "Salons", t("A member presents a passion: space engineering, art curation, philosophy. Questions fly, rabbit holes open.",
-        "Un membre présente sa passion : l'ingénierie spatiale, la curation d'art, la philosophie. Les questions fusent, les terriers s'ouvrent.")],
-      ["table", "Afterworks", t("Long tables in beautiful places. A host guides the conversation, so nobody is left alone in a corner.",
-        "De longues tables dans de beaux lieux. Un·e host guide la conversation : personne ne reste seul·e dans son coin.")],
-      ["sunset", t("Walks", "Balades"), t("Sunset hikes above Barcelona, forest walks near Paris. Good for bodies that need to move.",
-        "Coucher de soleil au-dessus de Barcelone, balades en forêt près de Paris. Pour les corps qui ont besoin de bouger.")],
-      ["notes", t("Workshops", "Ateliers"), t("Half-day deep dives, like “Work for us: designing a career that fits”, led by facilitators who are zebras themselves.",
-        "Des demi-journées pour creuser, comme « Work for us : construire une carrière qui nous va », animées par des facilitateurs eux-mêmes zèbres.")],
-      ["coffee", t("Coffees &amp; small circles", "Cafés &amp; petits cercles"), t("Four people, a green table, matcha. Sometimes the best conversations are small.",
-        "Quatre personnes, une table verte, un matcha. Parfois, les meilleures conversations sont petites.")],
-      ["twoe", t("Online", "En ligne"), online]
+      ["salon", t("Intellectual salons", "Salons intellectuels", "Salones intelectuales"), t("A member brings a question, a passion or a topic they can't stop thinking about. Together, we explore it from unexpected angles.",
+        "Une personne partage une question, une passion ou un sujet qui l'obsède. Ensemble, on l'explore sous des angles inattendus.",
+        "Un miembro trae una pregunta, una pasión o un tema que no se le va de la cabeza. Juntos lo exploramos desde ángulos inesperados.")],
+      ["table", t("Afterworks &amp; social gatherings", "Afterworks et rencontres", "Afterworks y encuentros"), t("A drink, a good table and conversations that can go anywhere. A welcoming host makes meeting new people a little easier.",
+        "Un verre, une belle tablée et des conversations sans itinéraire imposé. Une personne accueille le groupe pour faciliter les rencontres.",
+        "Una copa, una buena mesa y conversaciones que pueden ir a cualquier parte. Una persona anfitriona hace que conocer gente sea un poco más fácil.")],
+      ["sunset", t("Walks &amp; outdoor adventures", "Balades et aventures en plein air", "Paseos y aventuras al aire libre"), t("Explore a city, take a trail or enjoy the outdoors. Sometimes the best conversations happen while we're moving. Our regular walk: every second Sunday at 11 am.",
+        "Explorer une ville, suivre un sentier ou profiter de la nature. Les meilleures conversations naissent parfois en marchant. Notre balade régulière : un dimanche sur deux à 11 h.",
+        "Explorar una ciudad, seguir un sendero o disfrutar del aire libre. A veces las mejores conversaciones surgen caminando. Nuestro paseo habitual: un domingo de cada dos a las 11 h.")],
+      ["notes", t("Workshops &amp; creative experiences", "Ateliers et expériences créatives", "Talleres y experiencias creativas"), t("Go deeper into a subject, learn a skill, try an artistic practice or reflect on an idea together. Formats change with the interests of the community.",
+        "Approfondir un sujet, développer une compétence, essayer une pratique artistique ou réfléchir ensemble.",
+        "Profundizar en un tema, aprender una habilidad, probar una práctica artística o reflexionar juntos sobre una idea. Los formatos cambian según los intereses de la comunidad.")],
+      ["coffee", t("Coffee &amp; small circles", "Cafés et petits cercles", "Cafés y círculos pequeños"), t("Unhurried gatherings for people who prefer fewer voices, more space and a chance to really get to know one another.",
+        "Des rencontres en petit comité, pour prendre le temps de faire vraiment connaissance.",
+        "Encuentros sin prisa para quienes prefieren menos voces, más espacio y la oportunidad de conocerse de verdad.")],
+      ["twoe", t("Online gatherings", "Rencontres en ligne", "Encuentros online"), online]
     ])}`, true) + section(`
     <div class="gz-duo">
       <div>
-        <h2>${t("Built with you, not for you", "Construit avec toi, pas pour toi")}</h2>
-        <p>${t("Gifted Zoo is not a coach with followers. It's a herd. The best formats came from members: present your passion, propose a walk, host a table in your city.",
-          "Gifted Zoo n'est pas un coach avec des followers. C'est une harde. Les meilleurs formats viennent des membres : présente ta passion, propose une balade, anime une table dans ta ville.")}</p>
-        <p>${t("And one rule for anyone who speaks or facilitates: they're zebras too.", "Et une règle pour toute personne qui intervient ou anime : elle est zèbre aussi.")}</p>
-        <a class="btn" href="${path('join')}">${t("Propose a format", "Proposer un format")}</a>
+        <h2>${t("You don't have to pick just one interest.", "Tu n'as pas à choisir une seule passion.", "No tienes que elegir un solo interés.")}</h2>
+        <p>${t("That's part of the fun. The person you meet at an intellectual salon might become your walking partner, or introduce you to an entirely new obsession.",
+          "C'est aussi ça, le plaisir. La personne que tu rencontres lors d'un salon pourrait devenir ton compagnon de balade ou te faire découvrir une nouvelle passion.",
+          "Eso es parte de la gracia. La persona que conoces en un salón intelectual puede convertirse en tu compañera de paseos, o descubrirte una obsesión completamente nueva.")}</p>
+      </div>
+      ${doodle('unboxable/tangled-to-spiral')}
+    </div>`) + section(`
+    <div class="gz-duo">
+      <div>
+        <h2>${t("Built together.", "Un club que l'on construit ensemble.", "Construido entre todos.")}</h2>
+        <p>${t("Gifted Zoo is not one person teaching an audience. It's a community where members can bring their own passions, suggest experiences and help create the club they want to belong to.",
+          "Gifted Zoo, ce n'est pas une personne qui enseigne à un public. C'est une communauté où chacun peut apporter ses passions, proposer des expériences et contribuer à faire vivre le club.",
+          "Gifted Zoo no es una persona enseñando a un público. Es una comunidad donde los miembros pueden traer sus propias pasiones, proponer experiencias y ayudar a crear el club al que quieren pertenecer.")}</p>
+        <div class="actions"><a class="btn" href="${path('events')}">${t("Meet us at an event", "Rencontrons-nous", "Ven a conocernos en un evento")}</a><a class="btn outline" href="${path('join')}">${t("Suggest an experience", "Proposer une expérience", "Propón una experiencia")}</a></div>
       </div>
       ${image('group')}
-    </div>`);
+    </div>`, true);
 
   if (page === 'events') return section(`
     <div class="gz-luma" id="calendar">
       <div>
-        <h3>${t("All our gatherings live on Luma", "Tous nos rendez-vous sont sur Luma")}</h3>
-        <p>${t("Pick an event, register in one click, and subscribe to hear about the next ones.",
-          "Choisis un événement, inscris-toi en un clic, et abonne-toi pour connaître les suivants.")}</p>
+        <h3>${t("Find your next gathering", "Trouve ta prochaine rencontre", "Encuentra tu próximo encuentro")}</h3>
+        <p>${t("Our event calendar lives on Luma. Explore what's coming up, find the details and book your place.",
+          "Retrouve tous nos événements sur Luma : les informations pratiques, les inscriptions et les nouveautés.",
+          "Nuestro calendario de eventos está en Luma. Mira lo que viene, consulta los detalles y reserva tu plaza.")}</p>
+        ${textLink(luma, t("Subscribe to event updates", "Recevoir les prochains événements", "Recibe los próximos eventos"))}
       </div>
-      <a class="btn" href="${luma}">${t("See upcoming events", "Voir les prochains événements")}</a>
+      <a class="btn" href="${luma}">${t("Open the event calendar", "Ouvrir le calendrier", "Abrir el calendario")}</a>
     </div>
-    <iframe class="gz-luma-embed" src="https://luma.com/embed/calendar/cal-RewouH0n2Yu6sz3/events?lt=light" title="${t("Upcoming Gifted Zoo events", "Prochains événements Gifted Zoo")}" loading="lazy" allowfullscreen></iframe>`) + section(`
-    <h2 class="gz-section-title">${t("Our habitats", "Nos territoires")}</h2>
+    <iframe class="gz-luma-embed" src="https://luma.com/embed/calendar/cal-RewouH0n2Yu6sz3/events?lt=light" title="${t("Upcoming Gifted Zoo events", "Prochains événements Gifted Zoo", "Próximos eventos de Gifted Zoo")}" loading="lazy" allowfullscreen></iframe>`) + section(`
+    <h2 class="gz-section-title">${t("Where we meet", "Où se retrouve-t-on ?", "Dónde nos encontramos")}</h2>
     ${photos([
-      ["salon", "Paris", t("The new herd. Afterworks, salons and walks across the city, growing fast.",
-        "La nouvelle harde. Afterworks, salons et balades dans toute la ville, et ça grandit vite.")],
-      ["street", t("Barcelona", "Barcelone"), t("Where the Zoo was born. Sunset walks, long tables by the sea, salons in sunny lobbies.",
-        "Là où le Zoo est né. Balades au coucher du soleil, longues tables au bord de la mer, salons dans des lobbys ensoleillés.")],
-      ["selfie", t("Online", "En ligne"), online]
-    ])}
-    <p class="gz-territory-note">${t("Not near Paris or Barcelona? Online is for everyone. And tell us where the herd should graze next.",
-      "Pas près de Paris ou de Barcelone ? En ligne, c'est pour tout le monde. Et dis-nous où la harde devrait aller brouter ensuite.")}</p>`, true);
+      ["salon", t("Paris", "Paris", "París"), t("A growing community with afterworks, weekend walks and opportunities to discover the city together.",
+        "Une communauté qui grandit, avec des afterworks, des balades le week-end et des occasions de découvrir la ville ensemble.",
+        "Una comunidad que crece, con afterworks, paseos de fin de semana y ocasiones para descubrir la ciudad juntos.")],
+      ["street", t("Barcelona", "Barcelone", "Barcelona"), t("Where Gifted Zoo began. Meet through conversations, shared experiences and gatherings in the city where our first friendships formed.",
+        "C'est ici que Gifted Zoo est né. Des conversations, des découvertes et des rencontres dans la ville où nos premières amitiés se sont nouées.",
+        "Donde nació Gifted Zoo. Conversaciones, experiencias compartidas y encuentros en la ciudad donde surgieron nuestras primeras amistades.")],
+      ["selfie", t("Online", "En ligne", "Online"), t("For people who live elsewhere, travel often or simply want to connect across borders.",
+        "Pour garder le lien à distance, où que tu sois.",
+        "Para quienes viven en otro lugar, viajan a menudo o simplemente quieren conectar más allá de las fronteras.")]
+    ])}`, true) + section(`
+    <div class="gz-duo">
+      <div>
+        <h2>${t("Your first time?", "C'est la première fois ?", "¿Es tu primera vez?")}</h2>
+        <p>${t("You don't need to bring anyone, prepare a topic or know exactly what to say.", "Pas besoin de venir accompagné, de préparer un sujet de discussion ou de savoir exactement quoi dire.", "No hace falta venir con nadie, preparar un tema ni saber exactamente qué decir.")}</p>
+        <p>${t("Just come curious. We'll help you find your feet.", "Viens avec ta curiosité. On t'aidera à trouver tes marques.", "Solo trae tu curiosidad. Te ayudaremos a sentirte a gusto.")}</p>
+        <a class="btn" href="#calendar">${t("Find an event that suits you", "Trouver un événement", "Encuentra un evento para ti")}</a>
+      </div>
+      ${doodle('togetherness/mismatched-chairs')}
+    </div>`);
 
   if (page === 'join') {
     const faq = [
-      [t("Do I need an IQ test?", "Faut-il un test de QI ?"),
-       t("No test, no ego. What matters is how you work and whether you recognise yourself here. The quiz and the events help you feel it.",
-       "Pas de test, pas d'ego. Ce qui compte, c'est ta façon de fonctionner et le fait de te reconnaître ici. Le quiz et les événements t'aident à le sentir.")],
-      [t("Who is it for?", "C'est pour qui ?"),
-       t("Gifted adults, including 2E: ADHD, autistic, dys… very welcome. Gifted Zoo is a club, not a specialised support space, and we'd rather say it honestly.",
-       "Les adultes surdoués, y compris 2E : TDAH, autistes, dys… très bienvenus. Gifted Zoo est un club, pas un espace d'accompagnement spécialisé, et on préfère le dire honnêtement.")],
-      [t("Which language?", "En quelle langue ?"),
-       t("English is the herd's common language. City events mix it with French or Spanish.",
-       "L'anglais est la langue commune de la harde. Les événements en ville le mélangent avec le français ou l'espagnol.")]
+      [t("Do I need a formal diagnosis?", "Faut-il avoir été identifié HPI ?", "¿Necesito un diagnóstico formal?"),
+       t("No. If you identify with giftedness or are exploring whether it describes your experience, you can come to an open event. The zebra quiz is a playful introduction, not a qualification.",
+       "Non. Si tu te reconnais dans le haut potentiel ou si tu explores encore cette question, tu peux venir à un événement ouvert. Le quiz est une introduction ludique, pas un critère d'admission.",
+       "No. Si te identificas con las altas capacidades o estás explorando si describen tu experiencia, puedes venir a un evento abierto. El test de la cebra es una introducción lúdica, no un requisito.")],
+      [t("Is Gifted Zoo only for gifted people?", "À qui s'adresse le club ?", "¿Gifted Zoo es solo para personas con altas capacidades?"),
+       t("The club is designed for adults with giftedness, including twice-exceptional adults. We aim to create a space centred on those shared experiences, while recognising that no two people are alike.",
+       "Aux adultes à haut potentiel intellectuel, y compris les adultes doublement exceptionnels (2E). Notre objectif est de favoriser les rencontres autour de ces expériences communes, sans nier la diversité des profils.",
+       "El club está pensado para adultos con altas capacidades, también doblemente excepcionales (2E). Queremos un espacio centrado en esas experiencias compartidas, sabiendo que no hay dos personas iguales.")],
+      [t("Is it a therapy or support group?", "Est-ce un groupe de soutien ou de thérapie ?", "¿Es una terapia o un grupo de apoyo?"),
+       t("No. It's a social and experiential club. We can share our experiences and learn from one another, but we don't offer clinical assessment or treatment.",
+       "Non. C'est un club social et expérientiel. On peut apprendre les uns des autres, mais nous ne proposons ni évaluation clínique ni traitement.".replace('clínique','clinique'),
+       "No. Es un club social y de experiencias. Podemos compartir vivencias y aprender unos de otros, pero no ofrecemos evaluación clínica ni tratamiento.")],
+      [t("Which language do you use?", "Dans quelle langue se déroulent les événements ?", "¿En qué idioma?"),
+       t("English is our common language. Local gatherings may also take place in French or Spanish; check the language in each event description.",
+       "L'anglais est notre langue commune. Les rencontres locales peuvent aussi avoir lieu en français ou en espagnol : la langue est précisée dans chaque événement.",
+       "El inglés es nuestro idioma común. Los encuentros locales también pueden ser en francés o en español: el idioma se indica en cada evento.")],
+      [t("Can I try an event before joining?", "Puis-je découvrir le club avant de rejoindre ?", "¿Puedo probar un evento antes de unirme?"),
+       t("Yes. Open events are a way to discover the community before deciding whether membership is right for you.",
+       "Oui. Les événements ouverts permettent de te faire une idée de la communauté avant de décider si l'adhésion te correspond.",
+       "Sí. Los eventos abiertos son una forma de descubrir la comunidad antes de decidir si la membresía es para ti.")]
     ];
     return section(`
       <div class="gz-join">
         <div>
-          ${textLink(path('events'), t("Meanwhile, events are open: come and meet us", "En attendant, les événements sont ouverts : viens nous rencontrer"))}
-          <h2>${t("What you get on the list", "Ce que la liste t'apporte")}</h2>
+          <h2>${t("What you'll be part of", "Ce à quoi tu pourras contribuer", "De qué formarás parte")}</h2>
           <ul class="gz-perks">
-            <li>${t("Hear first when membership opens", "Être prévenu·e en premier quand l'adhésion ouvre")}</li>
-            <li>${t("A founding price, only for the waitlist", "Un prix fondateur, réservé à la liste d'attente")}</li>
-            <li>${t("Shape the club: formats, price, cities", "Construire le club avec nous : formats, prix, villes")}</li>
-            <li>${t("Propose a format, present your passion, become a host", "Proposer un format, présenter ta passion, devenir host")}</li>
+            <li>${t("A community of gifted and twice-exceptional adults who want to connect and explore together.", "Une communauté d'adultes HPI et 2E qui souhaitent créer du lien et explorer ensemble.", "Una comunidad de adultos con altas capacidades y 2E que quieren conectar y explorar juntos.")}</li>
+            <li>${t("A growing programme of shared experiences, in person and online.", "Un programme d'expériences partagées, en présentiel et en ligne.", "Un programa creciente de experiencias compartidas, en persona y online.")}</li>
+            <li>${t("An opportunity to bring your passions, suggest activities and help the community evolve.", "Un espace pour apporter tes passions, proposer des activités et faire évoluer la communauté.", "La oportunidad de traer tus pasiones, proponer actividades y ayudar a que la comunidad evolucione.")}</li>
           </ul>
-          <h3>${t("Good to know", "Bon à savoir")}</h3>
+          <h3>${t("A few things to know", "Quelques précisions", "Algunas cosas que saber")}</h3>
           <div class="gz-faq">${faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
         </div>
         <form class="gz-form" id="waitlist" method="dialog" autocomplete="off" aria-labelledby="waitlist-title">
-          <h2 id="waitlist-title">${t("Join the waitlist", "Rejoindre la liste d'attente")}</h2>
-          <label>${t("First name", "Prénom")} *<input type="text" name="name" required pattern=".*\\S.*" maxlength="100"></label>
-          <label>${t("Email", "E-mail")} *<input type="email" name="email" required maxlength="254"></label>
-          <label>${t("Your habitat", "Ton habitat")}
+          <h2 id="waitlist-title">${t("Let's stay in touch.", "Gardons le lien.", "Sigamos en contacto.")}</h2>
+          <label>${t("First name", "Prénom", "Nombre")} *<input type="text" name="name" required pattern=".*\\S.*" maxlength="100"></label>
+          <label>${t("Email", "E-mail", "Email")} *<input type="email" name="email" required maxlength="254"></label>
+          <label>${t("Where are you based?", "Où habites-tu ?", "¿Dónde vives?")}
             <select name="city">
-              <option value="">${t("Choose…", "Choisis…")}</option>
+              <option value="">${t("Choose…", "Choisis…", "Elige…")}</option>
               <option value="Paris">${t("Paris", "Paris", "París")}</option>
-              <option value="Barcelona">${t("Barcelona", "Barcelone")}</option>
-              <option value="Online">${t("Online", "En ligne")}</option>
-              <option value="elsewhere">${t("Elsewhere", "Ailleurs")}</option>
+              <option value="Barcelona">${t("Barcelona", "Barcelone", "Barcelona")}</option>
+              <option value="Online">${t("Online", "En ligne", "Online")}</option>
+              <option value="elsewhere">${t("Elsewhere", "Ailleurs", "En otro sitio")}</option>
             </select>
           </label>
           <div>
-            <label>${t("Your zebra code (optional)", "Ton code zèbre (optionnel)")}<input type="text" name="zebra_code" placeholder="GZ-COSDEE-B34-I3-E4" autocapitalize="characters" maxlength="48"></label>
-            <small>${t("No code yet?", "Pas encore de code ?")} <a class="gz-text-link" href="${path('find-your-zebra')}">${t("Find your zebra", "Trouve ton zèbre")}</a></small>
+            <label>${t("Zebra code (optional)", "Code zèbre (facultatif)", "Código de cebra (opcional)")}<input type="text" name="zebra_code" placeholder="GZ-COSDEE-B34-I3-E4" autocapitalize="characters" maxlength="48"></label>
+            <small>${t("No code yet?", "Pas encore de code ?", "¿Todavía no tienes código?")} <a class="gz-text-link" href="${path('find-your-zebra')}">${t("Find your zebra", "Trouve ton zèbre", "Encuentra tu cebra")}</a></small>
           </div>
-          <label>${t("What would you love to experience with the herd? (optional)", "Qu'aimerais-tu vivre avec la harde ? (optionnel)")}<textarea name="wish" rows="3" maxlength="2000"></textarea></label>
+          <label>${t("What would you love to experience with the club? (optional)", "Qu'aimerais-tu vivre avec le club ? (facultatif)", "¿Qué te encantaría vivir con el club? (opcional)")}<textarea name="wish" rows="3" maxlength="2000"></textarea></label>
           <label class="gz-check"><input type="checkbox" name="consent" required>
           <span>${t("Gifted Zoo may email me about the club. My details are never shared or sold, and I can ask for them to be deleted at any time.",
             "Gifted Zoo peut m'écrire au sujet du club. Mes données ne sont jamais partagées ni vendues, et je peux demander leur suppression à tout moment.")} *</span></label>
           <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
-          <button type="submit" class="btn">${t("Join the waitlist", "Rejoindre la liste")}</button>
+          <button type="submit" class="btn">${t("Join the waitlist", "Rejoindre la liste d'attente", "Únete a la lista de espera")}</button>
           <div id="gz-status" tabindex="-1" role="status" aria-live="polite"></div>
         </form>
       </div>`);
@@ -133,39 +184,49 @@ window.secondary = (page, lang) => {
     return section(`
       <div class="gz-story">
         <div>
-          <h2>${t("I was a gifted kid. And then everybody forgot, me included.", "J'étais une enfant surdouée. Et puis tout le monde a oublié, moi la première.")}</h2>
-          <p>${t("I was identified at five or six. I didn't want to be different: I already felt different, I was bullied, I struggled to make friends. So I put it away so well that I forgot it.",
-            "J'ai été identifiée vers cinq ou six ans. Je ne voulais pas être différente : je me sentais déjà différente, j'étais harcelée, j'avais du mal à me faire des amis. Alors je l'ai rangé si bien que je l'ai oublié.")}</p>
-          <p>${t("Nearly thirty years later, in Barcelona, during a hard time, a brilliant therapist asked me in our first session: “Has anyone ever talked to you about giftedness?” I called my parents. “Of course you are. We've known since you were six.”",
-            "Presque trente ans plus tard, à Barcelone, dans une période difficile, une psy géniale m'a demandé dès la première séance : « Est-ce qu'on t'a déjà parlé de haut potentiel ? » J'ai appelé mes parents. « Bien sûr que tu l'es. On le sait depuis tes six ans. »")}</p>
-          <p>${t("I spent a long time trying to prove her wrong: every video, every podcast, every study, in every language. Slowly I accepted it. But to really understand my difference, I needed something no video could give me: other people like me.",
-            "J'ai passé longtemps à essayer de lui prouver qu'elle avait tort : toutes les vidéos, tous les podcasts, toutes les études, dans toutes les langues. Petit à petit, j'ai accepté. Mais pour vraiment comprendre ma différence, il me fallait quelque chose qu'aucune vidéo ne pouvait me donner : d'autres gens comme moi.")}</p>
-          <p>${t("I found closed associations, online-only groups, and Mensa's test. Nothing felt like home. So I posted a meetup called “Am I gifted?”. One person came. The next time, seventeen.",
-            "J'ai trouvé des associations fermées, des groupes uniquement en ligne, et le test de Mensa. Rien ne ressemblait à un chez-moi. Alors j'ai lancé un meetup : « Am I gifted? ». Une personne est venue. La fois suivante, dix-sept.")}</p>
-          <p>${t("That's Gifted Zoo: not a support group, not a coach with followers. A home for wild minds, where being gifted is finally a happy thing. Born in Barcelona, now growing in Paris and online.",
-            "C'est ça, Gifted Zoo : ni un groupe de soutien, ni un coach avec des followers. A home for wild minds, où être surdoué devient enfin quelque chose d'heureux. Né à Barcelone, et qui grandit maintenant à Paris et en ligne.")}</p>
+          <p>${t("I was identified as gifted when I was a child, but I spent years trying not to be different. I struggled to find my place, and eventually I forgot that giftedness had ever been part of my story.",
+            "J'ai été identifiée HPI lorsque j'étais enfant, mais j'ai passé des années à essayer de ne pas être différente. J'avais du mal à trouver ma place et j'ai fini par oublier que le haut potentiel faisait partie de mon histoire.",
+            "Me identificaron con altas capacidades de pequeña, pero pasé años intentando no ser diferente. Me costaba encontrar mi lugar y acabé olvidando que las altas capacidades habían formado parte de mi historia.")}</p>
+          <p>${t("Years later, while living in Barcelona, a therapist brought it back into the conversation. I started reading, listening and asking questions. I wanted to understand myself, and I wanted to know what life felt like for other people who shared some of these experiences.",
+            "Des années plus tard, à Barcelone, une thérapeute a remis le sujet sur la table. J'ai commencé à lire, écouter et me poser des questions. Je voulais me comprendre et découvrir comment d'autres personnes vivaient certaines de ces expériences.",
+            "Años después, viviendo en Barcelona, una terapeuta volvió a sacar el tema. Empecé a leer, a escuchar y a hacer preguntas. Quería entenderme, y quería saber cómo vivían otras personas que compartían algunas de estas experiencias.")}</p>
+          <p>${t("But research could only take me so far. I needed to meet people.", "Mais les recherches ne suffisaient pas. J'avais besoin de rencontrer des gens.", "Pero la investigación solo me llevaba hasta cierto punto. Necesitaba conocer a gente.")}</p>
+          <p>${t("So I organised a meetup called “Am I gifted?” One person came. At the next one, seventeen did.", "J'ai donc organisé un meetup intitulé « Am I gifted? ». Une personne est venue. Au suivant, elles étaient dix-sept.", "Así que organicé un meetup llamado «Am I gifted?». Vino una persona. Al siguiente, diecisiete.")}</p>
+          <p>${t("That was the beginning of Gifted Zoo.", "C'est ainsi qu'est né Gifted Zoo.", "Así empezó Gifted Zoo.")}</p>
           <span class="gz-signature">Léa</span>
         </div>
         <div class="gz-pair">${image('selfie')}${image('sunset')}</div>
       </div>`) + section(`
-      <h2>${t("Every zebra's journey", "Le chemin de chaque zèbre")}</h2>
-      <p class="gz-story-intro">${t("Most of us were identified late, or forgot. The path usually has three steps, and the Zoo has a door for each.",
-        "La plupart d'entre nous ont été identifiés tard, ou ont oublié. Le chemin a souvent trois étapes, et le Zoo a une porte pour chacune.")}</p>
+      <div class="gz-duo">
+        <div>
+          <h2>${t("From understanding ourselves to enjoying life together.", "Se comprendre, puis profiter de la vie ensemble.", "De entendernos a disfrutar juntos de la vida.")}</h2>
+          <p>${t("I didn't want to build only a place to talk about the challenges of giftedness. I wanted a social club where we could have fun, discover interesting things, make friends and feel genuinely alive.",
+            "Je ne voulais pas simplement créer un lieu où parler des difficultés liées au haut potentiel. Je voulais un club social où l'on pourrait s'amuser, découvrir des choses intéressantes, se faire des amis et se sentir pleinement vivant.",
+            "No quería crear solo un lugar para hablar de las dificultades de las altas capacidades. Quería un club social donde pudiéramos divertirnos, descubrir cosas interesantes, hacer amigos y sentirnos de verdad vivos.")}</p>
+          <p>${t("Gifted Zoo began in Barcelona and is now growing in Paris and online. My ambition is to create an international network of curious people who feel at home with each other, wherever life takes them.",
+            "Né à Barcelone, Gifted Zoo grandit aujourd'hui à Paris et en ligne. Mon ambition est de créer un réseau international de personnes curieuses qui se sentent chez elles ensemble, où que la vie les mène.",
+            "Gifted Zoo nació en Barcelona y ahora crece en París y online. Mi ambición es crear una red internacional de personas curiosas que se sientan en casa juntas, allá donde las lleve la vida.")}</p>
+        </div>
+        ${doodle('togetherness/toast')}
+      </div>`, true) + section(`
+      <h2>${t("There's no single way to find your people.", "Chacun trouve ses semblables à sa manière.", "No hay una sola manera de encontrar a tu gente.")}</h2>
+      <p class="gz-story-intro">${t("Some of us first want to understand ourselves. Others are ready to meet people. Others simply want more stimulating experiences in their lives.", "Certains veulent d'abord se comprendre. D'autres sont prêts à rencontrer du monde. D'autres veulent simplement plus d'expériences stimulantes dans leur vie.", "Algunos primero quieren entenderse. Otros ya están listos para conocer gente. Otros simplemente quieren más experiencias estimulantes en su vida.")}</p>
       ${three([
-        [t("Accept", "Accepter"), t("The doubt, the reading, “maybe I'm not enough”.", "Le doute, les lectures, « je ne suis peut-être pas assez »."), textLink('#podcast', t("The podcast", "Le podcast"))],
-        [t("Meet", "Rencontrer"), t("“Where are my people?” Understanding yourself through others.", "« Où sont les miens ? » Se comprendre au contact des autres."), textLink(path('events'), t("Open events", "Les événements ouverts"))],
-        [t("Enjoy &amp; grow", "Profiter &amp; grandir"), t("Stimulation, joy, ten lives. Turning the gift into a real gift.", "Stimulation, joie, dix vies. Faire du don un vrai cadeau."), textLink(path('join'), t("The club", "Le club"))]
-      ])}`, true) + section(`
+        [t("Explore", "Explorer", "Explorar"), t("Listen to the stories and discover new perspectives.", "Écouter des témoignages et découvrir de nouvelles perspectives.", "Escuchar historias y descubrir nuevas perspectivas."), textLink('#podcast', t("The podcast", "Le podcast", "El pódcast"))],
+        [t("Meet", "Rencontrer", "Conocer"), t("Join an open event and experience the community.", "Participer à un événement ouvert et découvrir la communauté.", "Venir a un evento abierto y vivir la comunidad."), textLink(path('events'), t("Open events", "Les événements ouverts", "Eventos abiertos"))],
+        [t("Belong", "Appartenir", "Pertenecer"), t("Help shape a club where you can keep coming back.", "Contribuer à un club dans lequel on a envie de revenir.", "Ayudar a dar forma a un club al que siempre quieras volver."), textLink(path('join'), t("The club", "Le club", "El club"))]
+      ])}`) + section(`
       <div class="gz-duo" id="podcast">
         <div>
           <h2>Lea y las cebras</h2>
-          <p>${t("Stories of gifted and neurodivergent people, and what nobody explained to them. Episodes in English, French or Spanish: whatever language the guest and I share. A new season is on its way.",
-            "Des histoires de personnes surdouées et neurodivergentes, et de ce que personne ne leur a expliqué. Des épisodes en anglais, en français ou en espagnol : la langue que l'invité et moi partageons. Une nouvelle saison se prépare.")}</p>
+          <p>${t("In my podcast, I explore what it means to live, think and connect as a gifted or neurodivergent person. Conversations in English, French and Spanish, with people sharing their own experiences.",
+            "Dans mon podcast, j'explore ce que signifie vivre, penser et créer du lien lorsqu'on est HPI ou neurodivergent. Des conversations en anglais, français et espagnol, à partir d'expériences vécues.",
+            "En mi pódcast exploro lo que significa vivir, pensar y conectar siendo una persona con altas capacidades o neurodivergente. Conversaciones en inglés, francés y español, con personas que comparten sus propias experiencias.")}</p>
           <ul class="gz-episodes">${episodes.map(([lang, title]) => `<li><span>${lang}</span><span lang="${lang === 'ES' ? 'es' : L}">${title}</span></li>`).join('')}</ul>
-          <a class="btn" href="${podcast}">${t("Listen on Spotify", "Écouter sur Spotify")}</a>
+          <a class="btn" href="${podcast}">${t("Listen to the podcast", "Écouter le podcast", "Escuchar el pódcast")}</a>
         </div>
         <div class="gz-podcast-art"><img loading="lazy" src="/assets/brand/characters/zebra-mascot.webp" alt=""></div>
-      </div>`);
+      </div>`, true);
   }
   return '';
 };
@@ -206,9 +267,9 @@ window.initWaitlist = fr => {
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.success === false) throw new Error('signup failed');
       form.reset();
-      status.textContent = say("Welcome to the herd! You're on the waitlist. Check your inbox (and spam folder): we'll write to you soon.",
-        "Bienvenue dans la harde ! Tu es sur la liste d'attente. Regarde ta boîte mail (et tes spams) : on t'écrit très vite.",
-        "¡Te damos la bienvenida a la manada! Ya estás en la lista de espera. Mira tu correo (y la carpeta de spam): te escribiremos muy pronto.");
+      status.textContent = say("You're on the list! We'll be in touch as the club grows. In the meantime, you can explore our upcoming events.",
+        "Tu es sur la liste ! Nous te tiendrons au courant de l'évolution du club. En attendant, découvre nos prochains événements.",
+        "¡Ya estás en la lista! Te iremos contando cómo crece el club. Mientras tanto, puedes descubrir nuestros próximos eventos.");
     } catch (_) {
       status.textContent = say("Oops, that didn't work. Please try again in a moment, or email us at hello@giftedzoo.club.",
         "Oups, l'inscription n'a pas marché. Réessaie dans un instant, ou écris-nous à hello@giftedzoo.club.",

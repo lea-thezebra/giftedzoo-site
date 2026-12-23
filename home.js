@@ -35,71 +35,88 @@ module.exports = ({fr, L = fr ? "fr" : "en", t, btn, link, url, luma, pod, cal})
   const hero = `<section class="gz-hero">
   <div class="wrap gz-hero-grid">
     <div class="gz-hero-copy">
-      <p class="kicker">${spark}${t('Gifted &amp; 2E adults · Barcelona · Paris · Online', 'Adultes surdoués &amp; 2E · Barcelone · Paris · En ligne')}</p>
-      <h1>${t('A home for <span class="mark">wild minds.' + underline + '</span>', 'Un foyer pour les <span class="mark">esprits indomptés.' + underline + '</span>', 'Un hogar para <span class="mark">mentes indómitas.' + underline + '</span>')}</h1>
-      <p class="lead">${t('The social club for curious, intense, hard-to-box minds.', 'Le club social des esprits curieux, intenses et inclassables.')}</p>
-      <p>${t('Salons, walks, workshops, games and long dinners with people who think and feel the way you do. Come as you are: no test, no application.', 'Salons, balades, ateliers, jeux et longs dîners avec des gens qui pensent et ressentent comme toi. Viens comme tu es : sans test, sans candidature.')}</p>
-      <div class="actions">${btn(3, cal + t('Explore our events', 'Découvrir nos événements'))}${btn(1, t('Find your zebra', 'Trouve ton zèbre'), true)}</div>
+      <p class="kicker">${spark}${t('Paris · Barcelona · Online', 'Paris · Barcelone · En ligne', 'París · Barcelona · Online')}</p>
+      <h1>${t('A home for <span class="mark">wild minds.' + underline + '</span>', 'Un lieu pour les <span class="mark">esprits indomptables.' + underline + '</span>', 'Un hogar para <span class="mark">mentes indómitas.' + underline + '</span>')}</h1>
+      <p class="lead">${t('The social club for curious, intense, hard-to-box minds.', 'Le club social des esprits curieux, intenses et difficiles à mettre dans une case.', 'El club social para mentes curiosas, intensas y difíciles de encasillar.')}</p>
+      <p>${t('We bring gifted and twice-exceptional adults together through stimulating conversations, cultural experiences and shared adventures. A place to meet people who get you, and enjoy being yourself.',
+        'Gifted Zoo réunit des adultes à haut potentiel intellectuel (HPI) et doublement exceptionnels (2E) autour de conversations stimulantes, d’expériences culturelles et de découvertes partagées. Un endroit pour rencontrer des personnes qui te comprennent et profiter pleinement de qui tu es.',
+        'Reunimos a adultos con altas capacidades y doblemente excepcionales (2E) en torno a conversaciones estimulantes, experiencias culturales y aventuras compartidas. Un lugar para conocer a gente que te entiende y disfrutar de ser como eres.')}</p>
+      <div class="actions">${btn(3, cal + t('Explore our events', 'Découvrir les événements', 'Descubre nuestros eventos'))}${btn(1, t('Find your zebra', 'Trouver mon zèbre', 'Encuentra tu cebra'), true)}</div>
     </div>
     <figure class="gz-hero-photo">
-      <picture><source media="(max-width:720px)" srcset="${BRAND.heroPhotoMobile}"><img fetchpriority="high" src="${BRAND.heroPhoto}" alt="${t('Members of Gifted Zoo together at sunset above Barcelona', 'Des membres de Gifted Zoo réunis au coucher du soleil au-dessus de Barcelone')}"></picture>
-      <figcaption>${t('The herd, Barcelona', 'La harde, Barcelone')}</figcaption>
+      <picture><source media="(max-width:720px)" srcset="${BRAND.heroPhotoMobile}"><img fetchpriority="high" src="${BRAND.heroPhoto}" alt="${t('Members of Gifted Zoo together at sunset above Barcelona', 'Des membres de Gifted Zoo réunis au coucher du soleil au-dessus de Barcelone', 'Miembros de Gifted Zoo juntos al atardecer sobre Barcelona')}"></picture>
+      <figcaption>${t('The herd, Barcelona', 'La tribu, Barcelone', 'La manada, Barcelona')}</figcaption>
     </figure>
   </div>
 </section>`
 
-  const facts = [
-    [t('What', 'Quoi'), t('A social club. We meet in Barcelona, in Paris and online to talk, explore, create and play.', 'Un club social. On se retrouve à Barcelone, à Paris et en ligne pour discuter, explorer, créer et jouer.')],
-    [t('For whom', 'Pour qui'), t('Gifted (HPI) and twice-exceptional adults, and every curious, intense mind that never quite fit the box.', 'Les adultes surdoués (HPI) et doublement exceptionnels, et tous les esprits curieux et intenses qui ne sont jamais vraiment rentrés dans la case.')],
-    [t('Why', 'Pourquoi'), t('Because being gifted can be a happy thing when you’re with your people. Here, you don’t have to shrink.', 'Parce qu’être surdoué peut être heureux quand on est avec les siens. Ici, tu n’as pas besoin de te faire petit.')]
-  ]
-
   const rooms = [
-    ['think', 'salon', t('Think', 'Penser'), t('Salons and conversations that go deep fast. Someone always brings a new obsession.', 'Des salons et des conversations qui vont vite au fond. Quelqu’un apporte toujours une nouvelle obsession.')],
-    ['connect', 'table', t('Connect', 'Se relier'), t('Coffees, long dinners and afterworks, where small talk is optional.', 'Cafés, longs dîners et afterworks, où les banalités sont facultatives.')],
-    ['explore', 'hike', t('Explore', 'Explorer'), t('Walks, hikes and city wanderings. Thinking is better with your legs moving.', 'Balades, randonnées et errances en ville. On pense mieux quand les jambes bougent.')],
-    ['play', 'notes', t('Create &amp; play', 'Créer &amp; jouer'), t('Workshops, games and creative experiments, for the joy of it.', 'Ateliers, jeux et expériences créatives, pour le plaisir.')]
+    ['think', 'salon', t('Intellectual salons', 'Salons intellectuels', 'Salones intelectuales'), t('Follow an interesting question wherever it leads.', 'Suivre ensemble une question intéressante, où qu’elle nous mène.', 'Seguir una pregunta interesante allá donde nos lleve.')],
+    ['explore', 'hike', t('Walks &amp; explorations', 'Balades et explorations', 'Paseos y exploraciones'), t('Move, discover and talk without a fixed agenda.', 'Bouger, découvrir et échanger sans scénario imposé.', 'Moverse, descubrir y charlar sin un guion fijo.')],
+    ['connect', 'table', t('Afterworks &amp; gatherings', 'Afterworks et rencontres', 'Afterworks y encuentros'), t('Meet new faces and pick up a conversation worth having.', 'Faire connaissance et partager des conversations qui nous font du bien.', 'Conocer caras nuevas y empezar una conversación que merezca la pena.')],
+    ['play', 'notes', t('Workshops &amp; creative experiences', 'Ateliers et expériences créatives', 'Talleres y experiencias creativas'), t('Try something new, make something together, or explore a topic more deeply.', 'Essayer, apprendre, créer et approfondir ensemble.', 'Probar algo nuevo, crear algo juntos o explorar un tema más a fondo.')]
   ]
 
   const gallery = [['group', 'g1'], ['selfie', 'g2'], ['garden', 'g3'], ['coffee', 'g4'], ['street', 'g5']]
 
   const body = `
-<section class="gz-facts"><div class="wrap">
-  <h2 class="sr">${t('Gifted Zoo in thirty seconds', 'Gifted Zoo en trente secondes')}</h2>
-  <div class="gz-facts-grid">${facts.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
-  <p class="gz-not">${t('Not therapy. Not an academic society. Not an elite club. <strong>A place to meet, explore and belong.</strong>', 'Pas une thérapie. Pas une société savante. Pas un club élitiste. <strong>Un lieu pour se rencontrer, explorer et appartenir.</strong>')}</p>
-</div></section>
-
-<section class="gz-rooms"><div class="wrap">
-  <div class="gz-head"><h2>${t('One house, <em>many rooms</em>', 'Une maison, <em>plein de pièces</em>')}</h2>
-  <p>${t('Picture a bright shared house with a wild garden. Each room holds a different kind of experience. The house is what we share; the rooms keep it surprising.', 'Imagine une grande maison lumineuse entourée d’un jardin sauvage. Chaque pièce propose une expérience différente. La maison, c’est ce qu’on partage ; les pièces, c’est ce qui nous surprend.')}</p></div>
-  <div class="gz-room-grid">${rooms.map(([s, k, h, p]) => `<article class="room">${photo(k)}<div>${sketches[s]}<h3>${h}</h3><p>${p}</p></div></article>`).join('')}</div>
-  <div class="actions">${btn(2, t('See what we do', 'Voir ce qu’on fait'), true)}</div>
+<section class="section gz-recog"><div class="wrap gz-duo">
+  <div>
+    <h2>${t('Ever felt like you were <em>too much and not quite enough?</em>', 'Tu as parfois l’impression d’être <em>trop, et pas assez à la fois ?</em>', '¿Alguna vez has sentido que eras <em>demasiado y, a la vez, no suficiente?</em>')}</h2>
+    <p>${t('You want to follow every thread of a conversation. You get lost in new interests. You crave depth, variety, connection, and sometimes wonder why fitting in takes so much effort.',
+      'Tu voudrais explorer toutes les pistes d’une conversation. Tu te passionnes pour de nouveaux sujets. Tu cherches de la profondeur, de la variété, du lien, et tu te demandes parfois pourquoi s’intégrer demande autant d’efforts.',
+      'Quieres seguir cada hilo de una conversación. Te pierdes en intereses nuevos. Buscas profundidad, variedad, conexión, y a veces te preguntas por qué encajar cuesta tanto esfuerzo.')}</p>
+    <p class="gz-punch">${t('Here, you don’t have to turn down the volume on who you are.', 'Ici, tu n’as pas besoin de mettre ton intensité en sourdine.', 'Aquí no tienes que bajar el volumen de quien eres.')}</p>
+  </div>
+  ${ill('unboxable/stripe-outside-frame', 'gz-doodle')}
 </div></section>
 
 <section class="gz-herd">
-  <picture><source media="(max-width:720px)" srcset="${BRAND.herdMobile}" width="1122" height="1402"><img loading="lazy" src="${BRAND.herdDesktop}" width="1913" height="822" alt="${t('The five zebras of the Zoo gathered around a waterhole with the zebra-unicorn mascot: Cosmic, Deep, Dream, Wild and Storm', 'Les cinq zèbres du Zoo réunis autour d’un point d’eau avec la mascotte zèbre-licorne : Cosmic, Deep, Dream, Wild et Storm')}"></picture>
+  <picture><source media="(max-width:720px)" srcset="${BRAND.herdMobile}" width="1122" height="1402"><img loading="lazy" src="${BRAND.herdDesktop}" width="1913" height="822" alt="${t('The five zebras of the Zoo gathered around a waterhole with the zebra-unicorn mascot: Cosmic, Deep, Dream, Wild and Storm', 'Les cinq zèbres du Zoo réunis autour d’un point d’eau avec la mascotte zèbre-licorne : Cosmique, Profond, Rêveur, Sauvage et Orage', 'Las cinco cebras del Zoo reunidas alrededor de una charca con la mascota cebra-unicornio: Cósmica, Profunda, Soñadora, Salvaje y Tormenta')}"></picture>
   <div class="wrap gz-herd-copy">
-    <h2>${t('Different stripes. <em>One herd.</em>', 'Des rayures différentes. <em>Une seule harde.</em>')}</h2>
-    <p>${t('Five kinds of zebras live in the Zoo, and the zebra-unicorn keeps the house. Which one are you?', 'Cinq sortes de zèbres vivent au Zoo, et le zèbre-licorne garde la maison. Lequel es-tu ?')}</p>
-    <ul class="gz-zebras">${zebras.map(([k, c, n, v]) => `<li style="--z:${c}"><strong>${n[LI]}</strong> ${v[LI]}</li>`).join('')}</ul>
-    <div class="actions">${btn(1, t('Find your zebra', 'Trouve ton zèbre'))}<span class="gz-note">4 min · 24 questions</span></div>
+    <h2>${t('Different stripes. <em>One herd.</em>', 'Des rayures différentes. <em>Une seule tribu.</em>', 'Rayas distintas. <em>Una sola manada.</em>')}</h2>
   </div>
 </section>
 
+<section class="gz-rooms"><div class="wrap">
+  <div class="gz-head"><h2>${t('Good company. Good questions. <em>Good adventures.</em>', 'De belles rencontres, de bonnes questions, <em>et de nouvelles aventures.</em>', 'Buena compañía. Buenas preguntas. <em>Buenas aventuras.</em>')}</h2>
+  <p>${t('One evening we might explore a fascinating idea. The next, we’re walking through the city, trying something creative or talking over a cup of tea.',
+    'Un soir, on explore une idée fascinante. Le suivant, on marche en ville, on découvre une activité créative ou on discute autour d’un thé.',
+    'Una tarde exploramos una idea fascinante. La siguiente, paseamos por la ciudad, probamos algo creativo o charlamos con una taza de té.')}</p></div>
+  <div class="gz-room-grid">${rooms.map(([s, k, h, p]) => `<article class="room">${photo(k)}<div>${sketches[s]}<h3>${h}</h3><p>${p}</p></div></article>`).join('')}</div>
+  <div class="actions">${btn(2, t('See what we do', 'Découvrir nos expériences', 'Ver qué hacemos'), true)}</div>
+</div></section>
+
 <section class="gz-people"><div class="wrap">
-  <div class="gz-head"><h2>${t('A real herd, <em>already meeting</em>', 'Une vraie harde, <em>qui se retrouve déjà</em>')}</h2>
-  <p>${t('No avatars here. These are our members, at our salons, walks and dinners.', 'Pas d’avatars ici. Ce sont nos membres, à nos salons, balades et dîners.')}</p></div>
+  <div class="gz-head"><h2>${t('A club for people, <em>not labels.</em>', 'Un club pour les personnes, <em>pas pour les étiquettes.</em>', 'Un club para personas, <em>no para etiquetas.</em>')}</h2>
+  <div><p>${t('Giftedness can look very different from one person to the next. Some of us were identified as children, some much later, and some are still exploring what the word means for them.',
+    'Le haut potentiel peut s’exprimer de bien des façons. Certains l’ont découvert enfants, d’autres beaucoup plus tard, et d’autres explorent encore ce que cela signifie pour eux.',
+    'Las altas capacidades pueden ser muy distintas de una persona a otra. Algunos lo supimos de pequeños, otros mucho más tarde, y otros todavía exploran lo que esa palabra significa para ellos.')}</p>
+  <p>${t('What brings us together is the desire to connect without constantly editing ourselves.', 'Ce qui nous réunit, c’est l’envie de créer du lien sans avoir constamment à nous censurer.', 'Lo que nos une es el deseo de conectar sin tener que estar corrigiéndonos todo el rato.')}</p></div></div>
   <div class="gz-gallery">${gallery.map(([k, c]) => `<figure class="${c}">${photo(k)}</figure>`).join('')}
-    <blockquote class="g6">${t('“It feels like you’re my new family.”', '« C’est comme si vous étiez ma nouvelle famille. »')}<cite>${t('Member, Barcelona', 'Membre, Barcelone')}</cite></blockquote>
+    <blockquote class="g6">${t('“It feels like you’re my new family.”', '« C’est comme si vous étiez ma nouvelle famille. »', '«Es como si fuerais mi nueva familia.»')}<cite>${t('Member, Barcelona', 'Membre, Barcelone', 'Miembro, Barcelona')}</cite></blockquote>
   </div>
 </div></section>
 
+<section class="section alt gz-quizband"><div class="wrap gz-duo">
+  <div>
+    <h2>${t('What’s your way of <em>exploring the world?</em>', 'Quelle est ta manière <em>d’explorer le monde ?</em>', '¿Cuál es tu manera <em>de explorar el mundo?</em>')}</h2>
+    <p>${t('Are you drawn to patterns, feelings, imagination, the senses or action? Discover the zebra that resonates with you in our playful four-minute quiz.',
+      'Les systèmes, les émotions, l’imagination, les sensations ou l’action ? Découvre le zèbre qui te ressemble dans notre quiz ludique de quatre minutes.',
+      '¿Te atraen los patrones, las emociones, la imaginación, los sentidos o la acción? Descubre la cebra que resuena contigo en nuestro test lúdico de cuatro minutos.')}</p>
+    <div class="actions">${btn(1, t('Find your zebra', 'Trouver mon zèbre', 'Encuentra tu cebra'))}</div>
+    <p class="gz-note">${t('Five profiles. No diagnosis. Just a little curiosity.', 'Cinq profils. Aucun diagnostic. Juste un peu de curiosité.', 'Cinco perfiles. Ningún diagnóstico. Solo un poco de curiosidad.')}</p>
+  </div>
+  <ul class="gz-zebras gz-zebra-cards">${zebras.map(([k, c, n, v]) => `<li style="--z:${c}"><img src="/assets/brand/characters/zebra-${k}.webp" alt="" loading="lazy"><strong>${n[LI]}</strong> <span>${v[LI]}</span></li>`).join('')}</ul>
+</div></section>
+
 <section class="gz-meet"><div class="wrap gz-meet-grid">
-  <div><h2>${t('Come and meet <em>the herd</em>', 'Viens rencontrer <em>la harde</em>')}</h2>
-  <p>${t('Events are open to everyone curious. No application, no test. Come once, come three times. If it feels like home, it probably is.', 'Les événements sont ouverts à tous les curieux. Pas de candidature, pas de test. Viens une fois, viens trois fois. Si tu t’y sens chez toi, c’est sûrement ta place.')}</p>
-  <div class="actions">${btn(3, cal + t('Explore our events', 'Découvrir nos événements'))}${link(luma, t('Subscribe on Luma', 'S’abonner sur Luma'), 'gz-text-link')}</div></div>
-  <aside class="gz-pod">${sketches.talk}<h3>${t('Not ready to come yet?', 'Pas encore prêt·e à venir ?')}</h3><p>${t('Start by listening. In Lea y las cebras, Léa talks with gifted adults about what nobody explained to them.', 'Commence par écouter. Dans Lea y las cebras, Léa parle avec des adultes surdoués de ce que personne ne leur a expliqué.')}</p>${link(pod, t('Listen to the podcast', 'Écouter le podcast'), 'gz-text-link')}</aside>
+  <div><h2>${t('Find your people <em>in real life.</em>', 'Rencontre tes semblables, <em>en vrai.</em>', 'Encuentra a tu gente <em>en la vida real.</em>')}</h2>
+  <p>${t('Join an upcoming gathering in Paris, Barcelona or online. Start with one event and see how it feels. You don’t need to be a member to attend an open event.',
+    'Rejoins-nous lors d’un prochain événement à Paris, Barcelone ou en ligne. Viens une première fois et vois comment tu te sens. Pas besoin d’être membre pour participer aux événements ouverts.',
+    'Ven a un próximo encuentro en París, Barcelona u online. Empieza con un evento y mira cómo te sientes. No hace falta ser miembro para asistir a un evento abierto.')}</p>
+  <div class="actions">${btn(3, cal + t('View upcoming events', 'Voir les prochains événements', 'Ver los próximos eventos'))}${link(luma, t('Subscribe on Luma', 'S’abonner sur Luma', 'Suscríbete en Luma'), 'gz-text-link')}</div></div>
+  <figure class="gz-meet-art">${ill('togetherness/people-talking', 'gz-doodle')}</figure>
 </div></section>`
 
   return {hero, body}

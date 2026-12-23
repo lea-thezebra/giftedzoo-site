@@ -44,9 +44,9 @@ window.initWaitlist = fr => {
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.success === false) throw new Error('signup failed');
       form.reset();
-      status.textContent = say("Welcome to the herd! You're on the waitlist. Check your inbox (and spam folder): we'll write to you soon.",
-        "Bienvenue dans la harde ! Tu es sur la liste d'attente. Regarde ta boîte mail (et tes spams) : on t'écrit très vite.",
-        "¡Te damos la bienvenida a la manada! Ya estás en la lista de espera. Mira tu correo (y la carpeta de spam): te escribiremos muy pronto.");
+      status.textContent = say("You're on the list! We'll be in touch as the club grows. In the meantime, you can explore our upcoming events.",
+        "Tu es sur la liste ! Nous te tiendrons au courant de l'évolution du club. En attendant, découvre nos prochains événements.",
+        "¡Ya estás en la lista! Te iremos contando cómo crece el club. Mientras tanto, puedes descubrir nuestros próximos eventos.");
     } catch (_) {
       status.textContent = say("Oops, that didn't work. Please try again in a moment, or email us at hello@giftedzoo.club.",
         "Oups, l'inscription n'a pas marché. Réessaie dans un instant, ou écris-nous à hello@giftedzoo.club.",
