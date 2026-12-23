@@ -224,3 +224,8 @@ img.sketch{width:auto;height:64px;max-width:110px;object-fit:contain;display:blo
 .logo{display:flex;align-items:center;gap:10px}
 .logo .mono{height:34px;width:auto;display:block}
 footer .logo .mono{height:40px}
+
+/* The Herd: official art, never cropped; its sky melts into the ivory page */
+.gz-herd{background:var(--ivory)}
+.gz-herd picture img{aspect-ratio:auto;width:100%;height:auto;object-fit:contain;max-width:1600px;margin-inline:auto}
+@media(max-width:720px){.gz-herd picture img{aspect-ratio:auto}}

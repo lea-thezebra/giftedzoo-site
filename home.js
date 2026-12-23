@@ -1,8 +1,8 @@
 // Home page for the Golden Hour identity. Returns {hero, body}.
 // Image slots live in BRAND so validated assets can replace the placeholders in one place.
 const BRAND = {
-  herdDesktop: '/assets/brand/herd-desktop.svg', // 21:9 panorama
-  herdMobile: '/assets/brand/herd-mobile.svg',   // 4:5 portrait
+  herdDesktop: '/assets/brand/herd/herd-wide.webp', // 1913×822
+  herdMobile: '/assets/brand/herd/herd-mobile.webp', // 1122×1402 (4:5)
   heroPhoto: '/assets/hero-sunset.jpg',
   heroPhotoMobile: '/assets/hero-sunset-m.jpg'
 }
@@ -77,8 +77,7 @@ module.exports = ({fr, t, btn, link, url, luma, pod, cal}) => {
 </div></section>
 
 <section class="gz-herd">
-  <!-- Interim until herd-wide.webp / herd-mobile.webp arrive: the six characters in a row -->
-  <div class="wrap gz-lineup" role="img" aria-label="${t('The five zebras of the Zoo and the zebra-unicorn mascot', 'Les cinq zèbres du Zoo et la mascotte zèbre-licorne')}">${['storm','dream','mascot','wild','deep','cosmic'].map(k => `<img loading="lazy" class="${k}" src="/assets/brand/characters/zebra-${k}.webp" alt="">`).join('')}</div>
+  <picture><source media="(max-width:720px)" srcset="${BRAND.herdMobile}" width="1122" height="1402"><img loading="lazy" src="${BRAND.herdDesktop}" width="1913" height="822" alt="${t('The five zebras of the Zoo gathered around a waterhole with the zebra-unicorn mascot: Cosmic, Deep, Dream, Wild and Storm', 'Les cinq zèbres du Zoo réunis autour d’un point d’eau avec la mascotte zèbre-licorne : Cosmic, Deep, Dream, Wild et Storm')}"></picture>
   <div class="wrap gz-herd-copy">
     <h2>${t('Different stripes. <em>One herd.</em>', 'Des rayures différentes. <em>Une seule harde.</em>')}</h2>
     <p>${t('Five kinds of zebras live in the Zoo, and the zebra-unicorn keeps the house. Which one are you?', 'Cinq sortes de zèbres vivent au Zoo, et le zèbre-licorne garde la maison. Lequel es-tu ?')}</p>
