@@ -212,3 +212,10 @@ footer small{border-color:rgba(255,245,227,.18)}
 .gz-podcast-art img{border:0;border-radius:0;max-height:440px;object-fit:contain}
 .reading summary img{width:56px;height:44px;object-fit:contain}
 @media(max-width:720px){.gz-lineup{flex-wrap:wrap;gap:8px 0}.gz-lineup img{flex:0 0 33%;max-height:150px}.gz-lineup .mascot{order:-1;flex-basis:60%;max-height:230px}}
+
+/* Illustration kit: editorial doodles, habitats, extras */
+img.sketch{width:auto;height:64px;max-width:110px;object-fit:contain;display:block;margin-bottom:.6rem}
+.gz-pod img.sketch{height:72px}
+.gz-habitat{width:100%;height:auto;border-radius:18px;border:2px solid var(--cocoa);margin:1rem 0}
+.friend-pic{border:0!important;border-radius:0!important}
+.result .note img{border:0;border-radius:0;object-fit:contain;background:none}

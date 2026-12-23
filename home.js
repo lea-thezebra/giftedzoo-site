@@ -9,11 +9,13 @@ const BRAND = {
 
 // Hand-drawn style sketches for the four universes (temporary until the illustrated library arrives).
 const sk = (d, accent) => `<svg class="sketch" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${accent ? `<g fill="#E8AF25" stroke="none">${accent}</g>` : ''}${d}</g></svg>`
+const ill = (k, cls = 'sketch') => `<img class="${cls}" src="/assets/brand/illustrations/${k}.webp" alt="" loading="lazy">`
 const sketches = {
-  think: sk('<path d="M8 46c8-3 16-3 24 2 8-5 16-5 24-2V16c-8-3-16-3-24 2-8-5-16-5-24-2z"/><path d="M32 18v30"/><path d="M14 24c4-1 8-1 12 1M14 31c4-1 8-1 12 1M38 25c4-2 8-2 12-1"/>', '<circle cx="47" cy="12" r="5"/>'),
-  connect: sk('<path d="M12 26h30v10c0 9-6 15-15 15s-15-6-15-15z"/><path d="M42 30c6 0 9 3 8 7s-5 6-9 5"/><path d="M8 56h40"/><path d="M22 10c-3 4 3 6 0 10M31 8c-3 4 3 6 0 10"/>', '<path d="M15 29h24v6c0 7-5 12-12 12s-12-5-12-12z" opacity=".55"/>'),
-  explore: sk('<circle cx="32" cy="32" r="22"/><path d="M32 6v5M32 53v5M6 32h5M53 32h5"/><path d="M38 24l-4 11-10 5 4-11z"/>', '<path d="M38 24l-4 11-6-6z"/>'),
-  play: sk('<path d="M14 50c6-2 9-7 9-12l18-22c2-2 6 1 4 4L27 42c-5 1-9 5-9 9"/><path d="M14 50c-2 2-5 2-6 1"/><path d="M44 44l6-6 6 6-6 6z"/>', '<circle cx="20" cy="46" r="5"/>')
+  think: ill('think/open-book'),
+  connect: ill('connect/tea-cups'),
+  explore: ill('explore/walking-boots'),
+  play: ill('create-play/dice-puzzle'),
+  talk: ill('connect/conversation')
 }
 const underline = '<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17C60 7 130 5 296 12M30 21c70-6 150-8 230-5" fill="none" stroke="#E8AF25" stroke-width="5" stroke-linecap="round"/></svg>'
 const spark = '<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 6.3 2.7 8.2 9 9-6.3.8-8.2 2.7-9 9-.8-6.3-2.7-8.2-9-9 6.3-.8 8.2-2.7 9-9z" fill="currentColor"/></svg>'
@@ -97,7 +99,7 @@ module.exports = ({fr, t, btn, link, url, luma, pod, cal}) => {
   <div><h2>${t('Come and meet <em>the herd</em>', 'Viens rencontrer <em>la harde</em>')}</h2>
   <p>${t('Events are open to everyone curious. No application, no test. Come once, come three times. If it feels like home, it probably is.', 'Les événements sont ouverts à tous les curieux. Pas de candidature, pas de test. Viens une fois, viens trois fois. Si tu t’y sens chez toi, c’est sûrement ta place.')}</p>
   <div class="actions">${btn(3, cal + t('Explore our events', 'Découvrir nos événements'))}${link(luma, t('Subscribe on Luma', 'S’abonner sur Luma'), 'gz-text-link')}</div></div>
-  <aside class="gz-pod">${sketches.connect}<h3>${t('Not ready to come yet?', 'Pas encore prêt·e à venir ?')}</h3><p>${t('Start by listening. In Lea y las cebras, Léa talks with gifted adults about what nobody explained to them.', 'Commence par écouter. Dans Lea y las cebras, Léa parle avec des adultes surdoués de ce que personne ne leur a expliqué.')}</p>${link(pod, t('Listen to the podcast', 'Écouter le podcast'), 'gz-text-link')}</aside>
+  <aside class="gz-pod">${sketches.talk}<h3>${t('Not ready to come yet?', 'Pas encore prêt·e à venir ?')}</h3><p>${t('Start by listening. In Lea y las cebras, Léa talks with gifted adults about what nobody explained to them.', 'Commence par écouter. Dans Lea y las cebras, Léa parle avec des adultes surdoués de ce que personne ne leur a expliqué.')}</p>${link(pod, t('Listen to the podcast', 'Écouter le podcast'), 'gz-text-link')}</aside>
 </div></section>`
 
   return {hero, body}
