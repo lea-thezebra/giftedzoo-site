@@ -1,4 +1,4 @@
-window.showResult = async function({primary,secondary,habitat,percentages,balanced,profile,code}) {
+window.showResult = async function({primary,secondary,habitat,percentages,profile,code}) {
   const lang=document.documentElement.lang,fr=lang==='fr',t=(en,frText)=>fr?frText:en;
   const path=fr?'/fr/':'/', main=document.querySelector('#main');
   const names=['cosmic','deep','dream','wild','storm'], locations=['forest','mountain','savanna','delta'];

@@ -36,10 +36,9 @@
     const level = key => Math.round(3 + axes[key] / length[key]);
     const habitat = (axes.sg > 0 ? 2 : 0) + (axes.fr > 0 ? 1 : 0);
     const profile = axes.br + axes.in + axes.ex;
-    const balanced = Math.max(...stripes) - Math.min(...stripes) <= 4;
     const code = 'GZ-' + ids[primary] + ids[secondary] + '-B' + level('br') + level('sg') +
       '-I' + level('in') + '-E' + level('ex');
-    return {primary, secondary, habitat, percentages, balanced, profile, code};
+    return {primary, secondary, habitat, percentages, profile, code};
   }
 
   let controller;
