@@ -50,8 +50,8 @@
     const {questions} = window.GZdata;
     const intro = main.innerHTML;
     const total = questions.length;
-    const lang = fr === true || fr === 'fr' ? 'fr' : 'en';
-    const t = (en, french) => lang === 'fr' ? french : en;
+    const lang = fr === true || fr === 'fr' ? 'fr' : fr === 'es' ? 'es' : 'en';
+    const t = (en, french, es) => lang === 'fr' ? french : lang === 'es' ? (es ?? (window.GZes || {})[en] ?? en) : en;
     const blank = () => ({index: 0, answers: questions.map(() => []), complete: false});
     let state = blank();
     const visit = hash => history.pushState(null, '', location.pathname + location.search + hash);
@@ -74,10 +74,10 @@
 
     // Only the quiz language switch should retain the current screen.
     function syncLinks() {
-      const prefix = lang === 'fr' ? '/find-your-zebra' : '/fr/find-your-zebra';
+      const prefixes = ['/find-your-zebra', '/fr/find-your-zebra', '/es/find-your-zebra'];
       const progress = ['#questions', '#result'].includes(location.hash) ? location.hash : '';
-      for (const link of document.querySelectorAll('header a[href]')) {
-        if (link.origin === location.origin && link.pathname.replace(/\/$/, '') === prefix) link.hash = progress;
+      for (const link of document.querySelectorAll('header .langs a[href]')) {
+        if (link.origin === location.origin && prefixes.includes(link.pathname.replace(/\/$/, ''))) link.hash = progress;
       }
     }
 
@@ -87,7 +87,7 @@
     function render() {
       const n = state.index;
       const [title, ...options] = questions[n][lang];
-      const number = t('Question ' + (n + 1) + ' of ' + total, 'Question ' + (n + 1) + ' sur ' + total);
+      const number = t('Question ' + (n + 1) + ' of ' + total, 'Question ' + (n + 1) + ' sur ' + total, 'Pregunta ' + (n + 1) + ' de ' + total);
       const next = n === total-1 ? t('Draw my zebra', 'Dessiner mon zèbre') : t('Next', 'Suivant');
       main.innerHTML = `
         <section class="gz-quiz" aria-labelledby="gz-question">
@@ -117,7 +117,7 @@
 
       function update(announce) {
         nextButton.disabled = !picked.length;
-        const ranks = t(['First choice', 'Second choice'], ['Premier choix', 'Deuxième choix']);
+        const ranks = t(['First choice', 'Second choice'], ['Premier choix', 'Deuxième choix'], ['Primera opción', 'Segunda opción']);
         choices.forEach((button, i) => {
           const rank = picked.indexOf(i);
           button.setAttribute('aria-pressed', String(rank !== -1));

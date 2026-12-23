@@ -234,3 +234,9 @@ footer .logo .mono{height:40px}
 .logo .wordmark{height:40px;width:auto}
 footer .logo .wordmark{height:48px}
 @media(max-width:520px){.logo .wordmark{height:31px}}
+
+/* Language switcher: EN · FR · ES */
+.langs{display:flex;align-items:center;gap:2px}
+.langs a{padding:6px 7px;border-radius:8px;color:var(--soft);font:600 .82rem var(--text);letter-spacing:.05em;text-decoration:none}
+.langs a:hover{color:var(--cocoa)}
+.langs a[aria-current]{color:var(--cocoa);box-shadow:inset 0 -3px 0 var(--saffron)}

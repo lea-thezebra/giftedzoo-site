@@ -21,21 +21,22 @@ const underline = '<svg class="scribble" viewBox="0 0 300 24" preserveAspectRati
 const spark = '<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 6.3 2.7 8.2 9 9-6.3.8-8.2 2.7-9 9-.8-6.3-2.7-8.2-9-9 6.3-.8 8.2-2.7 9-9z" fill="currentColor"/></svg>'
 
 const zebras = [
-  ['cosmic', '#706C9D', ['Cosmic', 'Cosmique'], ['understands', 'comprend']],
-  ['deep', '#497E8D', ['Deep', 'Profond'], ['feels', 'ressent']],
-  ['dream', '#C38B99', ['Dream', 'Rêveur'], ['imagines', 'imagine']],
-  ['wild', '#718653', ['Wild', 'Sauvage'], ['explores', 'explore']],
-  ['storm', '#D59235', ['Storm', 'Orage'], ['acts', 'agit']]
+  ['cosmic', '#706C9D', ['Cosmic', 'Cosmique', 'Cósmica'], ['understands', 'comprend', 'comprende']],
+  ['deep', '#497E8D', ['Deep', 'Profond', 'Profunda'], ['feels', 'ressent', 'siente']],
+  ['dream', '#C38B99', ['Dream', 'Rêveur', 'Soñadora'], ['imagines', 'imagine', 'imagina']],
+  ['wild', '#718653', ['Wild', 'Sauvage', 'Salvaje'], ['explores', 'explore', 'explora']],
+  ['storm', '#D59235', ['Storm', 'Orage', 'Tormenta'], ['acts', 'agit', 'actúa']]
 ]
 
-module.exports = ({fr, t, btn, link, url, luma, pod, cal}) => {
+module.exports = ({fr, L = fr ? "fr" : "en", t, btn, link, url, luma, pod, cal}) => {
+  const LI = {en: 0, fr: 1, es: 2}[L]
   const photo = (k, alt = '') => `<img loading="lazy" decoding="async" src="/assets/${k}.jpg" alt="${alt}">`
 
   const hero = `<section class="gz-hero">
   <div class="wrap gz-hero-grid">
     <div class="gz-hero-copy">
       <p class="kicker">${spark}${t('Gifted &amp; 2E adults · Barcelona · Paris · Online', 'Adultes surdoués &amp; 2E · Barcelone · Paris · En ligne')}</p>
-      <h1>${t('A home for <span class="mark">wild minds.' + underline + '</span>', 'Un foyer pour les <span class="mark">esprits indomptés.' + underline + '</span>')}</h1>
+      <h1>${t('A home for <span class="mark">wild minds.' + underline + '</span>', 'Un foyer pour les <span class="mark">esprits indomptés.' + underline + '</span>', 'Un hogar para <span class="mark">mentes indómitas.' + underline + '</span>')}</h1>
       <p class="lead">${t('The social club for curious, intense, hard-to-box minds.', 'Le club social des esprits curieux, intenses et inclassables.')}</p>
       <p>${t('Salons, walks, workshops, games and long dinners with people who think and feel the way you do. Come as you are: no test, no application.', 'Salons, balades, ateliers, jeux et longs dîners avec des gens qui pensent et ressentent comme toi. Viens comme tu es : sans test, sans candidature.')}</p>
       <div class="actions">${btn(3, cal + t('Explore our events', 'Découvrir nos événements'))}${btn(1, t('Find your zebra', 'Trouve ton zèbre'), true)}</div>
@@ -81,7 +82,7 @@ module.exports = ({fr, t, btn, link, url, luma, pod, cal}) => {
   <div class="wrap gz-herd-copy">
     <h2>${t('Different stripes. <em>One herd.</em>', 'Des rayures différentes. <em>Une seule harde.</em>')}</h2>
     <p>${t('Five kinds of zebras live in the Zoo, and the zebra-unicorn keeps the house. Which one are you?', 'Cinq sortes de zèbres vivent au Zoo, et le zèbre-licorne garde la maison. Lequel es-tu ?')}</p>
-    <ul class="gz-zebras">${zebras.map(([k, c, n, v]) => `<li style="--z:${c}"><strong>${fr ? n[1] : n[0]}</strong> ${fr ? v[1] : v[0]}</li>`).join('')}</ul>
+    <ul class="gz-zebras">${zebras.map(([k, c, n, v]) => `<li style="--z:${c}"><strong>${n[LI]}</strong> ${v[LI]}</li>`).join('')}</ul>
     <div class="actions">${btn(1, t('Find your zebra', 'Trouve ton zèbre'))}<span class="gz-note">4 min · 24 questions</span></div>
   </div>
 </section>

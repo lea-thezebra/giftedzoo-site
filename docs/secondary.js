@@ -1,7 +1,8 @@
 /* Gifted Zoo | community page bodies. The common shell owns navigation and the hero. */
-window.secondary = (page, fr) => {
-  const t = (en, french) => fr ? french : en;
-  const path = slug => (fr ? '/fr/' : '/') + slug + '/';
+window.secondary = (page, lang) => {
+  const L = lang === true ? 'fr' : lang === false || !lang ? 'en' : lang, fr = L === 'fr';
+  const t = (en, french, es) => fr ? french : L === 'es' ? (es ?? window.GZes[en] ?? (window.GZmissing ? (window.GZmissing.add(en), en) : en)) : en;
+  const path = slug => ({en: '/', fr: '/fr/', es: '/es/'}[L]) + slug + '/';
   const luma = 'https://luma.com/giftedzoo';
   const podcast = 'https://creators.spotify.com/pod/profile/lea-blanchard/';
   const section = (content, alt = false) =>
@@ -102,7 +103,7 @@ window.secondary = (page, fr) => {
           <label>${t("Your habitat", "Ton habitat")}
             <select name="city">
               <option value="">${t("Choose…", "Choisis…")}</option>
-              <option value="Paris">Paris</option>
+              <option value="Paris">${t("Paris", "Paris", "París")}</option>
               <option value="Barcelona">${t("Barcelona", "Barcelone")}</option>
               <option value="Online">${t("Online", "En ligne")}</option>
               <option value="elsewhere">${t("Elsewhere", "Ailleurs")}</option>
@@ -160,7 +161,7 @@ window.secondary = (page, fr) => {
           <h2>Lea y las cebras</h2>
           <p>${t("Stories of gifted and neurodivergent people, and what nobody explained to them. Episodes in English, French or Spanish: whatever language the guest and I share. A new season is on its way.",
             "Des histoires de personnes surdouées et neurodivergentes, et de ce que personne ne leur a expliqué. Des épisodes en anglais, en français ou en espagnol : la langue que l'invité et moi partageons. Une nouvelle saison se prépare.")}</p>
-          <ul class="gz-episodes">${episodes.map(([lang, title]) => `<li><span>${lang}</span><span lang="${lang === 'ES' ? 'es' : (fr ? 'fr' : 'en')}">${title}</span></li>`).join('')}</ul>
+          <ul class="gz-episodes">${episodes.map(([lang, title]) => `<li><span>${lang}</span><span lang="${lang === 'ES' ? 'es' : L}">${title}</span></li>`).join('')}</ul>
           <a class="btn" href="${podcast}">${t("Listen on Spotify", "Écouter sur Spotify")}</a>
         </div>
         <div class="gz-podcast-art"><img loading="lazy" src="/assets/brand/characters/zebra-mascot.webp" alt=""></div>
@@ -170,6 +171,7 @@ window.secondary = (page, fr) => {
 };
 
 window.initWaitlist = fr => {
+  const L = fr === true ? 'fr' : fr === false || !fr ? 'en' : fr, say = (en, frT, esT) => L === 'fr' ? frT : L === 'es' ? esT : en;
   const form = document.getElementById('waitlist');
   if (!form || form.dataset.ready) return;
   form.dataset.ready = 'true';
@@ -191,26 +193,26 @@ window.initWaitlist = fr => {
     data.append('fields[email]', el.email.value.trim());
     data.append('fields[name]', el.name.value.trim());
     data.append('fields[city]', el.city.value);
-    data.append('fields[language]', fr ? 'FR' : 'EN');
+    data.append('fields[language]', L.toUpperCase());
     data.append('fields[zebra_code]', code);
     data.append('fields[animal]', animals[(code.match(/^GZ-([A-Z]{3})/) || [])[1]] || '');
     data.append('fields[wish]', el.wish.value.trim());
     data.append('ml-submit', '1');
     data.append('anticsrf', 'true');
     button.disabled = true;
-    status.textContent = fr ? 'Envoi…' : 'Sending…';
+    status.textContent = say('Sending…', 'Envoi…', 'Enviando…');
     try {
       const res = await fetch(ML, {method: 'POST', body: data});
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.success === false) throw new Error('signup failed');
       form.reset();
-      status.textContent = fr
-        ? "Bienvenue dans la harde ! Tu es sur la liste d'attente. Regarde ta boîte mail (et tes spams) : on t'écrit très vite."
-        : "Welcome to the herd! You're on the waitlist. Check your inbox (and spam folder): we'll write to you soon.";
+      status.textContent = say("Welcome to the herd! You're on the waitlist. Check your inbox (and spam folder): we'll write to you soon.",
+        "Bienvenue dans la harde ! Tu es sur la liste d'attente. Regarde ta boîte mail (et tes spams) : on t'écrit très vite.",
+        "¡Te damos la bienvenida a la manada! Ya estás en la lista de espera. Mira tu correo (y la carpeta de spam): te escribiremos muy pronto.");
     } catch (_) {
-      status.textContent = fr
-        ? "Oups, l'inscription n'a pas marché. Réessaie dans un instant, ou écris-nous à hello@giftedzoo.club."
-        : "Oops, that didn't work. Please try again in a moment, or email us at hello@giftedzoo.club.";
+      status.textContent = say("Oops, that didn't work. Please try again in a moment, or email us at hello@giftedzoo.club.",
+        "Oups, l'inscription n'a pas marché. Réessaie dans un instant, ou écris-nous à hello@giftedzoo.club.",
+        "Vaya, la inscripción no ha funcionado. Vuelve a intentarlo en un momento o escríbenos a hello@giftedzoo.club.");
     } finally {
       button.disabled = false;
       status.focus();
