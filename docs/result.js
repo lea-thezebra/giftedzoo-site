@@ -2,7 +2,7 @@ window.showResult = async function({primary,secondary,habitat,percentages,profil
   const lang=document.documentElement.lang,fr=lang==='fr',t=(en,frText)=>fr?frText:en;
   const path=fr?'/fr/':'/', main=document.querySelector('#main');
   const names=['cosmic','deep','dream','wild','storm'], locations=['forest','mountain','savanna','delta'];
-  const colors=['#a38cff','#52c1f1','#f0a6dd','#62c784','#ffc23d'];
+  const colors=['#706C9D','#497E8D','#C38B99','#718653','#D59235'];
   const profiles=GZdata.profiles.map(p=>p[lang]),a=profiles[primary],b=profiles[secondary];
   const [place,description]=GZdata.habitats[habitat][lang],land=locations[habitat];
   const secondaryName=fr?['cosmiques','profondes','rêveuses','sauvages','orageuses'][secondary]:b[0];
@@ -41,7 +41,7 @@ window.showResult = async function({primary,secondary,habitat,percentages,profil
   <h2>${t('How you work','Comment tu fonctionnes')}</h2><p>${a[2]}</p>
   ${[t('What you need','Ce dont tu as besoin'),t('Your light','Ta lumière'),t('Your shadow','Ton ombre')].map((x,i)=>'<h4>'+x+'</h4><p>'+a[i+3]+'</p>').join('')}
   <h2>${t('You and the other zebras','Toi et les autres zèbres')}</h2>
-  ${profiles.map((p,i)=>i===primary?'':'<details><summary><img src="/assets/'+names[i]+'.png" alt="">'+p[0]+'</summary><p>'+your+' '+verbs[primary]+'. '+they[0].toUpperCase()+they.slice(1)+' '+others[i]+'. '+p[7]+'</p></details>').join('')}
+  ${profiles.map((p,i)=>i===primary?'':'<details><summary><img src="/assets/brand/characters/zebra-'+names[i]+'.webp" alt="">'+p[0]+'</summary><p>'+your+' '+verbs[primary]+'. '+they[0].toUpperCase()+they.slice(1)+' '+others[i]+'. '+p[7]+'</p></details>').join('')}
   <h2>${t('Your stripe mix','Ton mélange de rayures')}</h2>
   ${profiles.map((p,i)=>'<div class="mix"><span>'+p[0]+'</span><div><i style="width:'+percentages[i]+'%;background:'+colors[i]+'"></i></div>'+percentages[i]+'%</div>').join('')}
   <p>'+t('Everyone has all five stripes. Yours just shine in a particular order.','Tout le monde a les cinq rayures. Les tiennes brillent simplement dans un ordre particulier.')+'</p>
@@ -58,7 +58,7 @@ window.showResult = async function({primary,secondary,habitat,percentages,profil
   const image=async n=>{let img=new Image();img.src='/assets/'+n;await img.decode();return img};
   const getFont=async()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1500))]);
   try{
-    const [bg,animal,fb]=await Promise.all([image(land+'.jpg'),image(names[primary]+'.png'),hidden?image('friends.jpg'):null,getFont()]);
+    const [bg,animal,fb]=await Promise.all([null,image('brand/characters/zebra-'+names[primary]+'.webp'),hidden?image('friends.jpg'):null,getFont()]);
     let file,rev=0;
     function draw(mode) {
       const current=++rev,story=mode==='story',w=story?540:600,h=story?960:750;
@@ -67,21 +67,30 @@ window.showResult = async function({primary,secondary,habitat,percentages,profil
       save.disabled=true;share.hidden=true;msg.textContent='';
       canvas.classList.toggle('story',story);
       document.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.size===mode)));
-      let span=bg.naturalWidth*h/bg.naturalHeight;
-      if(hidden){span=fb.naturalWidth*h/fb.naturalHeight;ctx.drawImage(fb,w/2-fd.x*span,0,span,h)}else ctx.drawImage(bg,(w-span)*.73,0,span,h);
-      const veil=ctx.createLinearGradient(0,0,0,h);
-      for(const [offset,c] of [[0,'#090822cb'],[.27,'#0e092887'],[.58,'#100d2211'],[.78,'#120a1f64'],[1,'#0b0925ed']])veil.addColorStop(offset,c);
-      ctx.fillStyle=veil;ctx.fillRect(0,0,w,h);
-      ctx.fillStyle='#ffdc8d';ctx.textAlign='center';
-      function label(y,size,face,words,fill='#fff3db'){ctx.fillStyle=fill;ctx.font=face.replace('SIZE',size);ctx.fillText(words,w/2,y,w-52)}
-      const sans='500 SIZEpx Poppins, sans-serif',serif='600 SIZEpx "Cormorant Garamond", Georgia, serif';
-      label(h*.092,17,sans,'Gifted Zoo   ✦   '+t('Find your Zebra','Trouve ton zèbre'),'#ffdc8d');
-      label(h*.20,66,serif,hidden?fl[1]:name);label(h*.257,31,'italic '+serif,hidden?(fr?fl[3].replace(/^une? /,'')+' du zoo':'a friend of the zoo'):stripes,'#ffda82');
-      const scale=Math.min(w*.87/animal.width,h*.462/animal.height),dw=scale*animal.width,dh=scale*animal.height;
-      const base=h*(story?.74:.77);
-      ctx.save();ctx.translate(w/2,base-5);ctx.scale(1,.095);let shadow=ctx.createRadialGradient(0,0,1,0,0,dw*.48);shadow.addColorStop(0,'#0b0615ab');shadow.addColorStop(1,'#0b061500');ctx.fillStyle=shadow;ctx.fillRect(-dw/2,-dw/2,dw,dw);ctx.restore();
-      if(!hidden)ctx.drawImage(animal,(w-dw)/2,base-dh,dw,dh);
-      label(h*.87,29,serif,hidden?t('Friends of the zoo','Les amis du zoo'):'Habitat · '+place);label(h*.944,17,sans,'giftedzoo.club','#ffdc8d');
+      const sans='700 SIZEpx Manrope, Arial, sans-serif',serif='700 SIZEpx Fraunces, Georgia, serif',ital='italic 400 SIZEpx Fraunces, Georgia, serif';
+      function label(y,size,face,words,fill){ctx.fillStyle=fill;ctx.font=face.replace('SIZE',size);ctx.fillText(words,w/2,y,w-52)}
+      ctx.textAlign='center';
+      if(hidden){
+        const span=fb.naturalWidth*h/fb.naturalHeight;ctx.drawImage(fb,w/2-fd.x*span,0,span,h);
+        const veil=ctx.createLinearGradient(0,0,0,h);
+        for(const [offset,c] of [[0,'#3c2d26e0'],[.3,'#3c2d2680'],[.62,'#3c2d2610'],[.8,'#3c2d2670'],[1,'#3c2d26f0']])veil.addColorStop(offset,c);
+        ctx.fillStyle=veil;ctx.fillRect(0,0,w,h);
+        label(h*.092,16,sans,'GIFTED ZOO  ·  '+t('FIND YOUR ZEBRA','TROUVE TON ZÈBRE'),'#E8AF25');
+        label(h*.20,62,serif,fl[1],'#FFF5E3');label(h*.257,30,ital,fr?fl[3].replace(/^une? /,'')+' du zoo':'a friend of the zoo','#FFF5E3');
+        label(h*.87,28,serif,t('Friends of the zoo','Les amis du zoo'),'#FFF5E3');label(h*.944,16,sans,'giftedzoo.club','#E8AF25');
+      }else{
+        const ink='#3C2D26',col=colors[primary];
+        ctx.fillStyle='#FFF5E3';ctx.fillRect(0,0,w,h);
+        ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.strokeRect(14,14,w-28,h-28);
+        ctx.save();ctx.globalAlpha=.16;ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(w/2,h*(story?.56:.58),w*.42,h*(story?.21:.24),0,0,Math.PI*2);ctx.fill();ctx.restore();
+        label(h*.085,15,sans,'GIFTED ZOO  ·  '+t('FIND YOUR ZEBRA','TROUVE TON ZÈBRE'),ink);
+        label(h*.185,60,serif,name,ink);label(h*.24,28,ital,stripes,ink);
+        const scale=Math.min(w*.8/animal.width,h*(story?.46:.44)/animal.height),dw=scale*animal.width,dh=scale*animal.height,base=h*(story?.8:.8);
+        ctx.drawImage(animal,(w-dw)/2,base-dh,dw,dh);
+        label(h*.875,26,serif,'Habitat · '+place,ink);
+        ctx.fillStyle='#E8AF25';ctx.fillRect(w/2-70,h*.915,140,5);
+        label(h*.955,15,sans,'giftedzoo.club',ink);
+      }
       canvas.toBlob(blob=>{if(!blob||rev!==current)return;file=new File([blob],'Gifted-Zoo-'+(hidden?fl[1]:a[0])+'-'+mode+'.png',{type:'image/png'});save.disabled=false;share.hidden=!navigator.canShare?.({files:[file]})},'image/png');
     }
     draw('post');

@@ -163,7 +163,7 @@ window.secondary = (page, fr) => {
           <ul class="gz-episodes">${episodes.map(([lang, title]) => `<li><span>${lang}</span><span lang="${lang === 'ES' ? 'es' : (fr ? 'fr' : 'en')}">${title}</span></li>`).join('')}</ul>
           <a class="btn" href="${podcast}">${t("Listen on Spotify", "Écouter sur Spotify")}</a>
         </div>
-        <div class="gz-podcast-art"><img loading="lazy" src="/assets/brand/mascot.svg" alt=""></div>
+        <div class="gz-podcast-art"><img loading="lazy" src="/assets/brand/characters/zebra-mascot.webp" alt=""></div>
       </div>`);
   }
   return '';

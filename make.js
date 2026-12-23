@@ -40,7 +40,7 @@ for(const fr of [false,true])for(const [i,page] of pages.entries()){
  const badge=i===0?t('Gifted &amp; 2E|Paris|Barcelona|Online','Surdoués &amp; 2E|Paris|Barcelone|En ligne'):i===1?t('Cosmic|Deep|Dream|Wild|Storm','Cosmique|Profond|Rêveur|Sauvage|Orage'):''
  const art=i?'<div class="animal solo '+data[5]+'"><img fetchpriority="high" src="/assets/'+data[5]+'.png" alt="'+data[5]+'"></div>':'<div class="herd" role="img" aria-label="'+t('The Gifted Zoo herd at dusk','La harde au crépuscule')+'">'+herd+'</div>'
  const kicks=[0,t('24 questions · 4 minutes · free','24 questions · 4 minutes · gratuit'),t('Salons · walks · workshops · games','Salons · balades · ateliers · jeux'),t('Barcelona · Paris · Online','Barcelone · Paris · En ligne'),t('The waitlist','La liste d’attente'),t('The story','L’histoire'),t('Error 404','Erreur 404')]
- const slot=(k,label)=>'<img src="/assets/brand/'+k+'.svg" alt="'+label+'">'
+ const slot=(k,label)=>'<img src="/assets/brand/characters/zebra-'+k+'.webp" alt="'+label+'">'
  const visual=[0,'<div class="gz-cast">'+['cosmic','deep','dream','wild','storm'].map(k=>'<figure style="--z:var(--'+k+')">'+slot(k,'')+'<figcaption>'+k[0].toUpperCase()+k.slice(1)+'</figcaption></figure>').join('')+'</div>',
   '<figure class="gz-hero-photo"><img fetchpriority="high" src="/assets/street.jpg" alt="'+t('Gifted Zoo members out in the city','Des membres de Gifted Zoo en ville')+'"></figure>',
   '<figure class="gz-hero-photo"><img fetchpriority="high" src="/assets/sunset.jpg" alt="'+t('A Gifted Zoo sunset walk','Une balade Gifted Zoo au coucher du soleil')+'"></figure>',

@@ -75,12 +75,13 @@ module.exports = ({fr, t, btn, link, url, luma, pod, cal}) => {
 </div></section>
 
 <section class="gz-herd">
-  <picture><source media="(max-width:720px)" srcset="${BRAND.herdMobile}"><img loading="lazy" src="${BRAND.herdDesktop}" alt="${t('The five zebras and the zebra-unicorn mascot around a watering hole', 'Les cinq zèbres et la mascotte zèbre-licorne autour d’un point d’eau')}"></picture>
+  <!-- Interim until herd-wide.webp / herd-mobile.webp arrive: the six characters in a row -->
+  <div class="wrap gz-lineup" role="img" aria-label="${t('The five zebras of the Zoo and the zebra-unicorn mascot', 'Les cinq zèbres du Zoo et la mascotte zèbre-licorne')}">${['storm','dream','mascot','wild','deep','cosmic'].map(k => `<img loading="lazy" class="${k}" src="/assets/brand/characters/zebra-${k}.webp" alt="">`).join('')}</div>
   <div class="wrap gz-herd-copy">
     <h2>${t('Different stripes. <em>One herd.</em>', 'Des rayures différentes. <em>Une seule harde.</em>')}</h2>
     <p>${t('Five kinds of zebras live in the Zoo, and the zebra-unicorn keeps the house. Which one are you?', 'Cinq sortes de zèbres vivent au Zoo, et le zèbre-licorne garde la maison. Lequel es-tu ?')}</p>
     <ul class="gz-zebras">${zebras.map(([k, c, n, v]) => `<li style="--z:${c}"><strong>${fr ? n[1] : n[0]}</strong> ${fr ? v[1] : v[0]}</li>`).join('')}</ul>
-    <div class="actions">${btn(1, t('Find your zebra', 'Trouve ton zèbre'))}<span class="note">${t('4 min · 24 questions', '4 min · 24 questions')}</span></div>
+    <div class="actions">${btn(1, t('Find your zebra', 'Trouve ton zèbre'))}<span class="gz-note">4 min · 24 questions</span></div>
   </div>
 </section>
 
