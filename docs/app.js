@@ -18,13 +18,42 @@ window.initWaitlist = fr => {
     if (code && !form.elements.zebra_code.value) form.elements.zebra_code.value = code;
   } catch { /* Optional local prefill. */ }
   form.addEventListener('input', () => { status.textContent = ''; });
-  form.addEventListener('submit', event => {
+  // Sends the signup to the MailerLite form "Site waitlist" (group: Waitlist).
+  const ML = 'https://assets.mailerlite.com/jsonp/2884752/forms/207667528122500262/subscribe';
+  const animals = {COS: 'Cosmic', DEE: 'Deep', DRE: 'Dream', WIL: 'Wild', STO: 'Storm'};
+  const button = form.querySelector('button[type=submit]');
+  form.addEventListener('submit', async event => {
     event.preventDefault();
     if (form.elements.botcheck.checked || !form.reportValidity()) return;
-    status.textContent = fr
-      ? "Formulaire valide. En mode aperçu, aucune donnée n'est envoyée et aucune inscription n'est créée."
-      : "Form validated. This preview didn't send any details or add you to a waitlist.";
-    status.focus();
+    const el = form.elements, code = el.zebra_code.value.trim().toUpperCase();
+    const data = new FormData();
+    data.append('fields[email]', el.email.value.trim());
+    data.append('fields[name]', el.name.value.trim());
+    data.append('fields[city]', el.city.value);
+    data.append('fields[language]', fr ? 'FR' : 'EN');
+    data.append('fields[zebra_code]', code);
+    data.append('fields[animal]', animals[(code.match(/^GZ-([A-Z]{3})/) || [])[1]] || '');
+    data.append('fields[wish]', el.wish.value.trim());
+    data.append('ml-submit', '1');
+    data.append('anticsrf', 'true');
+    button.disabled = true;
+    status.textContent = fr ? 'Envoi…' : 'Sending…';
+    try {
+      const res = await fetch(ML, {method: 'POST', body: data});
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error('signup failed');
+      form.reset();
+      status.textContent = fr
+        ? "Bienvenue dans la harde ! Tu es sur la liste d'attente. Regarde ta boîte mail (et tes spams) : on t'écrit très vite."
+        : "Welcome to the herd! You're on the waitlist. Check your inbox (and spam folder): we'll write to you soon.";
+    } catch (_) {
+      status.textContent = fr
+        ? "Oups, l'inscription n'a pas marché. Réessaie dans un instant, ou écris-nous à hello@giftedzoo.club."
+        : "Oops, that didn't work. Please try again in a moment, or email us at hello@giftedzoo.club.";
+    } finally {
+      button.disabled = false;
+      status.focus();
+    }
   });
 };
 boot()
