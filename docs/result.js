@@ -44,7 +44,7 @@ window.showResult = async function({primary,secondary,habitat,percentages,balanc
   ${profiles.map((p,i)=>i===primary?'':'<details><summary><img src="/assets/'+names[i]+'.png" alt="">'+p[0]+'</summary><p>'+your+' '+verbs[primary]+'. '+they[0].toUpperCase()+they.slice(1)+' '+others[i]+'. '+p[7]+'</p></details>').join('')}
   <h2>${t('Your stripe mix','Ton mélange de rayures')}</h2>
   ${profiles.map((p,i)=>'<div class="mix"><span>'+p[0]+'</span><div><i style="width:'+percentages[i]+'%;background:'+colors[i]+'"></i></div>'+percentages[i]+'%</div>').join('')}
-  ${balanced?'<div class="note"><img loading="lazy" src="/assets/mosaic.png" alt="Mosaic"><h3>'+t('Mosaic Zebra','Zèbre Mosaïque')+'</h3>'+t('Your stripes are unusually even. You carry a bit of every intensity, which is a gift and sometimes a lot to hold.','Tes rayures sont étonnamment équilibrées. Tu portes un peu de chaque intensité, un don et parfois beaucoup à porter.')+'</div>':'<p>'+t('Everyone has all five stripes. Yours just shine in a particular order.','Tout le monde a les cinq rayures. Les tiennes brillent simplement dans un ordre particulier.')+'</p>'}
+  <p>'+t('Everyone has all five stripes. Yours just shine in a particular order.','Tout le monde a les cinq rayures. Les tiennes brillent simplement dans un ordre particulier.')+'</p>
   <h2>${t('Your habitat','Ton habitat')}<br><em>${place}</em></h2><p>${description}</p>
   <p>${t('Ever felt too much and not enough at the same time? Maybe it’s not you. Maybe it’s the habitat.','Déjà eu l’impression d’être trop et pas assez en même temps ? Ce n’est peut-être pas toi. C’est peut-être l’habitat.')}</p>
   ${unsure}

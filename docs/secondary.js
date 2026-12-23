@@ -56,7 +56,8 @@ window.secondary = (page, fr) => {
           "Choisis un événement, inscris-toi en un clic, et abonne-toi pour connaître les suivants.")}</p>
       </div>
       <a class="btn" href="${luma}">${t("See upcoming events", "Voir les prochains événements")}</a>
-    </div>`) + section(`
+    </div>
+    <iframe class="gz-luma-embed" src="https://luma.com/embed/calendar/cal-RewouH0n2Yu6sz3/events?lt=light" title="${t("Upcoming Gifted Zoo events", "Prochains événements Gifted Zoo")}" loading="lazy" allowfullscreen></iframe>`) + section(`
     <h2 class="gz-section-title">${t("Our habitats", "Nos territoires")}</h2>
     ${photos([
       ["salon", "Paris", t("The new herd. Afterworks, salons and walks across the city, growing fast.",
@@ -162,7 +163,7 @@ window.secondary = (page, fr) => {
           <ul class="gz-episodes">${episodes.map(([lang, title]) => `<li><span>${lang}</span><span lang="${lang === 'ES' ? 'es' : (fr ? 'fr' : 'en')}">${title}</span></li>`).join('')}</ul>
           <a class="btn" href="${podcast}">${t("Listen on Spotify", "Écouter sur Spotify")}</a>
         </div>
-        <div class="gz-podcast-art"><img loading="lazy" src="/assets/unicorn.png" alt=""></div>
+        <div class="gz-podcast-art"><img loading="lazy" src="/assets/brand/mascot.svg" alt=""></div>
       </div>`);
   }
   return '';
