@@ -266,3 +266,23 @@ img.gz-doodle{display:block;width:100%;max-width:340px;height:auto;margin:0 auto
 @media(max-width:1100px){.gz-profiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.gz-recog .gz-duo{grid-template-columns:minmax(0,1fr)}.gz-zebra-cards{grid-template-columns:repeat(3,minmax(0,1fr))}img.gz-doodle{max-width:220px}}
 @media(max-width:560px){.gz-profiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gz-zebra-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Zebra label bubbles */
+.gz-zt{position:relative}
+.gz-zt-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.15rem;width:100%;text-align:center;border-radius:18px}
+.gz-zt-btn:focus-visible{outline:3px solid var(--saffron);outline-offset:4px}
+.gz-zt-btn img{transition:transform .25s ease}
+.gz-zt-btn:hover img,.gz-zt-btn[aria-expanded="true"] img{transform:translateY(-4px) rotate(-2deg)}
+.gz-zebra-cards li{padding:0;cursor:pointer}
+.gz-zebra-cards .gz-zt-btn{padding:.8rem .5rem 1rem}
+.gz-cast .cap{display:block;font:700 .9rem var(--text);border-top:4px solid var(--z);padding-top:.4rem;margin:.5rem auto 0;width:max-content}
+.gz-tip{position:absolute;z-index:30;top:calc(100% + 14px);left:50%;width:min(280px,calc(100vw - 24px));transform:translateX(calc(-50% + var(--shift,0px)));background:#fff;border:2px solid var(--cocoa);border-radius:18px;box-shadow:5px 5px 0 var(--z);padding:1rem 1.15rem 1.1rem;text-align:left;font-size:.95rem;animation:gz-pop .18s ease-out}
+.gz-tip[hidden]{display:none}
+.gz-tip::before{content:"";position:absolute;top:-9px;left:calc(50% - 8px - var(--shift,0px));width:14px;height:14px;background:#fff;border-left:2px solid var(--cocoa);border-top:2px solid var(--cocoa);transform:rotate(45deg)}
+.gz-tip h3{color:var(--z);font-size:1.35rem;margin:0;padding-right:1.6rem}
+.gz-tip .gz-role{font:600 italic 1rem var(--serif);color:var(--cocoa);margin:.1rem 0 .5rem}
+.gz-tip p{color:var(--soft);line-height:1.55;margin:0}
+.gz-tip-x{all:unset;cursor:pointer;position:absolute;top:.45rem;right:.6rem;width:28px;height:28px;text-align:center;font-size:1.4rem;line-height:28px;border-radius:50%;color:var(--cocoa)}
+.gz-tip-x:hover,.gz-tip-x:focus-visible{background:var(--ivory)}
+@keyframes gz-pop{from{opacity:0;transform:translateX(calc(-50% + var(--shift,0px))) translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.gz-tip{animation:none}.gz-zt-btn img{transition:none}}

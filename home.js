@@ -105,9 +105,9 @@ module.exports = ({fr, L = fr ? "fr" : "en", t, btn, link, url, luma, pod, cal})
       'Les systèmes, les émotions, l’imagination, les sensations ou l’action ? Découvre le zèbre qui te ressemble dans notre quiz ludique de quatre minutes.',
       '¿Te atraen los patrones, las emociones, la imaginación, los sentidos o la acción? Descubre la cebra que resuena contigo en nuestro test lúdico de cuatro minutos.')}</p>
     <div class="actions">${btn(1, t('Find your zebra', 'Trouver mon zèbre', 'Encuentra tu cebra'))}</div>
-    <p class="gz-note">${t('Five profiles. No diagnosis. Just a little curiosity.', 'Cinq profils. Aucun diagnostic. Juste un peu de curiosité.', 'Cinco perfiles. Ningún diagnóstico. Solo un poco de curiosidad.')}</p>
+    <p class="gz-note">${t('Five profiles. No diagnosis. Just a little curiosity. Tap a zebra to meet it.', 'Cinq profils. Aucun diagnostic. Juste un peu de curiosité. Clique sur un zèbre pour le découvrir.', 'Cinco perfiles. Ningún diagnóstico. Solo un poco de curiosidad. Toca una cebra para conocerla.')}</p>
   </div>
-  <ul class="gz-zebras gz-zebra-cards">${zebras.map(([k, c, n, v]) => `<li style="--z:${c}"><img src="/assets/brand/characters/zebra-${k}.webp" alt="" loading="lazy"><strong>${n[LI]}</strong> <span>${v[LI]}</span></li>`).join('')}</ul>
+  <ul class="gz-zebras gz-zebra-cards">${zebras.map(([k, c, n, v]) => `<li style="--z:${c}">${window.zebraTip(k, `<img src="/assets/brand/characters/zebra-${k}.webp" alt="" loading="lazy"><strong>${n[LI]}</strong> <span>${v[LI]}</span>`, t)}</li>`).join('')}</ul>
 </div></section>
 
 <section class="gz-meet"><div class="wrap gz-meet-grid">

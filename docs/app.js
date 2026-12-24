@@ -65,3 +65,16 @@ portraits.forEach(b=>b.addEventListener('click',()=>{
     document.getElementById(other.getAttribute('aria-controls')).hidden=b!==other
   })
 }))
+
+// Zebra label bubbles: one open at a time, closes on outside click or Escape, stays on screen.
+;(()=>{
+  const close=(except)=>document.querySelectorAll('.gz-zt-btn[aria-expanded="true"]').forEach(b=>{if(b!==except){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true}})
+  const place=tip=>{tip.style.setProperty('--shift','0px');const r=tip.getBoundingClientRect(),m=12;let s=0;if(r.left<m)s=m-r.left;else if(r.right>innerWidth-m)s=innerWidth-m-r.right;tip.style.setProperty('--shift',s+'px');const rr=tip.getBoundingClientRect();if(rr.bottom>innerHeight-m)scrollBy({top:rr.bottom-innerHeight+m+8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('.gz-zt-btn'),x=e.target.closest('.gz-tip-x')
+    if(x){const tip=x.closest('.gz-tip'),b=document.querySelector('[aria-controls="'+tip.id+'"]');close();b&&b.focus();return}
+    if(btn){const tip=document.getElementById(btn.getAttribute('aria-controls')),open=btn.getAttribute('aria-expanded')==='true';close(btn);btn.setAttribute('aria-expanded',String(!open));tip.hidden=open;if(!open)place(tip);return}
+    if(!e.target.closest('.gz-tip'))close()
+  })
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const b=document.querySelector('.gz-zt-btn[aria-expanded="true"]');if(b){close();b.focus()}})
+})()

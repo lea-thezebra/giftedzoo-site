@@ -21,22 +21,7 @@ window.secondary = (page, lang) => {
     "Garder le lien et explorer ensemble, même lorsqu'on vit dans des pays différents.",
     "Mantener el vínculo más allá de las fronteras con conversaciones y exploraciones compartidas, aunque no podamos vernos en persona.");
 
-  if (page === 'find-your-zebra') {
-    const profiles = [
-      ['cosmic', t("Cosmic", "Cosmique", "Cósmica"), t("The pattern seeker", "L'esprit qui relie", "La que busca patrones"),
-        t("You look for the why, connect ideas and want to understand how things fit together.", "Comprendre le pourquoi, relier les idées et observer les systèmes.", "Buscas el porqué, conectas ideas y quieres entender cómo encaja todo.")],
-      ['deep', t("Deep", "Profond", "Profunda"), t("The deep feeler", "L'esprit qui ressent", "La que siente a fondo"),
-        t("You notice nuances, feel things deeply and seek meaningful connection.", "Percevoir les nuances, ressentir intensément et chercher des liens profonds.", "Percibes los matices, lo sientes todo con intensidad y buscas conexiones con sentido.")],
-      ['dream', t("Dream", "Rêveur", "Soñadora"), t("The imaginative mind", "L'esprit qui imagine", "La mente imaginativa"),
-        t("You invent possibilities, follow ideas and see worlds that don't exist yet.", "Inventer des possibles et faire naître de nouveaux mondes.", "Inventas posibilidades, sigues ideas y ves mundos que todavía no existen.")],
-      ['wild', t("Wild", "Sauvage", "Salvaje"), t("The explorer", "L'esprit qui explore", "La exploradora"),
-        t("You discover through your senses, the beauty of the world and direct experience.", "Découvrir le monde par les sens, la beauté et l'expérience directe.", "Descubres a través de los sentidos, la belleza del mundo y la experiencia directa.")],
-      ['storm', t("Storm", "Orage", "Tormenta"), t("The dynamic mind", "L'esprit qui agit", "La mente dinámica"),
-        t("You thrive on movement, momentum and bringing ideas to life.", "Aimer le mouvement, l'élan et la concrétisation des idées.", "Te mueven el movimiento, el impulso y hacer realidad las ideas.")]
-    ];
-    return section(`<div class="gz-profiles">${profiles.map(([k, name, role, copy]) =>
-      `<article style="--z:var(--${k})"><img loading="lazy" src="/assets/brand/characters/zebra-${k}.webp" alt=""><h3>${name}</h3><p class="gz-role">${role}</p><p>${copy}</p></article>`).join('')}</div>`, true);
-  }
+  if (page === 'find-your-zebra') return '';
 
   if (page === 'what-we-do') return section(`
     <h2 class="gz-section-title">${t("What happens at the Zoo?", "Que fait-on au Zoo ?", "¿Qué pasa en el Zoo?")}</h2>
@@ -279,4 +264,24 @@ window.initWaitlist = fr => {
       status.focus();
     }
   });
+};
+
+/* Clickable zebra with a small label bubble (home quiz band and quiz hero). Built at build time with the page's t(). */
+window.zebraTip = (k, inner, t) => {
+  const profiles = [
+      ['cosmic', t("Cosmic", "Cosmique", "Cósmica"), t("The pattern seeker", "L'esprit qui relie", "La que busca patrones"),
+        t("You look for the why, connect ideas and want to understand how things fit together.", "Comprendre le pourquoi, relier les idées et observer les systèmes.", "Buscas el porqué, conectas ideas y quieres entender cómo encaja todo.")],
+      ['deep', t("Deep", "Profond", "Profunda"), t("The deep feeler", "L'esprit qui ressent", "La que siente a fondo"),
+        t("You notice nuances, feel things deeply and seek meaningful connection.", "Percevoir les nuances, ressentir intensément et chercher des liens profonds.", "Percibes los matices, lo sientes todo con intensidad y buscas conexiones con sentido.")],
+      ['dream', t("Dream", "Rêveur", "Soñadora"), t("The imaginative mind", "L'esprit qui imagine", "La mente imaginativa"),
+        t("You invent possibilities, follow ideas and see worlds that don't exist yet.", "Inventer des possibles et faire naître de nouveaux mondes.", "Inventas posibilidades, sigues ideas y ves mundos que todavía no existen.")],
+      ['wild', t("Wild", "Sauvage", "Salvaje"), t("The explorer", "L'esprit qui explore", "La exploradora"),
+        t("You discover through your senses, the beauty of the world and direct experience.", "Découvrir le monde par les sens, la beauté et l'expérience directe.", "Descubres a través de los sentidos, la belleza del mundo y la experiencia directa.")],
+      ['storm', t("Storm", "Orage", "Tormenta"), t("The dynamic mind", "L'esprit qui agit", "La mente dinámica"),
+        t("You thrive on movement, momentum and bringing ideas to life.", "Aimer le mouvement, l'élan et la concrétisation des idées.", "Te mueven el movimiento, el impulso y hacer realidad las ideas.")]
+    ];
+  const [, name, role, copy] = profiles.find(p => p[0] === k);
+  return `<div class="gz-zt"><button type="button" class="gz-zt-btn" aria-expanded="false" aria-controls="zt-${k}">${inner}</button>` +
+    `<div class="gz-tip" id="zt-${k}" role="group" aria-label="${name}" hidden><button type="button" class="gz-tip-x" aria-label="${t("Close", "Fermer", "Cerrar")}">×</button>` +
+    `<h3>${name}</h3><p class="gz-role">${role}</p><p>${copy}</p></div></div>`;
 };
