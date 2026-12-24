@@ -286,3 +286,13 @@ img.gz-doodle{display:block;width:100%;max-width:340px;height:auto;margin:0 auto
 .gz-tip-x:hover,.gz-tip-x:focus-visible{background:var(--ivory)}
 @keyframes gz-pop{from{opacity:0;translate:0 -4px}}
 @media(prefers-reduced-motion:reduce){.gz-tip{animation:none}.gz-zt-btn img{transition:none}}
+
+/* Privacy policy */
+.gz-legal{max-width:760px}
+.gz-legal h2{font-size:clamp(1.5rem,2.4vw,2rem);margin:2.4rem 0 .8rem}
+.gz-legal p,.gz-legal li{color:var(--soft);line-height:1.75}
+.gz-legal ul{padding-left:1.2rem;margin:.4rem 0 1rem}.gz-legal li{margin:.35rem 0}
+.gz-legal strong{color:var(--cocoa)}
+.gz-legal-date{font-size:.9rem;margin:0}
+.gz-legal-art img{max-width:300px;margin:auto;display:block}
+footer small a{color:inherit;text-decoration:underline;text-underline-offset:3px}
