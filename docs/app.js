@@ -69,7 +69,14 @@ portraits.forEach(b=>b.addEventListener('click',()=>{
 // Zebra label bubbles: one open at a time, closes on outside click or Escape, stays on screen.
 ;(()=>{
   const close=(except)=>document.querySelectorAll('.gz-zt-btn[aria-expanded="true"]').forEach(b=>{if(b!==except){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true}})
-  const place=tip=>{tip.style.setProperty('--shift','0px');const r=tip.getBoundingClientRect(),m=12;let s=0;if(r.left<m)s=m-r.left;else if(r.right>innerWidth-m)s=innerWidth-m-r.right;tip.style.setProperty('--shift',s+'px');const rr=tip.getBoundingClientRect();if(rr.bottom>innerHeight-m)scrollBy({top:rr.bottom-innerHeight+m+8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  const place=tip=>{
+    // Position from the zebra's own box (not the animated bubble), so Safari and Chrome agree.
+    const vw=document.documentElement.clientWidth,m=12,w=tip.offsetWidth,btn=document.querySelector('[aria-controls="'+tip.id+'"]').getBoundingClientRect()
+    const center=btn.left+btn.width/2,left=center-w/2,s=Math.round(Math.min(Math.max(left,m),vw-m-w)-left)
+    tip.style.setProperty('--shift',s+'px')
+    const arrow=Math.max(18-w/2,Math.min(w/2-18,-s));tip.style.setProperty('--arrow',arrow+'px')
+    const bottom=btn.bottom+14+tip.offsetHeight;if(bottom>innerHeight-m)scrollBy({top:bottom-innerHeight+m+8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+  }
   document.addEventListener('click',e=>{
     const btn=e.target.closest('.gz-zt-btn'),x=e.target.closest('.gz-tip-x')
     if(x){const tip=x.closest('.gz-tip'),b=document.querySelector('[aria-controls="'+tip.id+'"]');close();b&&b.focus();return}
