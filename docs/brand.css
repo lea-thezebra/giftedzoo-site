@@ -327,3 +327,7 @@ footer small a{color:inherit;text-decoration:underline;text-underline-offset:3px
 .gz-step-check{display:flex;gap:.7rem;align-items:flex-start;margin:1rem 0 .4rem;line-height:1.55;cursor:pointer}
 .gz-step-check input{width:20px;height:20px;margin-top:.15rem;accent-color:var(--cocoa);flex:none}
 .gz-step-small{display:block;color:var(--soft);font-size:.88rem;line-height:1.55;margin-bottom:1rem}
+.gz-tip.up{top:auto;bottom:calc(100% + 14px)}
+.gz-tip.up::before{top:auto;bottom:-9px;transform:rotate(225deg)}
+.gz-lea-quote{margin:1rem 0 0;padding:.2rem 0 .2rem 1rem;border-left:4px solid var(--saffron);font:600 italic clamp(1.15rem,1.7vw,1.4rem)/1.45 var(--serif);color:var(--cocoa)}
+.gz-lea-quote cite{display:block;margin-top:.35rem;font:600 .85rem var(--text);font-style:normal;color:var(--soft)}

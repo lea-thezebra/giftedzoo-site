@@ -332,7 +332,8 @@ window.newsletterBlock = (t, L) => {
   return `<section class="section gz-news-band" id="newsletter"><div class="wrap gz-duo">
     <div>
       <h2>${t("Not ready to join yet? <em>Follow the journey.</em>", "Pas encore prêt·e à rejoindre ? <em>Suis l'aventure.</em>", "¿Todavía no te animas a unirte? <em>Sigue la aventura.</em>")}</h2>
-      <p>${t("Get our news: new events, new cities, stories from the herd. One email a month, max. Honestly, I don't have time for more. 😄", "Reçois nos nouvelles : nouveaux événements, nouvelles villes, histoires de la tribu. Un e-mail par mois, maximum. Honnêtement, je n'ai pas le temps d'en écrire plus. 😄", "Recibe nuestras novedades: nuevos eventos, nuevas ciudades, historias de la manada. Un email al mes, como mucho. Sinceramente, no me da tiempo a escribir más. 😄")}<span class="gz-sign">Léa</span></p>
+      <p>${t("Get our news: new events, new cities, stories from the herd. One email a month, max.", "Reçois nos nouvelles : nouveaux événements, nouvelles villes, histoires de la tribu. Un e-mail par mois, maximum.", "Recibe nuestras novedades: nuevos eventos, nuevas ciudades, historias de la manada. Un email al mes, como mucho.")}</p>
+      <blockquote class="gz-lea-quote">${t("“Honestly, I don't have time to write more than that. 😄”", "« Honnêtement, je n'ai pas le temps d'en écrire plus. 😄 »", "«Sinceramente, no me da tiempo a escribir más. 😄»")}<cite>Léa, ${t("founder", "fondatrice", "fundadora")}</cite></blockquote>
       <p class="gz-news-insta">${t("And for the day-to-day: follow us on", "Et pour le quotidien : suis-nous sur", "Y para el día a día: síguenos en")} <a class="gz-text-link" href="https://www.instagram.com/giftedzoo/">Instagram @giftedzoo</a></p>
     </div>
     <form class="gz-form gz-news" data-form="207728051872597931" autocomplete="off">

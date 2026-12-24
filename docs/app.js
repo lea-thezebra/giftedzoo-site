@@ -75,6 +75,9 @@ portraits.forEach(b=>b.addEventListener('click',()=>{
     const center=btn.left+btn.width/2,left=center-w/2,s=Math.round(Math.min(Math.max(left,m),vw-m-w)-left)
     tip.style.setProperty('--shift',s+'px')
     const arrow=Math.max(18-w/2,Math.min(w/2-18,-s));tip.style.setProperty('--arrow',arrow+'px')
+    // Open upwards when a cropping parent (e.g. the hero) leaves no room below.
+    tip.classList.remove('up');let lim=Infinity;for(let e=tip.parentElement;e&&e!==document.body;e=e.parentElement){const cs=getComputedStyle(e);if(cs.overflowY!=='visible'||cs.overflowX!=='visible'){lim=e.getBoundingClientRect().bottom;break}}
+    if(btn.bottom+14+tip.offsetHeight>lim-m){tip.classList.add('up');const top=btn.top-14-tip.offsetHeight;if(top<m+70)scrollBy({top:top-m-70,behavior:'smooth'});return}
     const bottom=btn.bottom+14+tip.offsetHeight;if(bottom>innerHeight-m)scrollBy({top:bottom-innerHeight+m+8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
   }
   document.addEventListener('click',e=>{
