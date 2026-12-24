@@ -35,7 +35,7 @@ module.exports = ({fr, L = fr ? "fr" : "en", t, btn, link, url, luma, pod, cal})
   const hero = `<section class="gz-hero">
   <div class="wrap gz-hero-grid">
     <div class="gz-hero-copy">
-      <p class="kicker">${spark}${t('Paris · Barcelona · Online', 'Paris · Barcelone · En ligne', 'París · Barcelona · Online')}</p>
+      <p class="kicker">${spark}<a href="${url(8)}">${t('Paris', 'Paris', 'París')}</a> · <a href="${url(9)}">${t('Barcelona', 'Barcelone', 'Barcelona')}</a> · <a href="${url(10)}">${t('Online', 'En ligne', 'Online')}</a></p>
       <h1>${t('A home for <span class="mark">wild minds.' + underline + '</span>', 'Un lieu pour les <span class="mark">esprits indomptables.' + underline + '</span>', 'Un hogar para <span class="mark">mentes indómitas.' + underline + '</span>')}</h1>
       <p class="lead">${t('The social club for curious, intense, hard-to-box minds.', 'Le club social des esprits curieux, intenses et difficiles à mettre dans une case.', 'El club social para mentes curiosas, intensas y difíciles de encasillar.')}</p>
       <p>${t('We bring gifted and twice-exceptional adults together through stimulating conversations, cultural experiences and shared adventures. A place to meet people who get you, and enjoy being yourself.',
@@ -60,6 +60,7 @@ module.exports = ({fr, L = fr ? "fr" : "en", t, btn, link, url, luma, pod, cal})
   const gallery = [['group', 'g1'], ['selfie', 'g2'], ['garden', 'g3'], ['coffee', 'g4'], ['street', 'g5']]
 
   const body = `
+<section class="section gz-cities-band"><div class="wrap">${window.cityPicker(t, L)}</div></section>
 <section class="section gz-recog"><div class="wrap gz-duo">
   <div>
     <h2>${t('Ever felt like you were <em>too much and not quite enough?</em>', 'Tu as parfois l’impression d’être <em>trop, et pas assez à la fois ?</em>', '¿Alguna vez has sentido que eras <em>demasiado y, a la vez, no suficiente?</em>')}</h2>

@@ -21,6 +21,7 @@ window.secondary = (page, lang) => {
     "Un petit cercle en visio tous les deux mois, pour garder le lien à distance. Bientôt lancé.",
     "Un pequeño círculo por videollamada cada dos meses, para mantener el vínculo a distancia. Muy pronto.");
   const hostMail = '<a class="gz-text-link" href="mailto:hello@giftedzoo.club?subject=Barcelona">hello@giftedzoo.club</a>';
+  if (['paris', 'barcelona', 'online', 'worldwide'].includes(page)) return window.cityBody(page, t, L);
 
   if (page === 'privacy') {
     const mail = '<a class="gz-text-link" href="mailto:hello@giftedzoo.club">hello@giftedzoo.club</a>';
@@ -103,7 +104,7 @@ window.secondary = (page, lang) => {
       <p class="gz-rhythm-note">${t("Dates are announced well in advance on our calendar. Pick the one that fits your week.", "Les dates sont annoncées bien à l'avance sur notre calendrier. Choisis celle qui convient à ta semaine.", "Las fechas se anuncian con antelación en nuestro calendario. Elige la que mejor encaje en tu semana.")}</p>
     </div>`;
 
-  if (page === 'events') return section(rhythm) + section(`
+  if (page === 'events') return section(window.cityPicker(t, L)) + section(`
     <div class="gz-luma" id="calendar">
       <div>
         <h3>${t("Find your next gathering", "Trouve ta prochaine rencontre", "Encuentra tu próximo encuentro")}</h3>
@@ -115,18 +116,6 @@ window.secondary = (page, lang) => {
       <a class="btn" href="${luma}">${t("Open the event calendar", "Ouvrir le calendrier", "Abrir el calendario")}</a>
     </div>
     <iframe class="gz-luma-embed" src="https://luma.com/embed/calendar/cal-RewouH0n2Yu6sz3/events?lt=light" title="${t("Upcoming Gifted Zoo events", "Prochains événements Gifted Zoo", "Próximos eventos de Gifted Zoo")}" loading="lazy" allowfullscreen></iframe>`) + section(`
-    <h2 class="gz-section-title">${t("Where we meet", "Où se retrouve-t-on ?", "Dónde nos encontramos")}</h2>
-    ${photos([
-      ["salon", t("Paris", "Paris", "París"), t("Two gatherings a month: a Sunday at 11 am, usually a walk and coffee, and a Thursday at 7 pm for an afterwork.",
-        "Deux rencontres par mois : un dimanche à 11 h, le plus souvent une balade et un café, et un jeudi à 19 h pour un afterwork.",
-        "Dos encuentros al mes: un domingo a las 11 h, normalmente un paseo y un café, y un jueves a las 19 h para un afterwork.")],
-      ["street", t("Barcelona", "Barcelone", "Barcelona"), t("Where Gifted Zoo began. Léa, our founder, has moved to Paris, so we're reorganising the Barcelona herd with a few members. The plan: one afterwork a month. Fancy hosting? We'd love to hear from you: ",
-        "C'est ici que Gifted Zoo est né. Léa, la fondatrice, s'est installée à Paris, alors on réorganise la tribu barcelonaise avec quelques membres. L'idée : un afterwork par mois. Envie d'en accueillir un ? On serait ravis d'avoir de tes nouvelles : ",
-        "Donde nació Gifted Zoo. Léa, la fundadora, se ha mudado a París, así que estamos reorganizando la manada de Barcelona con algunos miembros. La idea: un afterwork al mes. ¿Te apetece organizarlo? Nos encantará saber de ti: ") + hostMail],
-      ["selfie", t("Online", "En ligne", "Online"), t("Our online circle is starting: a small video gathering every two months, for people who live elsewhere. <a class=\"gz-text-link\" href=\"#newsletter\">Leave your email</a> to get the first invite.",
-        "Notre cercle en ligne démarre : une petite rencontre en visio tous les deux mois, pour celles et ceux qui vivent ailleurs. <a class=\"gz-text-link\" href=\"#newsletter\">Laisse ton e-mail</a> pour recevoir la première invitation.",
-        "Nuestro círculo online empieza: un pequeño encuentro por videollamada cada dos meses, para quienes viven en otro lugar. <a class=\"gz-text-link\" href=\"#newsletter\">Déjanos tu email</a> para recibir la primera invitación.")]
-    ])}`, true) + section(`
     <div class="gz-duo">
       <div>
         <h2>${t("Your first time?", "C'est la première fois ?", "¿Es tu primera vez?")}</h2>
@@ -339,6 +328,7 @@ window.newsletterBlock = (t, L) => {
     <form class="gz-form gz-news" data-form="207728051872597931" autocomplete="off">
       <label>${t("First name", "Prénom", "Nombre")}<input type="text" name="name" maxlength="100" autocomplete="given-name"></label>
       <label>${t("Email", "E-mail", "Email")} *<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+      <label>${t("Your herd", "Ta tribu", "Tu manada")}<select name="city"><option value="">${t("Choose…", "Choisis…", "Elige…")}</option><option value="Paris">${t("Paris", "Paris", "París")}</option><option value="Barcelona">${t("Barcelona", "Barcelone", "Barcelona")}</option><option value="Online">${t("Online", "En ligne", "Online")}</option><option value="elsewhere">${t("Anywhere else", "Ailleurs", "En otro sitio")}</option></select></label>
       <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
       <button type="submit" class="btn">${t("Keep me posted", "Je m'abonne", "Me apunto")}</button>
       <small>${t("Unsubscribe anytime.", "Désinscription en un clic, à tout moment.", "Puedes darte de baja cuando quieras.")} <a class="gz-text-link" href="${base}privacy/">${t("Privacy policy", "Politique de confidentialité", "Política de privacidad")}</a></small>

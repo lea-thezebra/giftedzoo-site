@@ -239,6 +239,7 @@
           data.append('fields[email]', email);
           data.append('fields[name]', state.name);
           data.append('fields[language]', lang.toUpperCase());
+          try { const c = {paris: 'Paris', barcelona: 'Barcelona', online: 'Online', worldwide: 'elsewhere'}[localStorage.getItem('gz-city')]; if (c) data.append('fields[city]', c); } catch (_) {}
           Object.entries(extra).forEach(([k, v]) => data.append('fields[' + k + ']', v));
           data.append('ml-submit', '1');
           data.append('anticsrf', 'true');

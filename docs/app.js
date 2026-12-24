@@ -96,7 +96,7 @@ document.addEventListener('submit',async e=>{
   if(form.elements.botcheck.checked||!form.reportValidity())return
   const L=document.documentElement.lang,say=(en,fr,es)=>L==='fr'?fr:L==='es'?es:en,status=form.querySelector('.gz-news-status'),button=form.querySelector('button[type=submit]')
   const data=new FormData()
-  data.append('fields[email]',form.elements.email.value.trim());data.append('fields[name]',form.elements.name.value.trim());data.append('fields[language]',L.toUpperCase())
+  data.append('fields[email]',form.elements.email.value.trim());data.append('fields[name]',form.elements.name.value.trim());data.append('fields[language]',L.toUpperCase());data.append('fields[city]',form.elements.city.value)
   data.append('ml-submit','1');data.append('anticsrf','true')
   button.disabled=true;status.textContent=say('Sending…','Envoi…','Enviando…')
   try{
@@ -106,3 +106,16 @@ document.addEventListener('submit',async e=>{
   }catch(_){status.textContent=say('Oops, that didn’t work. Please try again in a moment.','Oups, ça n’a pas marché. Réessaie dans un instant.','Vaya, no ha funcionado. Vuelve a intentarlo en un momento.')}
   finally{button.disabled=false}
 })
+
+// Remember the visitor's herd (city): highlight it in the pickers and prefill city fields.
+;(()=>{
+  const KEY='gz-city',VAL={paris:'Paris',barcelona:'Barcelona',online:'Online',worldwide:'elsewhere'}
+  const get=()=>{try{return localStorage.getItem(KEY)||''}catch(_){return ''}}
+  const set=v=>{try{localStorage.setItem(KEY,v)}catch(_){}}
+  const here=location.pathname.replace(/^\/(fr|es)\//,'/').split('/')[1]
+  if(VAL[here])set(here)
+  document.addEventListener('click',e=>{const a=e.target.closest('a.gz-city');if(a)set(a.dataset.city)})
+  const mine=get();if(!mine)return
+  document.querySelectorAll('a.gz-city[data-city="'+mine+'"]').forEach(a=>a.classList.add('is-mine'))
+  document.querySelectorAll('select[name=city]').forEach(s=>{if(!s.value)s.value=VAL[mine]})
+})()

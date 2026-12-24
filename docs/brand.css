@@ -331,3 +331,23 @@ footer small a{color:inherit;text-decoration:underline;text-underline-offset:3px
 .gz-tip.up::before{top:auto;bottom:-9px;transform:rotate(225deg)}
 .gz-lea-quote{margin:1rem 0 0;padding:.2rem 0 .2rem 1rem;border-left:4px solid var(--saffron);font:600 italic clamp(1.15rem,1.7vw,1.4rem)/1.45 var(--serif);color:var(--cocoa)}
 .gz-lea-quote cite{display:block;margin-top:.35rem;font:600 .85rem var(--text);font-style:normal;color:var(--soft)}
+
+/* City picker: one herd per city */
+.gz-cities-band{background:var(--ivory)}
+.gz-cities>h2{margin:0;text-align:center}
+.gz-cities-intro{text-align:center;color:var(--soft);margin:.6rem 0 2rem}
+.gz-cities-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
+.gz-city{position:relative;display:flex;flex-direction:column;gap:.45rem;padding:1.4rem 1.3rem 1.5rem;border:2px solid var(--cocoa);border-radius:22px;background:#fff;color:var(--cocoa);text-decoration:none;box-shadow:5px 5px 0 var(--saffron);transition:transform .15s,box-shadow .15s}
+.gz-city:hover,.gz-city:focus-visible{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--saffron)}
+.gz-city .gz-doodle{width:84px;height:84px;object-fit:contain;margin:0 0 .3rem}
+.gz-city strong{font:700 1.5rem/1.15 var(--serif)}
+.gz-city>span:last-child{color:var(--soft);line-height:1.55;font-size:.97rem}
+.gz-city-mine{display:none;position:absolute;top:1rem;right:1rem;padding:.2rem .6rem;border-radius:99px;background:var(--saffron);font-size:.78rem;font-weight:700}
+.gz-city.is-mine .gz-city-mine{display:block}
+.gz-city.is-here{background:var(--cocoa);color:var(--ivory)}
+.gz-city.is-here>span:last-child{color:rgba(255,245,227,.8)}
+.gz-city.is-here .gz-doodle{filter:invert(1) sepia(.3) brightness(1.1)}
+.gz-host{max-width:760px}
+.gz-hero .kicker a{color:inherit;text-decoration:underline;text-decoration-color:var(--saffron);text-underline-offset:3px}
+@media (max-width:980px){.gz-cities-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.gz-cities-grid{grid-template-columns:1fr}.gz-city{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:1rem}.gz-city .gz-doodle{width:56px;height:56px;margin:0}.gz-city strong{flex:1}.gz-city>span:last-child{flex-basis:100%}.gz-city-mine{position:static;order:3}}
