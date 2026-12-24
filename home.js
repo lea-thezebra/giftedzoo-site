@@ -115,6 +115,7 @@ module.exports = ({fr, L = fr ? "fr" : "en", t, btn, link, url, luma, pod, cal})
   <p>${t('Join an upcoming gathering in Paris, Barcelona or online. Start with one event and see how it feels. You don’t need to be a member to attend an open event.',
     'Rejoins-nous lors d’un prochain événement à Paris, Barcelone ou en ligne. Viens une première fois et vois comment tu te sens. Pas besoin d’être membre pour participer aux événements ouverts.',
     'Ven a un próximo encuentro en París, Barcelona u online. Empieza con un evento y mira cómo te sientes. No hace falta ser miembro para asistir a un evento abierto.')}</p>
+  <p class="gz-rhythm-line"><strong>${t('Two gatherings a month. Two ways to connect.', 'Deux rencontres par mois. Deux façons de se retrouver.', 'Dos encuentros al mes. Dos maneras de conectar.')}</strong> ${t('A Sunday at 11 am, a Thursday at 7 pm.', 'Un dimanche à 11 h, un jeudi à 19 h.', 'Un domingo a las 11 h, un jueves a las 19 h.')}</p>
   <div class="actions">${btn(3, cal + t('View upcoming events', 'Voir les prochains événements', 'Ver los próximos eventos'))}${link(luma, t('Subscribe on Luma', 'S’abonner sur Luma', 'Suscríbete en Luma'), 'gz-text-link')}</div></div>
   <figure class="gz-meet-art">${ill('togetherness/people-talking', 'gz-doodle')}</figure>
 </div></section>`

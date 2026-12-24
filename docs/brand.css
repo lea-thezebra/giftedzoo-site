@@ -296,3 +296,15 @@ img.gz-doodle{display:block;width:100%;max-width:340px;height:auto;margin:0 auto
 .gz-legal-date{font-size:.9rem;margin:0}
 .gz-legal-art img{max-width:300px;margin:auto;display:block}
 footer small a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Event rhythm */
+.gz-rhythm h2{margin-bottom:1.6rem}
+.gz-rhythm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.gz-rhythm-grid article{background:#fff;border:2px solid var(--cocoa);border-radius:24px;padding:1.4rem 1.5rem 1.6rem;box-shadow:5px 5px 0 var(--saffron)}
+.gz-rhythm-grid img.gz-doodle{max-width:84px;margin:0 0 .6rem}
+.gz-when{font:700 .85rem var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--cocoa);margin:0}
+.gz-rhythm-grid h3{font-size:1.5rem;margin:.2rem 0 .4rem}
+.gz-rhythm-grid p:last-child{color:var(--soft);margin:0;line-height:1.65}
+.gz-rhythm-note{margin-top:1.4rem;color:var(--soft)}
+.gz-rhythm-line{margin-top:1rem!important;color:var(--cocoa)!important}
+@media(max-width:640px){.gz-rhythm-grid{grid-template-columns:minmax(0,1fr)}}

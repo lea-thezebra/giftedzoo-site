@@ -59,9 +59,9 @@ window.secondary = (page, lang) => {
       ["table", t("Afterworks &amp; social gatherings", "Afterworks et rencontres", "Afterworks y encuentros"), t("A drink, a good table and conversations that can go anywhere. A welcoming host makes meeting new people a little easier.",
         "Un verre, une belle tablée et des conversations sans itinéraire imposé. Une personne accueille le groupe pour faciliter les rencontres.",
         "Una copa, una buena mesa y conversaciones que pueden ir a cualquier parte. Una persona anfitriona hace que conocer gente sea un poco más fácil.")],
-      ["sunset", t("Walks &amp; outdoor adventures", "Balades et aventures en plein air", "Paseos y aventuras al aire libre"), t("Explore a city, take a trail or enjoy the outdoors. Sometimes the best conversations happen while we're moving. Our regular walk: every second Sunday at 11 am.",
-        "Explorer une ville, suivre un sentier ou profiter de la nature. Les meilleures conversations naissent parfois en marchant. Notre balade régulière : un dimanche sur deux à 11 h.",
-        "Explorar una ciudad, seguir un sendero o disfrutar del aire libre. A veces las mejores conversaciones surgen caminando. Nuestro paseo habitual: un domingo de cada dos a las 11 h.")],
+      ["sunset", t("Walks &amp; outdoor adventures", "Balades et aventures en plein air", "Paseos y aventuras al aire libre"), t("Explore a city, take a trail or enjoy the outdoors. Sometimes the best conversations happen while we're moving.",
+        "Explorer une ville, suivre un sentier ou profiter de la nature. Les meilleures conversations naissent parfois en marchant.",
+        "Explorar una ciudad, seguir un sendero o disfrutar del aire libre. A veces las mejores conversaciones surgen caminando.")],
       ["notes", t("Workshops &amp; creative experiences", "Ateliers et expériences créatives", "Talleres y experiencias creativas"), t("Go deeper into a subject, learn a skill, try an artistic practice or reflect on an idea together. Formats change with the interests of the community.",
         "Approfondir un sujet, développer une compétence, essayer une pratique artistique ou réfléchir ensemble.",
         "Profundizar en un tema, aprender una habilidad, probar una práctica artística o reflexionar juntos sobre una idea. Los formatos cambian según los intereses de la comunidad.")],
@@ -90,7 +90,16 @@ window.secondary = (page, lang) => {
       ${image('group')}
     </div>`, true);
 
-  if (page === 'events') return section(`
+  const rhythm = `<div class="gz-rhythm">
+      <h2>${t("Two gatherings a month. <em>Two ways to connect.</em>", "Deux rencontres par mois. <em>Deux façons de se retrouver.</em>", "Dos encuentros al mes. <em>Dos maneras de conectar.</em>")}</h2>
+      <div class="gz-rhythm-grid">
+        <article>${'<img class="gz-doodle" loading="lazy" src="/assets/brand/illustrations/explore/walking-boots.webp" alt="">'}<p class="gz-when">${t("Sunday · 11 am", "Dimanche · 11 h", "Domingo · 11 h")}</p><h3>${t("A daytime gathering", "Une rencontre en journée", "Un encuentro de día")}</h3><p>${t("Usually a walk followed by coffee. Easy to join, good for talking side by side.", "Le plus souvent une balade suivie d'un café. Facile à rejoindre, idéal pour discuter côte à côte.", "Normalmente un paseo seguido de un café. Fácil de sumarse, ideal para charlar caminando.")}</p></article>
+        <article>${'<img class="gz-doodle" loading="lazy" src="/assets/brand/illustrations/togetherness/toast.webp" alt="">'}<p class="gz-when">${t("Thursday · 7 pm", "Jeudi · 19 h", "Jueves · 19 h")}</p><h3>${t("An evening afterwork", "Un afterwork en soirée", "Un afterwork por la tarde")}</h3><p>${t("A drink and good conversations after work, to meet new faces.", "Un verre et de bonnes conversations après le travail, pour rencontrer de nouvelles têtes.", "Una copa y buenas conversaciones después del trabajo, para conocer caras nuevas.")}</p></article>
+      </div>
+      <p class="gz-rhythm-note">${t("Dates are announced well in advance on our calendar. Pick the one that fits your week.", "Les dates sont annoncées bien à l'avance sur notre calendrier. Choisis celle qui convient à ta semaine.", "Las fechas se anuncian con antelación en nuestro calendario. Elige la que mejor encaje en tu semana.")}</p>
+    </div>`;
+
+  if (page === 'events') return section(rhythm) + section(`
     <div class="gz-luma" id="calendar">
       <div>
         <h3>${t("Find your next gathering", "Trouve ta prochaine rencontre", "Encuentra tu próximo encuentro")}</h3>
