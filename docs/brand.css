@@ -308,3 +308,22 @@ footer small a{color:inherit;text-decoration:underline;text-underline-offset:3px
 .gz-rhythm-note{margin-top:1.4rem;color:var(--soft)}
 .gz-rhythm-line{margin-top:1rem!important;color:var(--cocoa)!important}
 @media(max-width:640px){.gz-rhythm-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Newsletter band */
+.gz-news-band{background:var(--ivory)}
+.gz-news-band .gz-duo{align-items:start}
+.gz-news-band h2 em{color:var(--cocoa)}
+.gz-sign{display:block;margin-top:.5rem;font:600 italic 1.3rem var(--serif);color:var(--saffron)}
+.gz-news-insta{margin-top:1rem}
+.gz-news small{display:block;margin-top:.6rem;color:var(--soft)}
+.gz-news-status{margin-top:.6rem;font-weight:600;color:var(--cocoa)}
+
+/* Quiz: first-name and email steps */
+.gz-step-form{max-width:620px}
+.gz-step-form>p{color:var(--soft);margin:.6rem 0 0;line-height:1.7}
+.gz-step-field{display:flex;flex-direction:column;gap:.4rem;margin:1.6rem 0 .4rem;font-weight:600}
+.gz-step-field input{font:inherit;font-weight:400;padding:.85rem 1rem;border:2px solid var(--cocoa);border-radius:14px;background:#fff;max-width:420px}
+.gz-step-field input:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.gz-step-check{display:flex;gap:.7rem;align-items:flex-start;margin:1rem 0 .4rem;line-height:1.55;cursor:pointer}
+.gz-step-check input{width:20px;height:20px;margin-top:.15rem;accent-color:var(--cocoa);flex:none}
+.gz-step-small{display:block;color:var(--soft);font-size:.88rem;line-height:1.55;margin-bottom:1rem}

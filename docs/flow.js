@@ -52,7 +52,9 @@
     const total = questions.length;
     const lang = fr === true || fr === 'fr' ? 'fr' : fr === 'es' ? 'es' : 'en';
     const t = (en, french, es) => lang === 'fr' ? french : lang === 'es' ? (es ?? (window.GZes || {})[en] ?? en) : en;
-    const blank = () => ({index: 0, answers: questions.map(() => []), complete: false});
+    const blank = () => ({index: 0, answers: questions.map(() => []), complete: false, named: false, name: ''});
+    const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const gateOk = () => { try { return localStorage.getItem('gz-gate') === '1'; } catch (_) { return false; } };
     let state = blank();
     const visit = hash => history.pushState(null, '', location.pathname + location.search + hash);
 
@@ -149,6 +151,7 @@
       nextButton.addEventListener('click', () => {
         if (!picked.length) return;
         if (n === total - 1) {
+          if (!gateOk()) { gate(); return; }
           state.complete = true;
           save();
           visit('#result');
@@ -179,15 +182,98 @@
       heading.focus({preventScroll:true});
     }
 
+    // First screen: the first name, so the result can speak to the person.
+    function askName() {
+      main.innerHTML = `
+        <section class="gz-quiz gz-step" aria-labelledby="gz-question">
+          <form class="gz-qcolumn gz-step-form" id="gz-name-form">
+            <h1 id="gz-question" tabindex="-1">${t("Before we start: what's your first name?", "Avant de commencer : quel est ton prénom ?", "Antes de empezar: ¿cómo te llamas?")}</h1>
+            <p>${t('So your zebra knows who it belongs to.', 'Pour que ton zèbre sache à qui il appartient.', 'Para que tu cebra sepa a quién pertenece.')}</p>
+            <label class="gz-step-field"><span>${t('First name', 'Prénom', 'Nombre')}</span><input type="text" name="name" maxlength="60" autocomplete="given-name" value="${esc(state.name)}"></label>
+            <div class="gz-qactions">
+              <button type="button" class="gz-prev gz-skip">${t('Skip', 'Passer', 'Saltar')}</button>
+              <button type="submit" class="btn gz-next">${t("Let's go", "C'est parti", '¡Vamos!')}</button>
+            </div>
+          </form>
+        </section>`;
+      const form = main.querySelector('#gz-name-form');
+      const go = name => { state.name = name.trim().slice(0, 60); state.named = true; save(); render(); };
+      form.addEventListener('submit', e => { e.preventDefault(); go(form.elements.name.value); });
+      form.querySelector('.gz-skip').addEventListener('click', () => go(''));
+      syncLinks();
+      window.scrollTo({top: 0, behavior: 'instant'});
+      form.elements.name.focus({preventScroll: true});
+    }
+
+    // Last screen: the email, to show and send the result. Newsletter only if ticked (GDPR).
+    function gate() {
+      const who = esc(state.name);
+      main.innerHTML = `
+        <section class="gz-quiz gz-step" aria-labelledby="gz-question">
+          <form class="gz-qcolumn gz-step-form" id="gz-gate">
+            <h1 id="gz-question" tabindex="-1">${who ? t(who + ', your zebra is ready!', who + ', ton zèbre est prêt !', '¡' + who + ', tu cebra está lista!') : t('Your zebra is ready!', 'Ton zèbre est prêt !', '¡Tu cebra está lista!')}</h1>
+            <p>${t("Leave your email: we'll show your portrait right away, and send it to you so you can keep it.", "Laisse ton e-mail : on t'affiche ton portrait tout de suite, et on te l'envoie pour que tu le gardes.", 'Déjanos tu email: te mostramos tu retrato ahora mismo y te lo enviamos para que lo guardes.')}</p>
+            <label class="gz-step-field"><span>${t('Email', 'E-mail', 'Email')}</span><input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+            <label class="gz-check gz-step-check"><input type="checkbox" name="news"><span>${t("Also send me the Gifted Zoo newsletter. One email a month, max: honestly, I don't have time for more. 😄", "Envoyez-moi aussi la newsletter de Gifted Zoo. Un e-mail par mois, maximum : honnêtement, je n'ai pas le temps d'en écrire plus. 😄", 'Envíame también la newsletter de Gifted Zoo. Un email al mes, como mucho: sinceramente, no me da tiempo a más. 😄')}</span></label>
+            <small class="gz-step-small">${t('Without the box ticked, we only use your email to send your result.', "Si la case n'est pas cochée, ton e-mail sert uniquement à t'envoyer ton résultat.", 'Si no marcas la casilla, solo usamos tu email para enviarte tu resultado.')} <a class="gz-text-link" href="${{en: '/', fr: '/fr/', es: '/es/'}[lang]}privacy/">${t('Privacy policy', 'Politique de confidentialité', 'Política de privacidad')}</a></small>
+            <div class="gz-qactions">
+              <button type="button" class="gz-prev">${t('Back', 'Retour', 'Atrás')}</button>
+              <button type="submit" class="btn gz-next">${t('Show my zebra', 'Voir mon zèbre', 'Ver mi cebra')}</button>
+            </div>
+            <span class="gz-qstatus" role="status"></span>
+          </form>
+        </section>`;
+      const form = main.querySelector('#gz-gate');
+      form.querySelector('.gz-prev').addEventListener('click', () => render());
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const button = form.querySelector('.gz-next');
+        button.disabled = true;
+        form.querySelector('.gz-qstatus').textContent = t('Drawing your zebra…', 'On dessine ton zèbre…', 'Dibujando tu cebra…');
+        const value = score(state.answers, questions);
+        const email = form.elements.email.value.trim();
+        const animals = ['Cosmic', 'Deep', 'Dream', 'Wild', 'Storm'];
+        const send = (formId, extra) => {
+          const data = new FormData();
+          data.append('fields[email]', email);
+          data.append('fields[name]', state.name);
+          data.append('fields[language]', lang.toUpperCase());
+          Object.entries(extra).forEach(([k, v]) => data.append('fields[' + k + ']', v));
+          data.append('ml-submit', '1');
+          data.append('anticsrf', 'true');
+          return fetch('https://assets.mailerlite.com/jsonp/2884752/forms/' + formId + '/subscribe', {method: 'POST', body: data}).catch(() => null);
+        };
+        const jobs = [send('207728052263716132', {zebra_code: value.code, animal: value.profile < -3 ? 'Friend' : animals[value.primary], quiz_result: window.gzLabel(value), quiz_link: window.gzLink(value)})];
+        if (form.elements.news.checked) jobs.push(send('207728051872597931', {}));
+        // Never hold the result hostage to the network: show it after 4 s at most.
+        await Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 4000))]);
+        try { localStorage.setItem('gz-gate', '1'); } catch (_) {}
+        state.complete = true;
+        save();
+        visit('#result');
+        result();
+      });
+      syncLinks();
+      window.scrollTo({top: 0, behavior: 'instant'});
+      form.elements.email.focus({preventScroll: true});
+    }
+
     function result() {
       const value = score(state.answers, questions);
       try {localStorage.setItem('gz-code', value.code);} catch (_) {}
       syncLinks();
-      showResult(value);
+      showResult({...value, who: esc(state.name)});
     }
 
     function route() {
+      const shared = new URLSearchParams(location.search), m = /^([0-4])([0-4])([0-3])-(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})_(-?\d{1,3})$/.exec(shared.get('r') || '');
+      if (m && location.hash === '#result') {
+        const n = m.slice(1).map(Number);
+        return showResult({primary: n[0], secondary: n[1], habitat: n[2], percentages: n.slice(3, 8), profile: n[8], code: (shared.get('c') || '').slice(0, 40)});
+      }
       restore();
+      if (location.hash === '#questions' && !state.named && state.index === 0 && !state.answers[0].length) return askName();
       if (location.hash === '#result' && state.complete) return result();
       if (location.hash === '#questions') return render();
       if (location.hash === '#result') {
@@ -200,10 +286,12 @@
     document.addEventListener('click', event => {
       if (!event.target.closest('#start')) return;
       event.preventDefault();
+      const keep = state.name;
       state = blank();
+      state.name = keep;
       save();
       if (location.hash !== '#questions') visit('#questions');
-      render();
+      askName();
     }, opts);
     window.addEventListener('hashchange', route, opts);
     if (location.hash === '#questions' || location.hash === '#result') route();

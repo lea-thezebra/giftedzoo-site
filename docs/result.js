@@ -1,4 +1,16 @@
-window.showResult = async function({primary,secondary,habitat,percentages,profile,code}) {
+/* Short localized label of a result, for the result email: "Wild Zebra with Deep stripes · Open Savanna". */
+window.gzLabel = ({primary,secondary,habitat,profile}) => {
+  const lang=document.documentElement.lang,fr=lang==='fr',es=lang==='es',p=GZdata.profiles.map(x=>x[lang]),a=p[primary],b=p[secondary],place=GZdata.habitats[habitat][lang][0];
+  if(profile<-3) return fr?'Ami du zoo (ou zèbre très bien caché)':es?'Amigo del zoo (o cebra muy bien escondida)':'Friend of the zoo (or a very well hidden zebra)';
+  const sec=fr?['cosmiques','profondes','rêveuses','sauvages','orageuses'][secondary]:es?['cósmicas','profundas','soñadoras','salvajes','de tormenta'][secondary]:b[0];
+  return (fr?'Zèbre '+a[0]+' aux rayures '+sec:es?'Cebra '+a[0]+' con rayas '+sec:a[0]+' Zebra with '+b[0]+' stripes')+' · '+place;
+};
+/* Link that reopens a result without retaking the quiz (sent by email). */
+window.gzLink = ({primary,secondary,habitat,percentages,profile,code}) => {
+  const path={en:'/',fr:'/fr/',es:'/es/'}[document.documentElement.lang]||'/';
+  return 'https://www.giftedzoo.club'+path+'find-your-zebra/?r='+primary+secondary+habitat+'-'+percentages.join('-')+'_'+profile+'&c='+encodeURIComponent(code)+'#result';
+};
+window.showResult = async function({primary,secondary,habitat,percentages,profile,code,who}) {
   const lang=document.documentElement.lang,fr=lang==='fr',es=lang==='es',t=(en,frText,esText)=>fr?frText:es?(esText??(window.GZes||{})[en]??en):en;
   const path={en:'/',fr:'/fr/',es:'/es/'}[lang]||'/', main=document.querySelector('#main');
   const names=['cosmic','deep','dream','wild','storm'], locations=['forest','mountain','savanna','delta'];
@@ -7,7 +19,7 @@ window.showResult = async function({primary,secondary,habitat,percentages,profil
   const [place,description]=GZdata.habitats[habitat][lang],land=locations[habitat];
   const secondaryName=fr?['cosmiques','profondes','rêveuses','sauvages','orageuses'][secondary]:es?['cósmicas','profundas','soñadoras','salvajes','de tormenta'][secondary]:b[0];
   const name=t(a[0]+' Zebra','Zèbre '+a[0],'Cebra '+a[0]), stripes=t('with '+b[0]+' stripes','aux rayures '+secondaryName,'con rayas '+secondaryName);
-  const title=t('You’re a ','Tu es un ')+name+' <em>'+stripes+'</em>';
+  const title=(who?t(who+', you’re a ',who+', tu es un ',who+', eres una '):t('You’re a ','Tu es un '))+name+' <em>'+stripes+'</em>';
   const your=t('You','Toi, tu','Tú'),they=t('they','eux, ils','ellas');
   const verbs=t(['think it through','feel it through','imagine it through','sense it through','move it through'],['réfléchis','ressens','imagines','perçois','agis'],['razonas','sientes','imaginas','percibes','actúas']),others=fr?['réfléchissent','ressentent','imaginent','perçoivent par les sens','agissent']:es?['razonan','sienten','imaginan','perciben con los sentidos','actúan']:verbs;
   const hidden=profile<-3;
@@ -17,7 +29,7 @@ window.showResult = async function({primary,secondary,habitat,percentages,profil
     giraffe:{x:.66,en:['a Giraffe','Giraffe','Your head lives a little higher than everyone else’s, where the views and the ideas are.'],es:['una Jirafa','Jirafa','Tu cabeza vive un poco más arriba que la de los demás, donde están las vistas y las ideas.','una amiga'],fr:['une Girafe','Girafe','Ta tête vit un peu plus haut que celle des autres, là où sont les points de vue et les idées.','une amie']},
     fox:{x:.53,en:['a Fox','Fox','Curious, quick and alive to everything around you. You move through the world with your senses wide open.'],es:['un Zorro','Zorro','Curiosidad, rapidez y atención a todo lo que te rodea. Atraviesas el mundo con los sentidos bien abiertos.','un amigo'],fr:['un Renard','Renard','Curieux·se, vif·ve, attentif·ve à tout ce qui t’entoure. Tu traverses le monde les sens grands ouverts.','un ami']}};
   const fk=['owl','elephant','giraffe','fox','fox'][primary],fd=F[fk],fl=fr?fd.fr:es?fd.es:fd.en;
-  const friendTitle=fr?'Tu es peut-être '+fl[0]+', <em>'+fl[3]+' du zoo</em>':es?'Quizás eres '+fl[0]+', <em>'+fl[3]+' del zoo</em>':'You might be '+fl[0]+', <em>a friend of the zoo</em>';
+  const friendTitle=fr?(who?who+', tu es peut-être ':'Tu es peut-être ')+fl[0]+', <em>'+fl[3]+' du zoo</em>':es?(who?who+', quizás eres ':'Quizás eres ')+fl[0]+', <em>'+fl[3]+' del zoo</em>':(who?who+', you might be ':'You might be ')+fl[0]+', <em>a friend of the zoo</em>';
   const friendBody='<h1 tabindex="-1">'+friendTitle+'</h1><img class="friend-pic" src="/assets/brand/extras/zoo-friends.webp" alt="" style="width:100%;height:auto;margin:1.2rem 0"><p>'+fl[2]+'</p><p>'+t('Every animal has a place in the zoo, and friends of the zoo are welcome at our events.','Chaque animal a sa place au zoo, et les amis du zoo sont les bienvenus à nos événements.')+'</p>'
     +'<aside class="note"><h3>'+t('Or a very well hidden zebra?','Ou un zèbre très bien caché ?')+'</h3><p>'+t('If you landed here, it’s probably not by chance. This quiz is a game, and it relies on self-knowledge, which can be really hard for us: many gifted adults spent years masking, even from themselves.','Si tu as atterri ici, ce n’est probablement pas un hasard. Ce quiz est un jeu, et il repose sur la connaissance de soi, ce qui peut être très compliqué pour nous : beaucoup d’adultes surdoués ont passé des années à se masquer, même à leurs propres yeux.')+'</p><p>'+t('So we warmly recommend coming to an event: you’ll feel it. And if you’re nervous about coming, message Léa first, tell her where you’re at, and have a chat.','Alors on te recommande vivement de venir à un événement : tu le sentiras. Et si l’idée de venir t’inquiète, écris d’abord à Léa, explique-lui où tu en es, et parlez-en.')+contact+'</p></aside>';
   const intro=false

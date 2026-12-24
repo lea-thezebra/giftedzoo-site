@@ -85,3 +85,21 @@ portraits.forEach(b=>b.addEventListener('click',()=>{
   })
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const b=document.querySelector('.gz-zt-btn[aria-expanded="true"]');if(b){close();b.focus()}})
 })()
+
+// Newsletter forms (MailerLite "Site newsletter").
+document.addEventListener('submit',async e=>{
+  const form=e.target.closest('form.gz-news');if(!form)return
+  e.preventDefault()
+  if(form.elements.botcheck.checked||!form.reportValidity())return
+  const L=document.documentElement.lang,say=(en,fr,es)=>L==='fr'?fr:L==='es'?es:en,status=form.querySelector('.gz-news-status'),button=form.querySelector('button[type=submit]')
+  const data=new FormData()
+  data.append('fields[email]',form.elements.email.value.trim());data.append('fields[name]',form.elements.name.value.trim());data.append('fields[language]',L.toUpperCase())
+  data.append('ml-submit','1');data.append('anticsrf','true')
+  button.disabled=true;status.textContent=say('Sending…','Envoi…','Enviando…')
+  try{
+    const res=await fetch('https://assets.mailerlite.com/jsonp/2884752/forms/'+form.dataset.form+'/subscribe',{method:'POST',body:data}),json=await res.json().catch(()=>({}))
+    if(!res.ok||json.success===false)throw new Error('signup failed')
+    form.reset();status.textContent=say("You're in! See you in your inbox.","C'est noté ! À bientôt dans ta boîte mail.","¡Hecho! Nos vemos en tu bandeja de entrada.")
+  }catch(_){status.textContent=say('Oops, that didn’t work. Please try again in a moment.','Oups, ça n’a pas marché. Réessaie dans un instant.','Vaya, no ha funcionado. Vuelve a intentarlo en un momento.')}
+  finally{button.disabled=false}
+})

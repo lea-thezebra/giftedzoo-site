@@ -17,9 +17,10 @@ window.secondary = (page, lang) => {
     `<div class="gz-photos">${rows.map(([key, title, copy]) =>
       `<article>${image(key)}<h3>${title}</h3><p>${copy}</p></article>`).join('')}</div>`;
   const doodle = k => `<img class="gz-doodle" loading="lazy" src="/assets/brand/illustrations/${k}.webp" alt="">`;
-  const online = t("Stay connected across borders through conversations and shared explorations, even when you can't meet in person.",
-    "Garder le lien et explorer ensemble, même lorsqu'on vit dans des pays différents.",
-    "Mantener el vínculo más allá de las fronteras con conversaciones y exploraciones compartidas, aunque no podamos vernos en persona.");
+  const online = t("A small video circle every two months, to stay connected across borders. Starting soon.",
+    "Un petit cercle en visio tous les deux mois, pour garder le lien à distance. Bientôt lancé.",
+    "Un pequeño círculo por videollamada cada dos meses, para mantener el vínculo a distancia. Muy pronto.");
+  const hostMail = '<a class="gz-text-link" href="mailto:hello@giftedzoo.club?subject=Barcelona">hello@giftedzoo.club</a>';
 
   if (page === 'privacy') {
     const mail = '<a class="gz-text-link" href="mailto:hello@giftedzoo.club">hello@giftedzoo.club</a>';
@@ -35,7 +36,10 @@ window.secondary = (page, lang) => {
               t("where you are based, the language of the page, your zebra code and the matching zebra, and what you would love to experience (all optional).", "ta ville, la langue de la page, ton code zèbre et le zèbre correspondant, et ce que tu aimerais vivre (tous facultatifs).", "dónde vives, el idioma de la página, tu código de cebra y la cebra correspondiente, y lo que te encantaría vivir (todos opcionales).")]),
         t("We use them only to tell you when membership opens, invite you to events, write to you about the club and understand what the community wants. The legal basis is your consent, which you give by ticking the box in the form.", "Nous les utilisons uniquement pour te prévenir de l'ouverture des adhésions, t'inviter aux événements, t'écrire au sujet du club et comprendre ce que la communauté souhaite. La base légale est ton consentement, que tu donnes en cochant la case du formulaire.", "Los usamos solo para avisarte cuando se abra la membresía, invitarte a eventos, escribirte sobre el club y entender lo que quiere la comunidad. La base legal es tu consentimiento, que das al marcar la casilla del formulario."))}
       ${block(t("The zebra quiz", "Le quiz du zèbre", "El test de la cebra"),
-        t("Your quiz answers are processed on your device only. Your progress is kept in your browser for the session, and your zebra code is saved in your browser so it can prefill the form. Nothing from the quiz is sent to us unless you submit the waitlist form with your code.", "Tes réponses au quiz sont traitées uniquement sur ton appareil. Ta progression est gardée dans ton navigateur pendant la session, et ton code zèbre y est enregistré pour pré-remplir le formulaire. Rien ne nous est envoyé depuis le quiz, sauf si tu envoies le formulaire de la liste d'attente avec ton code.", "Tus respuestas al test se procesan solo en tu dispositivo. Tu progreso se guarda en tu navegador durante la sesión, y tu código de cebra se guarda allí para rellenar el formulario. Nada del test nos llega, salvo si envías el formulario de la lista de espera con tu código."))}
+        t("Your individual answers are processed on your device only and are never sent to us. Your progress is kept in your browser for the session, and your zebra code is saved there so it can prefill the waitlist form.", "Tes réponses, une à une, sont traitées uniquement sur ton appareil et ne nous sont jamais envoyées. Ta progression est gardée dans ton navigateur pendant la session, et ton code zèbre y est enregistré pour pré-remplir le formulaire de la liste d'attente.", "Tus respuestas, una a una, se procesan solo en tu dispositivo y nunca nos llegan. Tu progreso se guarda en tu navegador durante la sesión, y tu código de cebra se guarda allí para rellenar el formulario de la lista de espera."),
+        t("At the end of the quiz, we ask for your email to show and send you your result. We then keep your first name (if you gave it), your email, the language and your result (your zebra, its code and a link to your portrait). We use them only to send you your result, and send you nothing else unless you tick the newsletter box. The legal basis is your request to receive your result.", "À la fin du quiz, nous te demandons ton e-mail pour t'afficher et t'envoyer ton résultat. Nous gardons alors ton prénom (si tu l'as donné), ton e-mail, la langue et ton résultat (ton zèbre, son code et un lien vers ton portrait). Nous les utilisons uniquement pour t'envoyer ton résultat, et ne t'envoyons rien d'autre sauf si tu coches la case de la newsletter. La base légale est ta demande de recevoir ton résultat.", "Al final del test, te pedimos tu email para mostrarte y enviarte tu resultado. Guardamos entonces tu nombre (si lo diste), tu email, el idioma y tu resultado (tu cebra, su código y un enlace a tu retrato). Solo los usamos para enviarte tu resultado, y no te enviamos nada más salvo si marcas la casilla de la newsletter. La base legal es tu petición de recibir tu resultado."))}
+      ${block(t("The newsletter", "La newsletter", "La newsletter"),
+        t("If you subscribe to the newsletter (on the site or by ticking the box at the end of the quiz), we use your first name and email to send it: one email a month at most. The legal basis is your consent; you can unsubscribe in one click from any email.", "Si tu t'abonnes à la newsletter (sur le site ou en cochant la case à la fin du quiz), nous utilisons ton prénom et ton e-mail pour te l'envoyer : un e-mail par mois au maximum. La base légale est ton consentement ; tu peux te désinscrire en un clic depuis chaque e-mail.", "Si te suscribes a la newsletter (en la web o marcando la casilla al final del test), usamos tu nombre y tu email para enviártela: un email al mes como mucho. La base legal es tu consentimiento; puedes darte de baja con un clic desde cualquier email."))}
       ${block(t("Who helps us", "Qui nous aide", "Quién nos ayuda"),
         list([t("<strong>MailerLite</strong> (UAB MailerLite, Lithuania, EU) stores the waitlist and sends our emails.", "<strong>MailerLite</strong> (UAB MailerLite, Lituanie, UE) héberge la liste d'attente et envoie nos e-mails.", "<strong>MailerLite</strong> (UAB MailerLite, Lituania, UE) guarda la lista de espera y envía nuestros emails."),
               t("<strong>GitHub Pages</strong> (GitHub, Inc.) hosts this website and may keep technical logs, such as IP addresses, to deliver and secure it.", "<strong>GitHub Pages</strong> (GitHub, Inc.) héberge ce site et peut conserver des journaux techniques, comme les adresses IP, pour le servir et le sécuriser.", "<strong>GitHub Pages</strong> (GitHub, Inc.) aloja esta web y puede guardar registros técnicos, como direcciones IP, para servirla y protegerla."),
@@ -91,7 +95,7 @@ window.secondary = (page, lang) => {
     </div>`, true);
 
   const rhythm = `<div class="gz-rhythm">
-      <h2>${t("Two gatherings a month. <em>Two ways to connect.</em>", "Deux rencontres par mois. <em>Deux façons de se retrouver.</em>", "Dos encuentros al mes. <em>Dos maneras de conectar.</em>")}</h2>
+      <h2>${t("In Paris: two gatherings a month. <em>Two ways to connect.</em>", "À Paris : deux rencontres par mois. <em>Deux façons de se retrouver.</em>", "En París: dos encuentros al mes. <em>Dos maneras de conectar.</em>")}</h2>
       <div class="gz-rhythm-grid">
         <article>${'<img class="gz-doodle" loading="lazy" src="/assets/brand/illustrations/explore/walking-boots.webp" alt="">'}<p class="gz-when">${t("Sunday · 11 am", "Dimanche · 11 h", "Domingo · 11 h")}</p><h3>${t("A daytime gathering", "Une rencontre en journée", "Un encuentro de día")}</h3><p>${t("Usually a walk followed by coffee. Easy to join, good for talking side by side.", "Le plus souvent une balade suivie d'un café. Facile à rejoindre, idéal pour discuter côte à côte.", "Normalmente un paseo seguido de un café. Fácil de sumarse, ideal para charlar caminando.")}</p></article>
         <article>${'<img class="gz-doodle" loading="lazy" src="/assets/brand/illustrations/togetherness/toast.webp" alt="">'}<p class="gz-when">${t("Thursday · 7 pm", "Jeudi · 19 h", "Jueves · 19 h")}</p><h3>${t("An evening afterwork", "Un afterwork en soirée", "Un afterwork por la tarde")}</h3><p>${t("A drink and good conversations after work, to meet new faces.", "Un verre et de bonnes conversations après le travail, pour rencontrer de nouvelles têtes.", "Una copa y buenas conversaciones después del trabajo, para conocer caras nuevas.")}</p></article>
@@ -113,15 +117,15 @@ window.secondary = (page, lang) => {
     <iframe class="gz-luma-embed" src="https://luma.com/embed/calendar/cal-RewouH0n2Yu6sz3/events?lt=light" title="${t("Upcoming Gifted Zoo events", "Prochains événements Gifted Zoo", "Próximos eventos de Gifted Zoo")}" loading="lazy" allowfullscreen></iframe>`) + section(`
     <h2 class="gz-section-title">${t("Where we meet", "Où se retrouve-t-on ?", "Dónde nos encontramos")}</h2>
     ${photos([
-      ["salon", t("Paris", "Paris", "París"), t("A growing community with afterworks, weekend walks and opportunities to discover the city together.",
-        "Une communauté qui grandit, avec des afterworks, des balades le week-end et des occasions de découvrir la ville ensemble.",
-        "Una comunidad que crece, con afterworks, paseos de fin de semana y ocasiones para descubrir la ciudad juntos.")],
-      ["street", t("Barcelona", "Barcelone", "Barcelona"), t("Where Gifted Zoo began. Meet through conversations, shared experiences and gatherings in the city where our first friendships formed.",
-        "C'est ici que Gifted Zoo est né. Des conversations, des découvertes et des rencontres dans la ville où nos premières amitiés se sont nouées.",
-        "Donde nació Gifted Zoo. Conversaciones, experiencias compartidas y encuentros en la ciudad donde surgieron nuestras primeras amistades.")],
-      ["selfie", t("Online", "En ligne", "Online"), t("For people who live elsewhere, travel often or simply want to connect across borders.",
-        "Pour garder le lien à distance, où que tu sois.",
-        "Para quienes viven en otro lugar, viajan a menudo o simplemente quieren conectar más allá de las fronteras.")]
+      ["salon", t("Paris", "Paris", "París"), t("Two gatherings a month: a Sunday at 11 am, usually a walk and coffee, and a Thursday at 7 pm for an afterwork.",
+        "Deux rencontres par mois : un dimanche à 11 h, le plus souvent une balade et un café, et un jeudi à 19 h pour un afterwork.",
+        "Dos encuentros al mes: un domingo a las 11 h, normalmente un paseo y un café, y un jueves a las 19 h para un afterwork.")],
+      ["street", t("Barcelona", "Barcelone", "Barcelona"), t("Where Gifted Zoo began. Léa, our founder, has moved to Paris, so we're reorganising the Barcelona herd with a few members. The plan: one afterwork a month. Fancy hosting? We'd love to hear from you: ",
+        "C'est ici que Gifted Zoo est né. Léa, la fondatrice, s'est installée à Paris, alors on réorganise la tribu barcelonaise avec quelques membres. L'idée : un afterwork par mois. Envie d'en accueillir un ? On serait ravis d'avoir de tes nouvelles : ",
+        "Donde nació Gifted Zoo. Léa, la fundadora, se ha mudado a París, así que estamos reorganizando la manada de Barcelona con algunos miembros. La idea: un afterwork al mes. ¿Te apetece organizarlo? Nos encantará saber de ti: ") + hostMail],
+      ["selfie", t("Online", "En ligne", "Online"), t("Our online circle is starting: a small video gathering every two months, for people who live elsewhere. <a class=\"gz-text-link\" href=\"#newsletter\">Leave your email</a> to get the first invite.",
+        "Notre cercle en ligne démarre : une petite rencontre en visio tous les deux mois, pour celles et ceux qui vivent ailleurs. <a class=\"gz-text-link\" href=\"#newsletter\">Laisse ton e-mail</a> pour recevoir la première invitation.",
+        "Nuestro círculo online empieza: un pequeño encuentro por videollamada cada dos meses, para quienes viven en otro lugar. <a class=\"gz-text-link\" href=\"#newsletter\">Déjanos tu email</a> para recibir la primera invitación.")]
     ])}`, true) + section(`
     <div class="gz-duo">
       <div>
@@ -131,7 +135,7 @@ window.secondary = (page, lang) => {
         <a class="btn" href="#calendar">${t("Find an event that suits you", "Trouver un événement", "Encuentra un evento para ti")}</a>
       </div>
       ${doodle('togetherness/mismatched-chairs')}
-    </div>`);
+    </div>`) + window.newsletterBlock(t, L);
 
   if (page === 'join') {
     const faq = [
@@ -320,4 +324,24 @@ window.zebraTip = (k, inner, t) => {
   return `<div class="gz-zt"><button type="button" class="gz-zt-btn" aria-expanded="false" aria-controls="zt-${k}">${inner}</button>` +
     `<div class="gz-tip" id="zt-${k}" role="group" aria-label="${name}" hidden><button type="button" class="gz-tip-x" aria-label="${t("Close", "Fermer", "Cerrar")}">×</button>` +
     `<h3>${name}</h3><p class="gz-role">${role}</p><p>${copy}</p></div></div>`;
+};
+
+/* "Not ready to join? Follow the journey." Newsletter signup, MailerLite form "Site newsletter". */
+window.newsletterBlock = (t, L) => {
+  const base = {en: '/', fr: '/fr/', es: '/es/'}[L] || '/';
+  return `<section class="section gz-news-band" id="newsletter"><div class="wrap gz-duo">
+    <div>
+      <h2>${t("Not ready to join yet? <em>Follow the journey.</em>", "Pas encore prêt·e à rejoindre ? <em>Suis l'aventure.</em>", "¿Todavía no te animas a unirte? <em>Sigue la aventura.</em>")}</h2>
+      <p>${t("Get our news: new events, new cities, stories from the herd. One email a month, max. Honestly, I don't have time for more. 😄", "Reçois nos nouvelles : nouveaux événements, nouvelles villes, histoires de la tribu. Un e-mail par mois, maximum. Honnêtement, je n'ai pas le temps d'en écrire plus. 😄", "Recibe nuestras novedades: nuevos eventos, nuevas ciudades, historias de la manada. Un email al mes, como mucho. Sinceramente, no me da tiempo a escribir más. 😄")}<span class="gz-sign">Léa</span></p>
+      <p class="gz-news-insta">${t("And for the day-to-day: follow us on", "Et pour le quotidien : suis-nous sur", "Y para el día a día: síguenos en")} <a class="gz-text-link" href="https://www.instagram.com/giftedzoo/">Instagram @giftedzoo</a></p>
+    </div>
+    <form class="gz-form gz-news" data-form="207728051872597931" autocomplete="off">
+      <label>${t("First name", "Prénom", "Nombre")}<input type="text" name="name" maxlength="100" autocomplete="given-name"></label>
+      <label>${t("Email", "E-mail", "Email")} *<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+      <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
+      <button type="submit" class="btn">${t("Keep me posted", "Je m'abonne", "Me apunto")}</button>
+      <small>${t("Unsubscribe anytime.", "Désinscription en un clic, à tout moment.", "Puedes darte de baja cuando quieras.")} <a class="gz-text-link" href="${base}privacy/">${t("Privacy policy", "Politique de confidentialité", "Política de privacidad")}</a></small>
+      <div class="gz-news-status" role="status" aria-live="polite"></div>
+    </form>
+  </div></section>`;
 };
