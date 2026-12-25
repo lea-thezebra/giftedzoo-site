@@ -21,7 +21,7 @@ window.secondary = (page, lang) => {
     "Un petit cercle en visio tous les deux mois, pour garder le lien à distance. Bientôt lancé.",
     "Un pequeño círculo por videollamada cada dos meses, para mantener el vínculo a distancia. Muy pronto.");
   const hostMail = '<a class="gz-text-link" href="mailto:hello@giftedzoo.club?subject=Barcelona">hello@giftedzoo.club</a>';
-  if (['paris', 'barcelona', 'online', 'worldwide', 'merci'].includes(page)) return window.cityBody(page, t, L);
+  if (['paris', 'barcelona', 'online', 'worldwide', 'merci', 'partners'].includes(page)) return window.cityBody(page, t, L);
 
   if (page === 'privacy') {
     const mail = '<a class="gz-text-link" href="mailto:hello@giftedzoo.club">hello@giftedzoo.club</a>';

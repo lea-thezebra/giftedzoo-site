@@ -120,6 +120,41 @@ window.cityBody = (page, t, L) => {
     </div>`);
   }
 
+  if (page === 'partners') {
+    const code = t('Ask us for the code: ', 'Demande-nous le code : ', 'Pídenos el código: ') + mail('Partner code');
+    const P = [
+      {name: 'Ayami', logo: 'ayami', dark: true, url: 'https://ayami.store/collections/designs',
+       line: t('Clothing designed for sensitive people.', 'Des vêtements pensés pour les personnes sensibles.', 'Ropa pensada para personas sensibles.'),
+       offer: t('10% off your first order', '−10 % sur ta première commande', '−10 % en tu primer pedido'), how: code},
+      {name: 'RosconLab', logo: 'rosconlab', dark: true, url: 'https://www.rosconlab.com/',
+       line: t('Psychology, career coaching and organisational consulting, with a focus on twice-exceptional people.', 'Psychologie, coaching de carrière et conseil en organisation, avec une attention particulière aux personnes doublement exceptionnelles.', 'Psicología, coaching de carrera y consultoría organizacional, con especial atención a las personas con doble excepcionalidad.'),
+       offer: t('10% off your first assessment', '−10 % sur ta première évaluation', '−10 % en tu primera evaluación'), how: code},
+      {name: 'Coach with Tom', logo: 'coachwithtom', url: 'https://coachwithtom.com/',
+       line: t('One-to-one coaching.', 'Coaching individuel.', 'Coaching individual.'),
+       offer: t('10% off your first session', '−10 % sur ta première séance', '−10 % en tu primera sesión'), how: code},
+      {name: t('International Congress on High Ability', 'Congrès international sur le haut potentiel', 'Congreso Internacional sobre Alta Capacidad'), url: 'https://congresoaltacapacidad.com',
+       line: t('26–28 February 2027 in Nules (Castellón) and online, with leading researchers in giftedness and talent development. Simultaneous Spanish–English translation.', '26-28 février 2027 à Nules (Castellón) et en ligne, avec des chercheurs de référence sur le haut potentiel et le développement des talents. Traduction simultanée espagnol-anglais.', 'Del 26 al 28 de febrero de 2027 en Nules (Castellón) y online, con investigadores de referencia en altas capacidades y desarrollo del talento. Traducción simultánea español-inglés.'),
+       offer: t('5% off in-person Premium and Professional passes', '−5 % sur les pass Premium et Professionnel en présentiel', '−5 % en las modalidades presenciales Premium y Profesional'), how: t('Mention Gifted Zoo when you register. ', 'Mentionne Gifted Zoo à l’inscription. ', 'Indica Gifted Zoo al inscribirte. ') + t('We confirm your membership: ', 'On confirme ton appartenance : ', 'Confirmamos tu pertenencia: ') + mail('Congreso')}
+    ];
+    return section(`<div class="gz-partners">${P.map(p => `
+      <article class="gz-partner">
+        <a class="gz-partner-logo${p.dark ? ' dark' : ''}" href="${p.url}" rel="noopener">${p.logo ? `<img loading="lazy" src="/assets/partners/${p.logo}.webp" alt="${p.name}">` : `<span>${p.name}</span>`}</a>
+        <h3>${p.name}</h3>
+        <p>${p.line}</p>
+        <p class="gz-offer"><strong>${p.offer}</strong></p>
+        <p class="gz-offer-how">${p.how}</p>
+        <a class="gz-text-link" href="${p.url}" rel="noopener">${t('Visit their site', 'Voir leur site', 'Ver su web')}</a>
+      </article>`).join('')}
+    </div>`) + section(`<div class="gz-duo" id="become">
+      <div>
+        <h2>${t('Would you like to <em>support the herd?</em>', 'Envie de <em>soutenir la tribu ?</em>', '¿Te gustaría <em>apoyar a la manada?</em>')}</h2>
+        <p>${t('You offer something that does good to curious, intense or sensitive minds: a product, a service, a place, an event? Let’s see what we could do together.', 'Tu proposes quelque chose qui fait du bien aux esprits curieux, intenses ou sensibles : un produit, un service, un lieu, un événement ? Voyons ce qu’on pourrait faire ensemble.', '¿Ofreces algo que hace bien a las mentes curiosas, intensas o sensibles: un producto, un servicio, un lugar, un evento? Veamos qué podríamos hacer juntos.')}</p>
+        <p>${t('Write to us at ', 'Écris-nous à ', 'Escríbenos a ')}${mail('Partnership')}.</p>
+      </div>
+      ${doodle('connect/handshake')}
+    </div>`, true);
+  }
+
   if (page === 'worldwide') return section(`<div class="gz-duo">
       <div>
         <h2>${t('Not near Paris or Barcelona? <em>You still have a herd.</em>', "Pas près de Paris ou Barcelone ? <em>Tu as quand même une tribu.</em>", '¿No vives cerca de París o Barcelona? <em>También tienes manada.</em>')}</h2>

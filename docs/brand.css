@@ -364,3 +364,19 @@ footer small a{color:inherit;text-decoration:underline;text-underline-offset:3px
 /* QR visitors are on a phone: show the form right away */
 main:has(#stay) .gz-hero .actions{display:none}
 @media (max-width:800px){main:has(#stay) .gz-hero-art{display:none}main:has(#stay) .gz-hero{padding-bottom:0}main:has(#stay) .gz-hero+.section{padding-top:1.5rem}}
+
+/* Partners */
+.gz-partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.gz-partner{display:flex;flex-direction:column;gap:.5rem;padding:1.6rem;border:2px solid var(--cocoa);border-radius:22px;background:#fff;box-shadow:5px 5px 0 var(--saffron)}
+.gz-partner h3{margin:.6rem 0 0;font:700 1.5rem/1.2 var(--serif)}
+.gz-partner p{margin:0;color:var(--soft);line-height:1.6}
+.gz-partner-logo{display:flex;align-items:center;justify-content:center;height:120px;border-radius:14px;background:var(--ivory);padding:1rem;text-decoration:none}
+.gz-partner-logo.dark{background:#111}
+.gz-partner-logo img{max-height:100%;max-width:70%;object-fit:contain}
+.gz-partner-logo span{font:700 1.15rem/1.25 var(--serif);color:var(--cocoa);text-align:center}
+.gz-partner .gz-offer{margin-top:.4rem;color:var(--cocoa)}
+.gz-partner .gz-offer strong{display:inline-block;padding:.25rem .7rem;border-radius:99px;background:var(--saffron)}
+.gz-partner .gz-offer-how{font-size:.9rem}
+.gz-partner>.gz-text-link{margin-top:auto;align-self:flex-start}
+@media (max-width:760px){.gz-partners{grid-template-columns:1fr}}
+.gz-partner-logo img{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:0!important;width:auto;height:auto;max-height:92px;max-width:80%}
