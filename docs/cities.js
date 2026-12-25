@@ -113,7 +113,8 @@ window.cityBody = (page, t, L) => {
       <div>
         <h2>${t('A small circle, <em>wherever you are.</em>', 'Un petit cercle, <em>où que tu sois.</em>', 'Un pequeño círculo, <em>estés donde estés.</em>')}</h2>
         <p>${t("For people who live far from our cities, travel a lot, or simply prefer to start from home: a small video gathering every two months, to meet the herd and talk about what's on our minds.", "Pour celles et ceux qui vivent loin de nos villes, voyagent beaucoup ou préfèrent simplement commencer depuis chez eux : une petite rencontre en visio tous les deux mois, pour rencontrer la tribu et parler de ce qui nous trotte dans la tête.", 'Para quienes viven lejos de nuestras ciudades, viajan mucho o simplemente prefieren empezar desde casa: un pequeño encuentro por videollamada cada dos meses, para conocer a la manada y hablar de lo que nos ronda la cabeza.')}</p>
-        <p>${t('<strong>The first online meetup is coming soon.</strong> Leave your email below to get the invite.', "<strong>La première rencontre en ligne arrive bientôt.</strong> Laisse ton e-mail ci-dessous pour recevoir l'invitation.", '<strong>El primer encuentro online llega muy pronto.</strong> Déjanos tu email aquí abajo para recibir la invitación.')}</p>
+        <p>${t('<strong>The first online meetup is coming soon.</strong> Leave your email to get the invite.', "<strong>La première rencontre en ligne arrive bientôt.</strong> Laisse ton e-mail pour recevoir l'invitation.", '<strong>El primer encuentro online llega muy pronto.</strong> Déjanos tu email para recibir la invitación.')}</p>
+        <a class="btn" href="#newsletter">${t('Get the invitation', 'Recevoir l’invitation', 'Recibir la invitación')}</a>
       </div>
       ${doodle('connect/conversation')}
     </div>`) + section(`<div class="gz-duo">
