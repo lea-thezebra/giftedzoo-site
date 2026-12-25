@@ -132,13 +132,13 @@ window.cityBody = (page, t, L) => {
       {name: 'Coach with Tom', logo: 'coachwithtom', url: 'https://coachwithtom.com/',
        line: t('One-to-one coaching.', 'Coaching individuel.', 'Coaching individual.'),
        offer: t('10% off your first session', '−10 % sur ta première séance', '−10 % en tu primera sesión'), how: code},
-      {name: t('International Congress on High Ability', 'Congrès international sur le haut potentiel', 'Congreso Internacional sobre Alta Capacidad'), url: 'https://congresoaltacapacidad.com',
+      {name: t('International Congress on High Ability', 'Congrès international sur le haut potentiel', 'Congreso Internacional sobre Alta Capacidad'), logo: 'congreso', bg: '#EADAC2', url: 'https://congresoaltacapacidad.com',
        line: t('26–28 February 2027 in Nules (Castellón) and online, with leading researchers in giftedness and talent development. Simultaneous Spanish–English translation.', '26-28 février 2027 à Nules (Castellón) et en ligne, avec des chercheurs de référence sur le haut potentiel et le développement des talents. Traduction simultanée espagnol-anglais.', 'Del 26 al 28 de febrero de 2027 en Nules (Castellón) y online, con investigadores de referencia en altas capacidades y desarrollo del talento. Traducción simultánea español-inglés.'),
        offer: t('5% off in-person Premium and Professional passes', '−5 % sur les pass Premium et Professionnel en présentiel', '−5 % en las modalidades presenciales Premium y Profesional'), how: t('Mention Gifted Zoo when you register. ', 'Mentionne Gifted Zoo à l’inscription. ', 'Indica Gifted Zoo al inscribirte. ') + t('We confirm your membership: ', 'On confirme ton appartenance : ', 'Confirmamos tu pertenencia: ') + mail('Congreso')}
     ];
     return section(`<div class="gz-partners">${P.map(p => `
       <article class="gz-partner">
-        <a class="gz-partner-logo${p.dark ? ' dark' : ''}" href="${p.url}" rel="noopener">${p.logo ? `<img loading="lazy" src="/assets/partners/${p.logo}.webp" alt="${p.name}">` : `<span>${p.name}</span>`}</a>
+        <a class="gz-partner-logo${p.dark ? ' dark' : ''}" href="${p.url}" rel="noopener"${p.bg ? ` style="background:${p.bg}"` : ''}>${p.logo ? `<img loading="lazy" src="/assets/partners/${p.logo}.webp" alt="${p.name}">` : `<span>${p.name}</span>`}</a>
         <h3>${p.name}</h3>
         <p>${p.line}</p>
         <p class="gz-offer"><strong>${p.offer}</strong></p>
