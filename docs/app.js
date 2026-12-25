@@ -109,13 +109,13 @@ document.addEventListener('submit',async e=>{
 
 // Remember the visitor's herd (city): highlight it in the pickers and prefill city fields.
 ;(()=>{
-  const KEY='gz-city',VAL={paris:'Paris',barcelona:'Barcelona',online:'Online',worldwide:'elsewhere'}
+  const KEY='gz-city',VAL={paris:'Paris',barcelona:'Barcelona',online:'Online',worldwide:'Online'}
   const get=()=>{try{return localStorage.getItem(KEY)||''}catch(_){return ''}}
   const set=v=>{try{localStorage.setItem(KEY,v)}catch(_){}}
   const here=location.pathname.replace(/^\/(fr|es)\//,'/').split('/')[1]
   if(VAL[here])set(here)
   document.addEventListener('click',e=>{const a=e.target.closest('a.gz-city');if(a)set(a.dataset.city)})
-  const mine=get();if(!mine)return
+  let mine=get();if(mine==='worldwide'){mine='online';set(mine)}if(!mine)return
   document.querySelectorAll('a.gz-city[data-city="'+mine+'"]').forEach(a=>a.classList.add('is-mine'))
   document.querySelectorAll('select[name=city]').forEach(s=>{if(!s.value)s.value=VAL[mine]})
 })()
@@ -126,7 +126,7 @@ document.addEventListener('submit',async e=>{
   e.preventDefault()
   if(form.elements.botcheck.checked||!form.reportValidity())return
   const L=document.documentElement.lang,say=(en,fr,es)=>L==='fr'?fr:L==='es'?es:en,status=form.querySelector('.gz-after-status'),button=form.querySelector('button[type=submit]')
-  const el=form.elements,city=el.city.value,slug={Paris:'paris',Barcelona:'barcelona',Online:'online',elsewhere:'worldwide'}[city]||''
+  const el=form.elements,city=el.city.value,slug={Paris:'paris',Barcelona:'barcelona',Online:'online',elsewhere:'online'}[city]||''
   const send=(id,extra={})=>{const d=new FormData();d.append('fields[email]',el.email.value.trim());d.append('fields[name]',el.name.value.trim());d.append('fields[city]',city);d.append('fields[language]',L.toUpperCase());Object.entries(extra).forEach(([k,v])=>d.append('fields['+k+']',v));d.append('ml-submit','1');d.append('anticsrf','true')
     return fetch('https://assets.mailerlite.com/jsonp/2884752/forms/'+id+'/subscribe',{method:'POST',body:d}).then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success===false)throw new Error('signup failed')}))}
   button.disabled=true;status.textContent=say('Sending…','Envoi…','Enviando…')

@@ -172,8 +172,7 @@ window.secondary = (page, lang) => {
               <option value="">${t("Choose…", "Choisis…", "Elige…")}</option>
               <option value="Paris">${t("Paris", "Paris", "París")}</option>
               <option value="Barcelona">${t("Barcelona", "Barcelone", "Barcelona")}</option>
-              <option value="Online">${t("Online", "En ligne", "Online")}</option>
-              <option value="elsewhere">${t("Elsewhere", "Ailleurs", "En otro sitio")}</option>
+              <option value="Online">${t("Online / anywhere else", "En ligne / ailleurs", "Online / en otro lugar")}</option>
             </select>
           </label>
           <div>
@@ -330,7 +329,7 @@ window.newsletterBlock = (t, L) => {
     <form class="gz-form gz-news" data-form="207728051872597931" autocomplete="off">
       <label>${t("First name", "Prénom", "Nombre")}<input type="text" name="name" maxlength="100" autocomplete="given-name"></label>
       <label>${t("Email", "E-mail", "Email")} *<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
-      <label>${t("Your herd", "Ta tribu", "Tu manada")}<select name="city"><option value="">${t("Choose…", "Choisis…", "Elige…")}</option><option value="Paris">${t("Paris", "Paris", "París")}</option><option value="Barcelona">${t("Barcelona", "Barcelone", "Barcelona")}</option><option value="Online">${t("Online", "En ligne", "Online")}</option><option value="elsewhere">${t("Anywhere else", "Ailleurs", "En otro sitio")}</option></select></label>
+      <label>${t("Your herd", "Ta tribu", "Tu manada")}<select name="city"><option value="">${t("Choose…", "Choisis…", "Elige…")}</option><option value="Paris">${t("Paris", "Paris", "París")}</option><option value="Barcelona">${t("Barcelona", "Barcelone", "Barcelona")}</option><option value="Online">${t("Online / anywhere else", "En ligne / ailleurs", "Online / en otro lugar")}</option></select></label>
       <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
       <button type="submit" class="btn">${t("Keep me posted", "Je m'abonne", "Me apunto")}</button>
       <small>${t("Unsubscribe anytime.", "Désinscription en un clic, à tout moment.", "Puedes darte de baja cuando quieras.")} <a class="gz-text-link" href="${base}privacy/">${t("Privacy policy", "Politique de confidentialité", "Política de privacidad")}</a></small>

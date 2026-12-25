@@ -17,10 +17,8 @@ window.GZcities = [
    line: ['Two gatherings a month: a Sunday walk and a Thursday afterwork.', 'Deux rencontres par mois : une balade le dimanche et un afterwork le jeudi.', 'Dos encuentros al mes: un paseo el domingo y un afterwork el jueves.']},
   {slug: 'barcelona', value: 'Barcelona', art: 'connect/tea-cups', name: ['Barcelona', 'Barcelone', 'Barcelona'],
    line: ['Where it all began. The herd is reorganising: one afterwork a month.', 'Là où tout a commencé. La tribu se réorganise : un afterwork par mois.', 'Donde empezó todo. La manada se reorganiza: un afterwork al mes.']},
-  {slug: 'online', value: 'Online', art: 'connect/conversation', name: ['Online', 'En ligne', 'Online'],
-   line: ['A small video circle every two months. Starting soon.', 'Un petit cercle en visio tous les deux mois. Bientôt lancé.', 'Un pequeño círculo por videollamada cada dos meses. Muy pronto.']},
-  {slug: 'worldwide', value: 'elsewhere', art: 'explore/compass', name: ['Anywhere else', 'Ailleurs dans le monde', 'En cualquier otro lugar'],
-   line: ['Join online, follow the journey, or start a herd in your city.', "Rejoins-nous en ligne, suis l'aventure, ou lance une tribu dans ta ville.", 'Únete online, sigue la aventura o crea una manada en tu ciudad.']}
+  {slug: 'online', value: 'Online', art: 'connect/conversation', name: ['Online &amp; anywhere else', 'En ligne et ailleurs', 'Online y en cualquier lugar'],
+   line: ['Far from Paris and Barcelona? A small video circle every two months, or start a herd in your city.', 'Loin de Paris et Barcelone ? Un petit cercle en visio tous les deux mois, ou lance une tribu dans ta ville.', '¿Lejos de París y Barcelona? Un pequeño círculo por videollamada cada dos meses, o crea una manada en tu ciudad.']}
 ];
 
 /* "Where's your herd?" picker. current = slug of the page it sits on (highlighted), or ''. */
@@ -88,6 +86,13 @@ window.cityBody = (page, t, L) => {
         <p>${t('<strong>The first online meetup is coming soon.</strong> Leave your email below to get the invite.', "<strong>La première rencontre en ligne arrive bientôt.</strong> Laisse ton e-mail ci-dessous pour recevoir l'invitation.", '<strong>El primer encuentro online llega muy pronto.</strong> Déjanos tu email aquí abajo para recibir la invitación.')}</p>
       </div>
       ${doodle('connect/conversation')}
+    </div>`) + section(`<div class="gz-duo">
+      <div>
+        <h2>${t('Wild minds live everywhere. <em>Start a herd in your city?</em>', 'Les esprits indomptables vivent partout. <em>Et si tu lançais une tribu dans ta ville ?</em>', 'Las mentes indómitas viven en todas partes. <em>¿Y si creas una manada en tu ciudad?</em>')}</h2>
+        <p>${t('Gifted Zoo began with one meetup in Barcelona. If you’d like to bring it where you live, we’d love to help you get started: write to us at ', 'Gifted Zoo a commencé par une seule rencontre à Barcelone. Si tu as envie de le faire venir là où tu vis, on t’aide à démarrer : écris-nous à ', 'Gifted Zoo empezó con un solo encuentro en Barcelona. Si te gustaría llevarlo a donde vives, te ayudamos a empezar: escríbenos a ')}${mail('A new herd')}.</p>
+        <p>${t('In the meantime, follow the journey with the newsletter and on ', 'En attendant, suis l’aventure avec la newsletter et sur ', 'Mientras tanto, sigue la aventura con la newsletter y en ')}<a class="gz-text-link" href="https://www.instagram.com/giftedzoo/">Instagram</a>.</p>
+      </div>
+      ${doodle('explore/compass')}
     </div>`) + news + others;
 
   if (page === 'merci') {
