@@ -391,3 +391,8 @@ main:has(#stay) .gz-hero .actions{display:none}
 @media (max-width:520px){.gz-city{flex-direction:column;align-items:flex-start}.gz-city .gz-city-art{width:110px;height:110px;margin:0 auto .4rem}.gz-city strong{flex:none}}
 @media (max-width:520px){.gz-city{flex-wrap:nowrap}.gz-city>span:last-child{flex-basis:auto}.gz-city-mine{position:absolute;top:1rem;right:1rem}}
 .gz-duo>.gz-world-art{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:0!important;max-width:340px}
+/* Our why */
+.gz-why-lead{font:600 clamp(1.1rem,1.6vw,1.3rem)/1.5 var(--serif);color:var(--cocoa);padding-left:1rem;border-left:4px solid var(--saffron)}
+.gz-why-quote{max-width:46rem;margin:0 auto;text-align:center;font:600 italic clamp(1.5rem,3vw,2.3rem)/1.3 var(--serif);color:var(--cocoa);border:0;padding:0}
+.gz-why-quote::before{content:"“";display:block;font-size:3em;line-height:.6;color:var(--saffron)}
+.gz-why-quote cite{display:block;margin-top:1rem;font:600 .95rem var(--text);font-style:normal;color:var(--soft)}
