@@ -41,7 +41,7 @@ module.exports = ({fr, L = fr ? "fr" : "en", t, btn, link, url, luma, pod, cal})
       <p>${t('We bring gifted and twice-exceptional adults together through stimulating conversations, cultural experiences and shared adventures. A place to meet people who get you, and enjoy being yourself.',
         'Gifted Zoo réunit des adultes à haut potentiel intellectuel (HPI) et doublement exceptionnels (2E) autour de conversations stimulantes, d’expériences culturelles et de découvertes partagées. Un endroit pour rencontrer des personnes qui te comprennent et profiter pleinement de qui tu es.',
         'Reunimos a adultos con altas capacidades y doblemente excepcionales (2E) en torno a conversaciones estimulantes, experiencias culturales y aventuras compartidas. Un lugar para conocer a gente que te entiende y disfrutar de ser como eres.')}</p>
-      <div class="actions">${btn(3, cal + t('Explore our events', 'Découvrir les événements', 'Descubre nuestros eventos'))}${btn(1, t('Find your zebra', 'Trouver mon zèbre', 'Encuentra tu cebra'), true)}</div>
+      <div class="actions">${btn(3, cal + t('Attend an event', 'Viens à un événement', 'Ven a un evento'))}${btn(1, t('Find your zebra', 'Trouver mon zèbre', 'Encuentra tu cebra'), true)}</div>
     </div>
     <figure class="gz-hero-photo">
       <picture><source media="(max-width:720px)" srcset="${BRAND.heroPhotoMobile}"><img fetchpriority="high" src="${BRAND.heroPhoto}" alt="${t('Members of Gifted Zoo together at sunset above Barcelona', 'Des membres de Gifted Zoo réunis au coucher du soleil au-dessus de Barcelone', 'Miembros de Gifted Zoo juntos al atardecer sobre Barcelona')}"></picture>
