@@ -65,7 +65,22 @@ window.cityBody = (page, t, L) => {
         <article>${doodle('togetherness/toast')}<p class="gz-when">${t('Thursday · 7 pm', 'Jeudi · 19 h', 'Jueves · 19 h')}</p><h3>${t('An evening afterwork', 'Un afterwork en soirée', 'Un afterwork por la tarde')}</h3><p>${t('A drink and good conversations after work, to meet new faces.', 'Un verre et de bonnes conversations après le travail, pour rencontrer de nouvelles têtes.', 'Una copa y buenas conversaciones después del trabajo, para conocer caras nuevas.')}</p></article>
       </div>
       <p class="gz-rhythm-note">${t('Dates are announced well in advance. Pick the one that fits your week.', "Les dates sont annoncées bien à l'avance. Choisis celle qui convient à ta semaine.", 'Las fechas se anuncian con antelación. Elige la que mejor encaje en tu semana.')}</p>
-    </div>`) + section(calendar('paris')) + news + others;
+    </div>`) + section(`<div class="gz-duo gz-newcomer">
+      <div>
+        <h2>${t('New in Paris? <em>Start here.</em>', 'Tu viens d’arriver à Paris ? <em>Commence ici.</em>', '¿Acabas de llegar a París? <em>Empieza aquí.</em>')}</h2>
+        <p>${t('Moving to a new city is exciting, and often lonely. Making friends as an adult is hard, even more so when small talk isn’t your thing and you’re craving conversations that actually go somewhere.',
+          'Arriver dans une nouvelle ville, c’est excitant, et souvent un peu solitaire. Se faire des amis à l’âge adulte, c’est difficile, encore plus quand on n’aime pas le small talk et qu’on a envie de conversations qui vont quelque part.',
+          'Mudarse a una ciudad nueva es emocionante, y a menudo un poco solitario. Hacer amigos de adulto es difícil, y más aún cuando las conversaciones superficiales no son lo tuyo y buscas conversaciones que vayan a algún sitio.')}</p>
+        <ul class="gz-newcomer-list">
+          <li>${t('<strong>Come alone:</strong> many people do. We’ll introduce you to the others.', '<strong>Viens seul·e :</strong> beaucoup le font. On te présente aux autres.', '<strong>Ven solo/a:</strong> mucha gente lo hace. Te presentamos a los demás.')}</li>
+          <li>${t('<strong>French and English spoken</strong>, depending on the group.', '<strong>Français et anglais</strong>, selon le groupe.', '<strong>Se habla francés e inglés</strong>, según el grupo.')}</li>
+          <li>${t('<strong>Free, no diagnosis needed.</strong> Just bring your curiosity.', '<strong>Gratuit, sans diagnostic.</strong> Viens juste avec ta curiosité.', '<strong>Gratis, sin diagnóstico.</strong> Solo trae tu curiosidad.')}</li>
+        </ul>
+        <p>${t('Shy about the first time? Write to Léa at ', 'Un peu d’appréhension pour la première fois ? Écris à Léa à ', '¿Te da un poco de vértigo la primera vez? Escribe a Léa a ')}${mail(t('New in Paris', 'Nouveau à Paris', 'Nuevo en París'))}${t(', and you’ll already know someone when you arrive.', ' : tu connaîtras déjà quelqu’un en arrivant.', ' y ya conocerás a alguien al llegar.')}</p>
+        <a class="btn" href="#calendar">${t('See the next dates', 'Voir les prochaines dates', 'Ver las próximas fechas')}</a>
+      </div>
+      <img class="gz-newcomer-art" loading="lazy" src="/assets/brand/extras/zebra-lost.webp" alt="">
+    </div>`, true) + section(calendar('paris')) + news + others;
 
   if (page === 'barcelona') return section(`<div class="gz-duo">
       <div>
