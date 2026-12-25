@@ -13,11 +13,11 @@ window.GZluma = {
 window.GZwhatsapp = {paris: '', barcelona: '', online: ''};
 
 window.GZcities = [
-  {slug: 'paris', value: 'Paris', art: 'togetherness/toast', name: ['Paris', 'Paris', 'París'],
+  {slug: 'paris', value: 'Paris', art: 'cities-paris', name: ['Paris', 'Paris', 'París'],
    line: ['Two gatherings a month: a Sunday walk and a Thursday afterwork.', 'Deux rencontres par mois : une balade le dimanche et un afterwork le jeudi.', 'Dos encuentros al mes: un paseo el domingo y un afterwork el jueves.']},
-  {slug: 'barcelona', value: 'Barcelona', art: 'connect/tea-cups', name: ['Barcelona', 'Barcelone', 'Barcelona'],
+  {slug: 'barcelona', value: 'Barcelona', art: 'cities-barcelona', name: ['Barcelona', 'Barcelone', 'Barcelona'],
    line: ['Where it all began. The herd is reorganising: one afterwork a month.', 'Là où tout a commencé. La tribu se réorganise : un afterwork par mois.', 'Donde empezó todo. La manada se reorganiza: un afterwork al mes.']},
-  {slug: 'online', value: 'Online', art: 'connect/conversation', name: ['Online &amp; anywhere else', 'En ligne et ailleurs', 'Online y en cualquier lugar'],
+  {slug: 'online', value: 'Online', art: 'cities-online', name: ['Online &amp; anywhere else', 'En ligne et ailleurs', 'Online y en cualquier lugar'],
    line: ['Far from Paris and Barcelona? A small video circle every two months, or start a herd in your city.', 'Loin de Paris et Barcelone ? Un petit cercle en visio tous les deux mois, ou lance une tribu dans ta ville.', '¿Lejos de París y Barcelona? Un pequeño círculo por videollamada cada dos meses, o crea una manada en tu ciudad.']}
 ];
 
@@ -29,7 +29,7 @@ window.cityPicker = (t, L, current = '', heading = true) => {
     <p class="gz-cities-intro">${t('Each city has its own rhythm. Pick yours.', 'Chaque ville a son propre rythme. Choisis la tienne.', 'Cada ciudad tiene su propio ritmo. Elige la tuya.')}</p>` : ''}
     <div class="gz-cities-grid">${window.GZcities.map(c => `
       <a class="gz-city${c.slug === current ? ' is-here' : ''}" href="${base + c.slug}/" data-city="${c.slug}"${c.slug === current ? ' aria-current="page"' : ''}>
-        <img class="gz-doodle" loading="lazy" src="/assets/brand/illustrations/${c.art}.webp" alt="">
+        <img class="gz-city-art" loading="lazy" src="/assets/brand/illustrations/${c.art}.webp" alt="">
         <span class="gz-city-mine">${t('Your herd', 'Ta tribu', 'Tu manada')}</span>
         <strong>${c.name[n]}</strong>
         <span>${c.line[n]}</span>
@@ -92,7 +92,7 @@ window.cityBody = (page, t, L) => {
         <p>${t('Gifted Zoo began with one meetup in Barcelona. If you’d like to bring it where you live, we’d love to help you get started: write to us at ', 'Gifted Zoo a commencé par une seule rencontre à Barcelone. Si tu as envie de le faire venir là où tu vis, on t’aide à démarrer : écris-nous à ', 'Gifted Zoo empezó con un solo encuentro en Barcelona. Si te gustaría llevarlo a donde vives, te ayudamos a empezar: escríbenos a ')}${mail('A new herd')}.</p>
         <p>${t('In the meantime, follow the journey with the newsletter and on ', 'En attendant, suis l’aventure avec la newsletter et sur ', 'Mientras tanto, sigue la aventura con la newsletter y en ')}<a class="gz-text-link" href="https://www.instagram.com/giftedzoo/">Instagram</a>.</p>
       </div>
-      ${doodle('explore/compass')}
+      <img class="gz-world-art" loading="lazy" src="/assets/brand/illustrations/cities-world.webp" alt="">
     </div>`) + news + others;
 
   if (page === 'merci') {
