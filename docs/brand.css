@@ -351,3 +351,16 @@ footer small a{color:inherit;text-decoration:underline;text-underline-offset:3px
 .gz-hero .kicker a{color:inherit;text-decoration:underline;text-decoration-color:var(--saffron);text-underline-offset:3px}
 @media (max-width:980px){.gz-cities-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.gz-cities-grid{grid-template-columns:1fr}.gz-city{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:1rem}.gz-city .gz-doodle{width:56px;height:56px;margin:0}.gz-city strong{flex:1}.gz-city>span:last-child{flex-basis:100%}.gz-city-mine{position:static;order:3}}
+
+/* After-event page (QR) */
+.gz-after-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:3rem;align-items:center}
+.gz-after .gz-check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;line-height:1.55}
+.gz-after .gz-check input{width:20px;height:20px;margin-top:.15rem;accent-color:var(--cocoa);flex:none}
+.gz-after small{display:block;margin-top:.6rem;color:var(--soft);line-height:1.55}
+.gz-after-status{margin-top:.6rem;font-weight:600}
+.gz-after-done h3{margin-top:2rem}
+.gz-after-wa{margin:1.4rem 0;padding:1.2rem 1.3rem;border:2px solid var(--cocoa);border-radius:18px;background:#fff}
+@media (max-width:800px){.gz-after-wrap{grid-template-columns:1fr}.gz-after-wrap>.gz-doodle{display:none}}
+/* QR visitors are on a phone: show the form right away */
+main:has(#stay) .gz-hero .actions{display:none}
+@media (max-width:800px){main:has(#stay) .gz-hero-art{display:none}main:has(#stay) .gz-hero{padding-bottom:0}main:has(#stay) .gz-hero+.section{padding-top:1.5rem}}

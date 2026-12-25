@@ -119,3 +119,31 @@ document.addEventListener('submit',async e=>{
   document.querySelectorAll('a.gz-city[data-city="'+mine+'"]').forEach(a=>a.classList.add('is-mine'))
   document.querySelectorAll('select[name=city]').forEach(s=>{if(!s.value)s.value=VAL[mine]})
 })()
+
+// After-event form (QR code at gatherings): attendee group + optional waitlist and newsletter, then WhatsApp and +1.
+document.addEventListener('submit',async e=>{
+  const form=e.target.closest('form.gz-after');if(!form)return
+  e.preventDefault()
+  if(form.elements.botcheck.checked||!form.reportValidity())return
+  const L=document.documentElement.lang,say=(en,fr,es)=>L==='fr'?fr:L==='es'?es:en,status=form.querySelector('.gz-after-status'),button=form.querySelector('button[type=submit]')
+  const el=form.elements,city=el.city.value,slug={Paris:'paris',Barcelona:'barcelona',Online:'online',elsewhere:'worldwide'}[city]||''
+  const send=(id,extra={})=>{const d=new FormData();d.append('fields[email]',el.email.value.trim());d.append('fields[name]',el.name.value.trim());d.append('fields[city]',city);d.append('fields[language]',L.toUpperCase());Object.entries(extra).forEach(([k,v])=>d.append('fields['+k+']',v));d.append('ml-submit','1');d.append('anticsrf','true')
+    return fetch('https://assets.mailerlite.com/jsonp/2884752/forms/'+id+'/subscribe',{method:'POST',body:d}).then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success===false)throw new Error('signup failed')}))}
+  button.disabled=true;status.textContent=say('Sending…','Envoi…','Enviando…')
+  try{
+    await send(form.dataset.form)
+    const extra=[];if(el.waitlist.checked)extra.push(send(form.dataset.waitlist));if(el.news.checked)extra.push(send(form.dataset.news))
+    await Promise.allSettled(extra)
+    if(slug){try{localStorage.setItem('gz-city',slug)}catch(_){}}
+    const done=form.parentElement.querySelector('.gz-after-done'),wa=JSON.parse(form.dataset.wa||'{}')[slug]
+    if(wa){const box=done.querySelector('.gz-after-wa');box.hidden=false;box.querySelector('a').href=wa}
+    const next=(L==='en'?'/':'/'+L+'/')+(slug||'events')+'/';done.querySelector('.gz-after-city').href=next;done.dataset.next=location.origin+next
+    form.hidden=true;done.hidden=false;done.querySelector('h2').setAttribute('tabindex','-1');done.querySelector('h2').focus()
+  }catch(_){status.textContent=say('Oops, that didn’t work. Please try again in a moment.','Oups, ça n’a pas marché. Réessaie dans un instant.','Vaya, no ha funcionado. Vuelve a intentarlo en un momento.');button.disabled=false}
+})
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.gz-share');if(!b)return
+  const box=b.closest('.gz-after-done'),url=(box&&box.dataset.next)||location.origin+'/events/',text=b.dataset.text
+  if(navigator.share){try{await navigator.share({text,url})}catch(_){}}
+  else{try{await navigator.clipboard.writeText(text+' '+url);b.textContent='✓'}catch(_){location.href='https://wa.me/?text='+encodeURIComponent(text+' '+url)}}
+})

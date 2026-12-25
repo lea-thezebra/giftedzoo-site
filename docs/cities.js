@@ -9,6 +9,9 @@ window.GZluma = {
   online: {url: 'https://luma.com/giftedzoo', embed: 'cal-RewouH0n2Yu6sz3'}
 };
 
+/* WhatsApp invite links, shown only after the after-event form (never in menus). Empty = no button. */
+window.GZwhatsapp = {paris: '', barcelona: '', online: ''};
+
 window.GZcities = [
   {slug: 'paris', value: 'Paris', art: 'togetherness/toast', name: ['Paris', 'Paris', 'París'],
    line: ['Two gatherings a month: a Sunday walk and a Thursday afterwork.', 'Deux rencontres par mois : une balade le dimanche et un afterwork le jeudi.', 'Dos encuentros al mes: un paseo el domingo y un afterwork el jueves.']},
@@ -86,6 +89,36 @@ window.cityBody = (page, t, L) => {
       </div>
       ${doodle('connect/conversation')}
     </div>`) + news + others;
+
+  if (page === 'merci') {
+    const n = {en: 0, fr: 1, es: 2}[L] || 0;
+    return section(`<div class="gz-after-wrap">
+      <form class="gz-form gz-after" id="stay" data-form="207817940425246250" data-waitlist="207667528122500262" data-news="207728051872597931" data-wa='${JSON.stringify(window.GZwhatsapp)}' autocomplete="off">
+        <h2>${t('Stay in touch', 'Restons en contact', 'Sigamos en contacto')}</h2>
+        <label>${t('First name', 'Prénom', 'Nombre')} *<input type="text" name="name" required maxlength="100" autocomplete="given-name"></label>
+        <label>${t('Email', 'E-mail', 'Email')} *<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+        <label>${t('Your herd', 'Ta tribu', 'Tu manada')}<select name="city"><option value="">${t('Choose…', 'Choisis…', 'Elige…')}</option>${window.GZcities.map(c => `<option value="${c.value}">${c.name[n]}</option>`).join('')}</select></label>
+        <label class="gz-check"><input type="checkbox" name="waitlist"><span>${t('Put me on the waitlist for the club. Free, no commitment: you’ll be the first to know when membership opens.', 'Mets-moi sur la liste d’attente du club. Gratuit et sans engagement : tu seras parmi les premiers prévenus à l’ouverture des adhésions.', 'Apúntame en la lista de espera del club. Gratis y sin compromiso: serás de los primeros en saber cuándo se abre la membresía.')}</span></label>
+        <label class="gz-check"><input type="checkbox" name="news"><span>${t('Send me the newsletter too. One email a month, max.', 'Envoie-moi aussi la newsletter. Un e-mail par mois, maximum.', 'Envíame también la newsletter. Un email al mes, como mucho.')}</span></label>
+        <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
+        <button type="submit" class="btn">${t('Stay in the herd', 'Rester dans la tribu', 'Quedarme en la manada')}</button>
+        <small>${t('By sending this, you agree to receive a short thank-you and a couple of emails about the next gatherings (three at most). Unsubscribe in one click.', 'En envoyant ce formulaire, tu acceptes de recevoir un petit merci et quelques e-mails sur les prochaines rencontres (trois au maximum). Désinscription en un clic.', 'Al enviar este formulario, aceptas recibir un breve agradecimiento y algunos emails sobre los próximos encuentros (tres como mucho). Puedes darte de baja con un clic.')} <a class="gz-text-link" href="${base}privacy/">${t('Privacy policy', 'Politique de confidentialité', 'Política de privacidad')}</a></small>
+        <div class="gz-after-status" role="status" aria-live="polite"></div>
+      </form>
+      <div class="gz-after-done" hidden>
+        <h2>${t('You’re in the herd!', 'Te voilà dans la tribu !', '¡Ya eres parte de la manada!')}</h2>
+        <p>${t('Thanks again for coming. We’ll write to you soon with the next dates.', 'Merci encore d’être venu·e. On t’écrit bientôt avec les prochaines dates.', 'Gracias otra vez por venir. Te escribiremos pronto con las próximas fechas.')}</p>
+        <div class="gz-after-wa" hidden>
+          <p>${t('You can also join our WhatsApp group: the founding group, free while we build the club together. When membership opens, it becomes the members’ space.', 'Tu peux aussi rejoindre notre groupe WhatsApp : le groupe fondateur, gratuit pendant qu’on construit le club ensemble. À l’ouverture des adhésions, il deviendra l’espace des membres.', 'También puedes unirte a nuestro grupo de WhatsApp: el grupo fundador, gratis mientras construimos el club juntos. Cuando se abra la membresía, será el espacio de los miembros.')}</p>
+          <a class="btn" href="#" target="_blank" rel="noopener">${t('Join the WhatsApp group', 'Rejoindre le groupe WhatsApp', 'Unirme al grupo de WhatsApp')}</a>
+        </div>
+        <h3>${t('Who would you bring next time?', 'Qui amènerais-tu la prochaine fois ?', '¿A quién traerías la próxima vez?')}</h3>
+        <p>${t('Think of one person who would love this. Send them the link.', 'Pense à une personne qui adorerait ça. Envoie-lui le lien.', 'Piensa en una persona a la que le encantaría. Envíale el enlace.')}</p>
+        <div class="actions"><button type="button" class="btn outline gz-share" data-text="${t('Come with me to the next Gifted Zoo gathering!', 'Viens avec moi à la prochaine rencontre Gifted Zoo !', '¡Ven conmigo al próximo encuentro de Gifted Zoo!')}">${t('Share the next dates', 'Partager les prochaines dates', 'Compartir las próximas fechas')}</button><a class="gz-text-link gz-after-city" href="${base}events/">${t('See the next dates', 'Voir les prochaines dates', 'Ver las próximas fechas')}</a></div>
+      </div>
+      ${doodle('togetherness/toast')}
+    </div>`);
+  }
 
   if (page === 'worldwide') return section(`<div class="gz-duo">
       <div>
