@@ -89,10 +89,25 @@ window.cityBody = (page, t, L) => {
         <p>${t('The plan: <strong>one afterwork a month, on a Thursday at 7 pm.</strong> Same friendly spot each time, announced on the calendar.', "L'idée : <strong>un afterwork par mois, un jeudi à 19 h.</strong> Toujours au même endroit sympa, annoncé sur le calendrier.", 'La idea: <strong>un afterwork al mes, un jueves a las 19 h.</strong> Siempre en el mismo sitio agradable, anunciado en el calendario.')}</p>
       </div>
       ${doodle('connect/tea-cups')}
-    </div>`) + section(`<div class="gz-host">
+    </div>`) + section(`<div class="gz-duo gz-newcomer">
+      <div>
+        <h2>${t('New in Barcelona? <em>Start here.</em>', 'Tu viens d’arriver à Barcelone ? <em>Commence ici.</em>', '¿Acabas de llegar a Barcelona? <em>Empieza aquí.</em>')}</h2>
+        <p>${t('Moving to a new city is exciting, and often lonely. Making friends as an adult is hard, even more so when small talk isn’t your thing and you’re craving conversations that actually go somewhere.',
+          'Arriver dans une nouvelle ville, c’est excitant, et souvent un peu solitaire. Se faire des amis à l’âge adulte, c’est difficile, encore plus quand on n’aime pas le small talk et qu’on a envie de conversations qui vont quelque part.',
+          'Mudarse a una ciudad nueva es emocionante, y a menudo un poco solitario. Hacer amigos de adulto es difícil, y más aún cuando las conversaciones superficiales no son lo tuyo y buscas conversaciones que vayan a algún sitio.')}</p>
+        <ul class="gz-newcomer-list">
+          <li>${t('<strong>Come alone:</strong> many people do. We’ll introduce you to the others.', '<strong>Viens seul·e :</strong> beaucoup le font. On te présente aux autres.', '<strong>Ven solo/a:</strong> mucha gente lo hace. Te presentamos a los demás.')}</li>
+          <li>${t('<strong>English and Spanish spoken</strong>, depending on the group.', '<strong>Anglais et espagnol</strong>, selon le groupe.', '<strong>Se habla inglés y castellano</strong>, según el grupo.')}</li>
+          <li>${t('<strong>Free, no diagnosis needed.</strong> Just bring your curiosity.', '<strong>Gratuit, sans diagnostic.</strong> Viens juste avec ta curiosité.', '<strong>Gratis, sin diagnóstico.</strong> Solo trae tu curiosidad.')}</li>
+        </ul>
+        <p>${t('Shy about the first time? Write to us at ', 'Un peu d’appréhension pour la première fois ? Écris-nous à ', '¿Te da un poco de vértigo la primera vez? Escríbenos a ')}${mail(t('New in Barcelona', 'Nouveau à Barcelone', 'Nuevo en Barcelona'))}${t(', and someone will be there to welcome you.', ' : quelqu’un sera là pour t’accueillir.', ' y alguien estará allí para recibirte.')}</p>
+        <a class="btn" href="#calendar">${t('See the next dates', 'Voir les prochaines dates', 'Ver las próximas fechas')}</a>
+      </div>
+      <img class="gz-newcomer-art" loading="lazy" src="/assets/brand/extras/zebra-lost.webp" alt="">
+    </div>`, true) + section(`<div class="gz-host">
       <h2>${t('Fancy hosting in Barcelona?', 'Envie d’accueillir à Barcelone ?', '¿Te apetece organizar en Barcelona?')}</h2>
       <p>${t("We're organising ourselves with a few members, and we'd be happy to have more hosts. No experience needed: just the wish to bring people together. Write to us at ", "On s'organise avec quelques membres, et on serait ravis d'avoir plus d'hôtes. Pas besoin d'expérience : juste l'envie de réunir des gens. Écris-nous à ", 'Nos estamos organizando con algunos miembros y nos encantaría tener más anfitriones. No hace falta experiencia: solo ganas de reunir a gente. Escríbenos a ')}${mail('Hosting in Barcelona')}.</p>
-    </div>`, true) + section(calendar('barcelona')) + news + others;
+    </div>`) + section(calendar('barcelona')) + news + others;
 
   if (page === 'online') return section(`<div class="gz-duo">
       <div>
