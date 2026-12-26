@@ -199,15 +199,16 @@ window.secondary = (page, lang) => {
     return section(`
       <div class="gz-story">
         <div>
-          <p>${t("I was identified as gifted when I was a child, but I spent years trying not to be different. I struggled to find my place, and eventually I forgot that giftedness had ever been part of my story. I felt very alone, surrounded by people.",
+          <p class="gz-story-lead">${t("I was identified as gifted when I was a child, but I spent years trying not to be different. I struggled to find my place, and eventually I forgot that giftedness had ever been part of my story. I felt very alone, surrounded by people.",
             "J'ai été identifiée HPI lorsque j'étais enfant, mais j'ai passé des années à essayer de ne pas être différente. J'avais du mal à trouver ma place et j'ai fini par oublier que le haut potentiel faisait partie de mon histoire. Je me sentais très seule, entourée de monde.",
             "Me identificaron con altas capacidades de pequeña, pero pasé años intentando no ser diferente. Me costaba encontrar mi lugar y acabé olvidando que las altas capacidades habían formado parte de mi historia. Me sentía muy sola, rodeada de gente.")}</p>
           <p>${t("Years later, while living in Barcelona, a therapist brought it back into the conversation. I started reading, listening and asking questions. I wanted to understand myself, and I wanted to know what life felt like for other people who shared some of these experiences.",
             "Des années plus tard, à Barcelone, une thérapeute a remis le sujet sur la table. J'ai commencé à lire, écouter et me poser des questions. Je voulais me comprendre et découvrir comment d'autres personnes vivaient certaines de ces expériences.",
             "Años después, viviendo en Barcelona, una terapeuta volvió a sacar el tema. Empecé a leer, a escuchar y a hacer preguntas. Quería entenderme, y quería saber cómo vivían otras personas que compartían algunas de estas experiencias.")}</p>
           <p>${t("But research could only take me so far. What was missing wasn't another definition. It was the right environment, the right people.", "Mais les recherches ne suffisaient pas. Ce qui me manquait, ce n'était pas une définition de plus. C'était le bon environnement, les bonnes personnes.", "Pero la investigación solo me llevaba hasta cierto punto. Lo que me faltaba no era otra definición. Era el entorno adecuado, la gente adecuada.")}</p>
-          <p>${t("So I organised a meetup called “Am I gifted?” One person came. At the next one, seventeen did.", "J'ai donc organisé un meetup intitulé « Am I gifted? ». Une personne est venue. Au suivant, elles étaient dix-sept.", "Así que organicé un meetup llamado «Am I gifted?». Vino una persona. Al siguiente, diecisiete.")}</p>
-          <p>${t("That was the beginning of Gifted Zoo.", "C'est ainsi qu'est né Gifted Zoo.", "Así empezó Gifted Zoo.")}</p>
+          <p>${t("So I organised a meetup called “Am I gifted?”", "J'ai donc organisé un meetup intitulé « Am I gifted? ».", "Así que organicé un meetup llamado «Am I gifted?».")}</p>
+          <p class="gz-story-pull">${t("One person came. At the next one, seventeen did.", "Une personne est venue. Au suivant, elles étaient dix-sept.", "Vino una persona. Al siguiente, diecisiete.")}</p>
+          <p class="gz-story-end">${t("That was the beginning of Gifted Zoo.", "C'est ainsi qu'est né Gifted Zoo.", "Así empezó Gifted Zoo.")}</p>
           <span class="gz-signature">Léa</span>
         </div>
         <div class="gz-pair">${image('selfie')}${image('sunset')}</div>

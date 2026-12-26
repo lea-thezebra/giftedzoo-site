@@ -402,3 +402,8 @@ main:has(#stay) .gz-hero .actions{display:none}
 .gz-newcomer-list li::before{content:"✦";position:absolute;left:0;color:var(--saffron)}
 .gz-newcomer .btn{margin-top:.6rem}
 .gz-newcomer-art{width:min(360px,80%);height:auto;justify-self:center;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+/* Our why: story rhythm, and heroes without buttons */
+.gz-story-lead{font-size:1.15em;color:var(--cocoa)!important}
+.gz-story-pull{margin:1.4rem 0!important;padding:.2rem 0 .2rem 1rem;border-left:4px solid var(--saffron);font:600 italic clamp(1.35rem,2.2vw,1.7rem)/1.35 var(--serif);color:var(--cocoa)!important}
+.gz-story-end{font-weight:700;color:var(--cocoa)!important}
+@media (max-width:880px){.gz-sub-bare{padding-bottom:12px!important}.gz-sub-bare+.section{padding-top:36px}}
