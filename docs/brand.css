@@ -407,3 +407,8 @@ main:has(#stay) .gz-hero .actions{display:none}
 .gz-story-pull{margin:1.4rem 0!important;padding:.2rem 0 .2rem 1rem;border-left:4px solid var(--saffron);font:600 italic clamp(1.35rem,2.2vw,1.7rem)/1.35 var(--serif);color:var(--cocoa)!important}
 .gz-story-end{font-weight:700;color:var(--cocoa)!important}
 @media (max-width:880px){.gz-sub-bare{padding-bottom:12px!important}.gz-sub-bare+.section{padding-top:36px}}
+/* Join: apply card */
+.gz-apply h2{margin-top:0}
+.gz-apply .btn{margin-top:.4rem}
+.gz-apply-alt{margin:1.2rem 0 0;font-size:.92rem;color:var(--soft)}
+#apply,#newsletter{scroll-margin-top:96px}
