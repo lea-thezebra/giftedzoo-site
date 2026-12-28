@@ -420,3 +420,7 @@ main:has(#stay) .gz-hero .actions{display:none}
 .gz-next-meta{font-weight:700;color:var(--cocoa)!important}
 .gz-next .btn{margin-top:.6rem}
 [hidden]{display:none!important}
+.gz-news-photo{margin:1.6rem 0 1.2rem}
+.gz-news-photo img{border-radius:26px;box-shadow:9px 9px 0 var(--saffron)}
+.gz-news-photo{margin:1.6rem 0 1.2rem;max-width:420px}
+.gz-news-photo img{aspect-ratio:1/1!important;border-radius:26px;box-shadow:9px 9px 0 var(--saffron)}

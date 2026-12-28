@@ -174,7 +174,7 @@ window.secondary = (page, lang) => {
           <a class="btn" href="https://luma.com/giftedzoo">${t("Apply on Luma", "Candidater sur Luma", "Solicitar en Luma")}</a>
           <p class="gz-apply-alt">${t("Not ready to join?", "Pas encore prêt·e ?", "¿Todavía no te animas?")} <a class="gz-text-link" href="#newsletter">${t("Get the newsletter", "Reçois la newsletter", "Recibe la newsletter")}</a></p>
         </div>
-      </div>`) + window.newsletterBlock(t, L);
+      </div>`) + window.newsletterBlock(t, L, 'herd-group.webp');
   }
 
   if (page === 'about') {
@@ -311,13 +311,14 @@ window.zebraTip = (k, inner, t) => {
 };
 
 /* "Not ready to join? Follow the journey." Newsletter signup, MailerLite form "Site newsletter". */
-window.newsletterBlock = (t, L) => {
+window.newsletterBlock = (t, L, photo) => {
   const base = {en: '/', fr: '/fr/', es: '/es/'}[L] || '/';
   return `<section class="section gz-news-band" id="newsletter"><div class="wrap gz-duo">
     <div>
       <h2>${t("Not ready to join yet? <em>Follow the journey.</em>", "Pas encore prêt·e à rejoindre ? <em>Suis l'aventure.</em>", "¿Todavía no te animas a unirte? <em>Sigue la aventura.</em>")}</h2>
       <p>${t("Get our news: new events, new cities, stories from the herd. One email a month, max.", "Reçois nos nouvelles : nouveaux événements, nouvelles villes, histoires de la tribu. Un e-mail par mois, maximum.", "Recibe nuestras novedades: nuevos eventos, nuevas ciudades, historias de la manada. Un email al mes, como mucho.")}</p>
       <blockquote class="gz-lea-quote">${t("“Honestly, I don't have time to write more than that. 😄”", "« Honnêtement, je n'ai pas le temps d'en écrire plus. 😄 »", "«Sinceramente, no me da tiempo a escribir más. 😄»")}<cite>Léa, ${t("founder", "fondatrice", "fundadora")}</cite></blockquote>
+      ${photo ? `<figure class="gz-next-photo gz-news-photo"><img loading="lazy" src="/assets/${photo}" width="675" height="675" alt="${t('Members of the Gifted Zoo herd smiling together', 'Des membres de la tribu Gifted Zoo, tout sourire', 'Miembros de la manada de Gifted Zoo sonriendo juntos')}"></figure>` : ''}
       <p class="gz-news-insta">${t("And for the day-to-day: follow us on", "Et pour le quotidien : suis-nous sur", "Y para el día a día: síguenos en")} <a class="gz-text-link" href="https://www.instagram.com/giftedzoo/">Instagram @giftedzoo</a></p>
     </div>
     <form class="gz-form gz-news" data-form="207728051872597931" autocomplete="off">
