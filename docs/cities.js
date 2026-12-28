@@ -59,7 +59,7 @@ window.cityBody = (page, t, L) => {
   const news = window.newsletterBlock(t, L);
 
   if (page === 'paris') return section(`<div class="gz-duo gz-next">
-      <figure class="gz-next-photo"><img loading="lazy" src="/assets/paris-herd.webp" width="948" height="524" alt="${t('The Gifted Zoo Paris herd around a table in a book café', 'La tribu Gifted Zoo Paris autour d’une table dans un bar-librairie', 'La manada de Gifted Zoo París alrededor de una mesa en un café-librería')}"></figure>
+      <figure class="gz-next-art"><img loading="lazy" src="/assets/brand/illustrations/cities-paris.webp" width="711" height="720" alt=""></figure>
       <div>
         <div class="gz-next-event" data-until="2027-01-11">
           <p class="gz-when">${t('Next gathering', 'Prochain rendez-vous', 'Próximo encuentro')}</p>
