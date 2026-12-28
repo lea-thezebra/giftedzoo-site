@@ -147,3 +147,5 @@ document.addEventListener('click',async e=>{
   if(navigator.share){try{await navigator.share({text,url})}catch(_){}}
   else{try{await navigator.clipboard.writeText(text+' '+url);b.textContent='✓'}catch(_){location.href='https://wa.me/?text='+encodeURIComponent(text+' '+url)}}
 })
+// Event blocks that expire: after their date, show the evergreen version instead.
+document.querySelectorAll('[data-until]').forEach(el=>{if(Date.now()>new Date(el.dataset.until+'T00:00:00').getTime()){el.hidden=true;const n=el.nextElementSibling;if(n)n.hidden=false}})

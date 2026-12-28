@@ -412,3 +412,11 @@ main:has(#stay) .gz-hero .actions{display:none}
 .gz-apply .btn{margin-top:.4rem}
 .gz-apply-alt{margin:1.2rem 0 0;font-size:.92rem;color:var(--soft)}
 #apply,#newsletter{scroll-margin-top:96px}
+/* Paris: next gathering with a real photo */
+.gz-next{align-items:center}
+.gz-next-photo{margin:0;order:-1}
+.gz-next-photo img{display:block;width:100%;height:auto;aspect-ratio:948/524;object-fit:cover;border:4px solid var(--cocoa);border-radius:32px;box-shadow:12px 12px 0 var(--saffron)}
+.gz-next .gz-when{margin:0 0 .6rem}
+.gz-next-meta{font-weight:700;color:var(--cocoa)!important}
+.gz-next .btn{margin-top:.6rem}
+[hidden]{display:none!important}

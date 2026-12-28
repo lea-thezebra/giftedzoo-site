@@ -58,7 +58,24 @@ window.cityBody = (page, t, L) => {
   const others = section(`<h2 class="gz-section-title">${t('The other herds', 'Les autres tribus', 'Las otras manadas')}</h2>` + window.cityPicker(t, L, page, false), true);
   const news = window.newsletterBlock(t, L);
 
-  if (page === 'paris') return section(`<div class="gz-rhythm">
+  if (page === 'paris') return section(`<div class="gz-duo gz-next">
+      <figure class="gz-next-photo"><img loading="lazy" src="/assets/paris-herd.webp" width="948" height="524" alt="${t('The Gifted Zoo Paris herd around a table in a book café', 'La tribu Gifted Zoo Paris autour d’une table dans un bar-librairie', 'La manada de Gifted Zoo París alrededor de una mesa en un café-librería')}"></figure>
+      <div>
+        <div class="gz-next-event" data-until="2027-01-11">
+          <p class="gz-when">${t('Next gathering', 'Prochain rendez-vous', 'Próximo encuentro')}</p>
+          <h2>${t('A walk &amp; <em>a galette des rois.</em>', 'Balade &amp; <em>galette des rois.</em>', 'Paseo y <em>galette des rois.</em>')}</h2>
+          <p class="gz-next-meta">${t('Sunday 10 January · 11 am–1:30 pm · Palais&#8209;Royal, Paris 1st', 'Dimanche 10 janvier · 11h–13h30 · Palais&#8209;Royal, Paris 1er', 'Domingo 10 de enero · 11–13:30 h · Palais&#8209;Royal, París 1')}</p>
+          <p>${t('We walk, we talk, and we share a slice of galette to start the year. Come alone if you like: we’ll introduce you to the others.', 'On marche, on parle, et on partage une part de galette pour bien commencer l’année. Viens seul·e si tu veux : on te présente aux autres.', 'Caminamos, charlamos y compartimos un trozo de galette para empezar el año. Ven solo/a si quieres: te presentamos a los demás.')}</p>
+          <a class="btn" href="${window.GZluma.paris.url}">${t('Sign up on Luma', 'Je m’inscris sur Luma', 'Apuntarme en Luma')}</a>
+        </div>
+        <div class="gz-next-after" hidden>
+          <p class="gz-when">${t('The Paris herd', 'La tribu parisienne', 'La manada de París')}</p>
+          <h2>${t('Curious minds, <em>real conversations.</em>', 'Des esprits curieux, <em>de vraies conversations.</em>', 'Mentes curiosas, <em>conversaciones de verdad.</em>')}</h2>
+          <p>${t('A walk, a drink, a slice of galette… and people who get you. Come and see for yourself.', 'Une balade, un verre, une part de galette… et des gens qui te comprennent. Viens voir par toi-même.', 'Un paseo, una copa, un trozo de galette… y gente que te entiende. Ven a verlo por ti mismo/a.')}</p>
+          <a class="btn" href="#calendar">${t('See the next dates', 'Voir les prochaines dates', 'Ver las próximas fechas')}</a>
+        </div>
+      </div>
+    </div>`, true) + section(`<div class="gz-rhythm">
       <h2>${t('Two gatherings a month. <em>Two ways to connect.</em>', 'Deux rencontres par mois. <em>Deux façons de se retrouver.</em>', 'Dos encuentros al mes. <em>Dos maneras de conectar.</em>')}</h2>
       <div class="gz-rhythm-grid">
         <article>${doodle('explore/walking-boots')}<p class="gz-when">${t('Sunday · 11 am', 'Dimanche · 11 h', 'Domingo · 11 h')}</p><h3>${t('A daytime gathering', 'Une rencontre en journée', 'Un encuentro de día')}</h3><p>${t('Usually a walk followed by coffee. Easy to join, good for talking side by side.', "Le plus souvent une balade suivie d'un café. Facile à rejoindre, idéal pour discuter côte à côte.", 'Normalmente un paseo seguido de un café. Fácil de sumarse, ideal para charlar caminando.')}</p></article>
