@@ -60,7 +60,7 @@ for(const L of LANGS)for(const [i,page] of pages.entries()){
  const visual=[0,'<div class="gz-cast">'+['cosmic','deep','dream','wild','storm'].map(k=>'<figure style="--z:var(--'+k+')">'+window.zebraTip(k,slot(k,'')+'<span class="cap">'+{cosmic:t('Cosmic','Cosmique','Cósmica'),deep:t('Deep','Profond','Profunda'),dream:t('Dream','Rêveur','Soñadora'),wild:t('Wild','Sauvage','Salvaje'),storm:t('Storm','Orage','Tormenta')}[k]+'</span>',t)+'</figure>').join('')+'</div>',
   '<figure class="gz-hero-photo"><img fetchpriority="high" src="/assets/street.jpg" alt="'+t('Gifted Zoo members out in the city','Des membres de Gifted Zoo en ville')+'"></figure>',
   '<figure class="gz-hero-photo"><img fetchpriority="high" src="/assets/sunset.jpg" alt="'+t('A Gifted Zoo sunset walk','Une balade Gifted Zoo au coucher du soleil')+'"></figure>',
-  '<figure class="gz-hero-art">'+slot('mascot',t('The zebra-unicorn mascot','La mascotte zèbre-licorne'))+'</figure>',
+  '<figure class="gz-hero-photo"><img fetchpriority="high" src="/assets/group.jpg" alt="'+t('The Gifted Zoo herd together after a gathering','La tribu Gifted Zoo réunie après une rencontre')+'"></figure>',
   '<figure class="gz-hero-photo"><img fetchpriority="high" src="/assets/coffee.jpg" alt="'+t('Léa with members of Gifted Zoo','Léa avec des membres de Gifted Zoo')+'"></figure>',
   '<figure class="gz-hero-art"><img src="/assets/brand/extras/zebra-lost.webp" alt="'+t('The zebra-unicorn mascot, tumbling through space','La mascotte zèbre-licorne, en pleine chute dans l’espace')+'"></figure>',
   '<figure class="gz-hero-art gz-legal-art"><img src="/assets/brand/illustrations/curiosity/magnifier.webp" alt=""></figure>',

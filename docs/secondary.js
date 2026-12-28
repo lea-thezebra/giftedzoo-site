@@ -174,7 +174,7 @@ window.secondary = (page, lang) => {
           <a class="btn" href="https://luma.com/giftedzoo">${t("Apply on Luma", "Candidater sur Luma", "Solicitar en Luma")}</a>
           <p class="gz-apply-alt">${t("Not ready to join?", "Pas encore prêt·e ?", "¿Todavía no te animas?")} <a class="gz-text-link" href="#newsletter">${t("Get the newsletter", "Reçois la newsletter", "Recibe la newsletter")}</a></p>
         </div>
-      </div>`) + window.newsletterBlock(t, L, 'herd-group.webp');
+      </div>`) + window.newsletterBlock(t, L);
   }
 
   if (page === 'about') {
